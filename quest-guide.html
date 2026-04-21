@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Brand Guide &mdash; GTD</title>
+    <style>
+        :root {
+            --dark-green: #1B5E20;
+            --medium-green: #2E7D32;
+            --bright-green: #43A047;
+            --light-green: #C8E6C9;
+            --pale-green: #F1F8F2;
+            --accent: #F57C00;
+            --accent-dark: #E65100;
+            --light-accent: #FFE0B2;
+            --text: #1a1a1a;
+            --text-secondary: #424242;
+            --text-light: #757575;
+            --border: #E0E0E0;
+            --border-light: #F5F5F5;
+            --blue: #1565C0;
+            --red: #D32F2F;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background:#fafafa; color:var(--text); line-height:1.6;
+        }
+
+        header {
+            position:fixed; top:0; left:0; right:0; height:var(--header-h);
+            background:#fff; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 40px;
+            z-index:1000; box-shadow:var(--shadow-xs);
+        }
+        header h2 {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-spacer { flex:1; }
+        .progress-circle {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--pale-green); border:2px solid var(--medium-green);
+            display:flex; align-items:center; justify-content:center;
+            font-size:11px; font-weight:700; color:var(--dark-green);
+        }
+
+        .sidebar {
+            position:fixed; left:0; top:var(--header-h); width:var(--sidebar-w);
+            height:calc(100vh - var(--header-h)); background:#fff;
+            border-right:1px solid var(--border-light);
+            overflow-y:auto; z-index:100; padding:24px 0;
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+        .nav-label {
+            font-size:10px; font-weight:700; text-transform:uppercase;
+            color:var(--text-light); letter-spacing:1.5px;
+            padding:0 20px; margin-bottom:12px;
+        }
+        .sidebar nav a {
+            display:flex; align-items:center; gap:12px;
+            padding:10px 20px; color:var(--text-secondary);
+            text-decoration:none; font-size:13.5px; font-weight:500;
+            border-left:3px solid transparent;
+            transition: var(--transition); margin:1px 0;
+        }
+        .sidebar nav a:hover {
+            background:rgba(46,125,50,0.06); color:var(--dark-green);
+            border-left-color:rgba(46,125,50,0.3);
+        }
+        .sidebar nav a.active {
+            background:rgba(46,125,50,0.08); color:var(--dark-green);
+            border-left-color:var(--accent); font-weight:600;
+        }
+        .ch-num {
+            display:flex; align-items:center; justify-content:center;
+            width:26px; height:26px; min-width:26px;
+            background:var(--light-green); border-radius:8px;
+            font-size:11px; font-weight:700; color:var(--medium-green);
+            transition: var(--transition);
+        }
+        .sidebar nav a.active .ch-num {
+            background:var(--accent); color:#fff;
+        }
+        .sidebar nav a:hover .ch-num {
+            background:var(--medium-green); color:#fff;
+        }
+
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: calc(var(--header-h) + 3px);
+            min-height:100vh;
+        }
+
+        .hero {
+            background: linear-gradient(160deg, #0D3B10 0%, var(--dark-green) 30%, var(--medium-green) 70%, #388E3C 100%);
+            color:#fff; padding:100px 80px 80px; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-200px; right:-100px;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(245,124,0,0.12) 0%, transparent 70%);
+            border-radius:50%; animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content:''; position:absolute; bottom:-150px; left:-50px;
+            width:400px; height:400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); opacity:0.8; }
+            100% { transform: translate(-30px,20px) scale(1.1); opacity:1; }
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-eyebrow {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            letter-spacing:2.5px; color:rgba(255,255,255,0.6);
+            margin-bottom:16px;
+        }
+        .hero h1 {
+            font-size:48px; font-weight:800; margin-bottom:16px;
+            letter-spacing:-1px; line-height:1.1;
+        }
+        .hero .tagline {
+            font-size:20px; font-weight:300; opacity:0.9;
+            margin-bottom:32px; line-height:1.6; max-width:640px;
+        }
+        .hero-stats {
+            display:flex; gap:32px; flex-wrap:wrap; margin-top:32px;
+        }
+        .hero-stat {
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:var(--radius-md); padding:16px 24px;
+            backdrop-filter:blur(8px);
+        }
+        .hero-stat .num { font-size:28px; font-weight:800; display:block; }
+        .hero-stat .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+        .hero-meta {
+            margin-top:32px; display:flex; gap:24px; flex-wrap:wrap;
+            font-size:12px; opacity:0.5;
+        }
+        .hero-meta span { display:flex; align-items:center; gap:6px; }
+
+        .content {
+            max-width:820px; margin:0 auto; padding:48px 60px 100px;
+        }
+
+        .chapter {
+            padding-top:48px; margin-bottom:32px;
+            padding-bottom:48px; position:relative;
+        }
+        .chapter + .chapter {
+            border-top: 1px solid var(--border-light);
+        }
+        .chapter-label {
+            display:inline-flex; align-items:center; gap:6px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color:#fff; font-size:10px; font-weight:700; padding:4px 14px;
+            border-radius:20px; text-transform:uppercase; letter-spacing:1.5px;
+            margin-bottom:16px; box-shadow: var(--shadow-sm);
+        }
+        .chapter h2 {
+            font-size:34px; font-weight:800; color:var(--dark-green);
+            margin-bottom:8px; letter-spacing:-0.5px; line-height:1.2;
+            position:relative; padding-bottom:16px;
+        }
+        .chapter h2::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:48px; height:3px; border-radius:2px;
+            background: linear-gradient(90deg, var(--accent), rgba(245,124,0,0.2));
+        }
+        .chapter h3 {
+            font-size:22px; font-weight:700; color:var(--text);
+            margin:40px 0 16px; padding-top:24px;
+        }
+        .chapter h3:first-of-type { padding-top:0; }
+        .chapter h4 {
+            font-size:17px; font-weight:700; color:var(--text-secondary);
+            margin:28px 0 10px;
+        }
+        .chapter-intro {
+            font-size:16px; color:var(--text-secondary); margin-bottom:32px;
+            padding-bottom:24px; border-bottom:2px solid var(--light-green);
+            line-height:1.8;
+        }
+        p { margin-bottom:16px; font-size:15px; line-height:1.85; }
+
+        .callout {
+            border-radius:var(--radius-md); padding:24px 28px;
+            margin:28px 0; position:relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .callout:hover { box-shadow: var(--shadow-md); transform:translateY(-1px); }
+        .callout-title {
+            font-size:11px; font-weight:700; text-transform:uppercase;
+            letter-spacing:1.2px; margin-bottom:10px; display:flex;
+            align-items:center; gap:8px;
+        }
+        .callout p:last-child { margin-bottom:0; }
+
+        .callout-elliott {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-left:4px solid var(--medium-green);
+            border:1px solid rgba(46,125,50,0.15);
+            border-left:4px solid var(--medium-green);
+        }
+        .callout-elliott .callout-title { color:var(--dark-green); }
+        .callout-elliott .callout-title::before {
+            content:""; display:inline-flex; align-items:center; justify-content:center;
+            width:22px; height:22px; background:var(--medium-green); border-radius:50%;
+            font-size:10px; color:#fff; font-weight:800;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+        .callout-elliott em { color:var(--dark-green); font-style:italic; }
+
+        .callout-script {
+            background:#fff; border:1px solid rgba(27,94,32,0.12);
+            border-top:3px solid var(--dark-green);
+        }
+        .callout-script .callout-title { color:var(--dark-green); }
+        .callout-script .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--dark-green); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        .callout-tip {
+            background: linear-gradient(135deg, var(--light-accent) 0%, #FFF8F0 100%);
+            border:1px solid rgba(245,124,0,0.15);
+            border-left:4px solid var(--accent);
+        }
+        .callout-tip .callout-title { color:var(--accent-dark); }
+        .callout-tip .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--accent); border-radius:50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        .callout-warning {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F5 100%);
+            border:1px solid rgba(211,47,47,0.12);
+            border-left:4px solid var(--red);
+        }
+        .discontinued-badge {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 6px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .callout-warning .callout-title { color:#C62828; }
+        .callout-warning .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--red); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        .callout-data {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.12);
+            border-left:4px solid var(--blue);
+        }
+        .callout-data .callout-title { color:#0D47A1; }
+        .callout-data .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--blue); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        .featured-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border:1px solid rgba(46,125,50,0.15);
+            border-radius:var(--radius-md);
+            padding:32px 36px;
+            margin:32px 0;
+            box-shadow: var(--shadow-sm);
+            position:relative;
+        }
+        .featured-section::before {
+            content:''; position:absolute; top:0; left:0; right:0;
+            height:4px; background:linear-gradient(90deg, var(--dark-green), var(--accent));
+            border-radius:var(--radius-md) var(--radius-md) 0 0;
+        }
+        .featured-section h3 { color:var(--dark-green); margin-top:0; }
+        .featured-section .role {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            color:var(--medium-green); letter-spacing:1px; margin-bottom:8px;
+        }
+        .featured-section .contact-info {
+            display:flex; gap:24px; flex-wrap:wrap;
+            margin:24px 0; font-size:13px;
+        }
+        .contact-item { display:flex; flex-direction:column; }
+        .contact-label {
+            font-weight:700; color:var(--text-light); font-size:11px;
+            text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;
+        }
+        .contact-value { color:var(--dark-green); font-weight:500; }
+
+        .stat-row { display:flex; gap:16px; margin:28px 0; flex-wrap:wrap; }
+        .stat-card {
+            flex:1; min-width:140px; background:#fff;
+            border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition: var(--transition); position:relative; overflow:hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+        }
+        .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .stat-card .stat-num {
+            font-size:36px; font-weight:800; color:var(--dark-green);
+            letter-spacing:-1px; line-height:1;
+        }
+        .stat-card .stat-label {
+            font-size:11px; color:var(--text-light); margin-top:8px;
+            text-transform:uppercase; letter-spacing:0.8px; font-weight:600;
+        }
+
+        table {
+            width:100%; border-collapse:separate; border-spacing:0;
+            margin:24px 0; font-size:14px;
+            border-radius:var(--radius-md); overflow:hidden;
+            box-shadow: var(--shadow-sm); border:1px solid var(--border-light);
+        }
+        thead { background: linear-gradient(135deg, var(--dark-green), var(--medium-green)); }
+        th {
+            padding:14px 18px; text-align:left; font-weight:600;
+            font-size:12px; color:#fff; text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+        td {
+            padding:12px 18px; border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        tbody tr { transition: var(--transition); background:#fff; }
+        tbody tr:nth-child(even) { background:var(--pale-green); }
+        tbody tr:hover { background:rgba(46,125,50,0.06); }
+        tbody tr:last-child td { border-bottom:none; }
+
+        .collapsible {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); margin:16px 0;
+            overflow:hidden; box-shadow:var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .collapsible:hover { box-shadow:var(--shadow-sm); }
+        .collapsible-header {
+            padding:16px 24px; cursor:pointer; font-weight:600; font-size:15px;
+            display:flex; justify-content:space-between; align-items:center;
+            background:#fff; user-select:none; transition:var(--transition);
+            color:var(--text);
+        }
+        .collapsible-header:hover {
+            background:var(--pale-green); color:var(--dark-green);
+        }
+        .collapsible-header .arrow {
+            display:flex; align-items:center; justify-content:center;
+            width:28px; height:28px; border:1px solid var(--border);
+            border-radius:var(--radius-sm); font-size:11px;
+            transition:var(--transition); color:var(--text-light);
+            flex-shrink:0;
+        }
+        .collapsible.open .arrow {
+            transform:rotate(90deg); background:var(--dark-green);
+            color:#fff; border-color:var(--dark-green);
+        }
+        .collapsible-body {
+            padding:0 24px 24px; display:none;
+            border-top:1px solid var(--border-light);
+            padding-top:20px;
+        }
+        .collapsible.open .collapsible-body { display:block; }
+
+        .crosssell-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+        .crosssell-card {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:20px;
+            box-shadow:var(--shadow-sm); transition:var(--transition);
+            position:relative; overflow:hidden;
+        }
+        .crosssell-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--medium-green), var(--bright-green));
+        }
+        .crosssell-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .crosssell-card h5 {
+            font-size:15px; color:var(--dark-green); margin-bottom:12px; font-weight:700;
+        }
+        .crosssell-card ul { margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary); }
+        .crosssell-card li { margin:6px 0; line-height:1.6; }
+        .crosssell-card li::marker { color:var(--accent); }
+
+        .checklist { list-style:none; padding:0; margin:20px 0; }
+        .checklist li {
+            padding:10px 0 10px 36px; position:relative; font-size:14px;
+            border-bottom:1px solid var(--border-light); color:var(--text-secondary);
+        }
+        .checklist li::before {
+            content:""; position:absolute; left:4px; top:12px;
+            width:18px; height:18px; border:2px solid var(--medium-green);
+            border-radius:4px;
+        }
+
+        .back-to-top {
+            position:fixed; bottom:32px; right:32px;
+            width:48px; height:48px; background:var(--dark-green);
+            color:#fff; border:none; border-radius:50%; font-size:18px;
+            cursor:pointer; opacity:0; visibility:hidden;
+            transition:var(--transition); box-shadow:var(--shadow-lg);
+        }
+        .back-to-top:hover { background:var(--medium-green); transform:translateY(-3px); }
+        .back-to-top.show { opacity:1; visibility:visible; }
+
+        .verified-banner {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.2);
+            border-left:4px solid var(--blue);
+            border-radius:var(--radius-md);
+            padding:14px 22px; margin:24px 0 0;
+            font-size:13px; color:#0D47A1; font-weight:500;
+        }
+        .verified-banner strong { color:#0D47A1; }
+
+        ul.bullets { margin:12px 0 16px; padding-left:24px; font-size:14.5px; color:var(--text-secondary); line-height:1.75; }
+        ul.bullets li { margin:6px 0; }
+        ul.bullets li::marker { color:var(--accent); }
+
+        @media (max-width:1200px) {
+            .sidebar { width:240px; }
+            .main { margin-left:240px; }
+            .content { padding:48px 40px 100px; }
+        }
+        @media (max-width:768px) {
+            .sidebar { width:200px; }
+            .main { margin-left:200px; }
+            header { padding:0 20px; }
+            .hero { padding:60px 30px 40px; }
+            .hero h1 { font-size:36px; }
+            .content { padding:32px 24px 80px; }
+            .chapter h2 { font-size:28px; }
+            .crosssell-grid { grid-template-columns:1fr; }
+            .stat-row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Quest Brand Guide</h2>
+        <div class="header-spacer"></div>
+        <div class="progress-circle">
+            <span id="progress">0%</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="nav-label">Chapters</div>
+        <nav id="sidebar-nav">
+            <a href="#ch1" class="sidebar-link active"><span class="ch-num">1</span> Intro to Quest</a>
+            <a href="#ch2" class="sidebar-link"><span class="ch-num">2</span> Why Quest?</a>
+            <a href="#ch3" class="sidebar-link"><span class="ch-num">3</span> The Lineup</a>
+            <a href="#ch4" class="sidebar-link"><span class="ch-num">4</span> Residential / Small</a>
+            <a href="#ch5" class="sidebar-link"><span class="ch-num">5</span> Medium 120V</a>
+            <a href="#ch6" class="sidebar-link"><span class="ch-num">6</span> Medium 230V</a>
+            <a href="#ch7" class="sidebar-link"><span class="ch-num">7</span> Large Commercial</a>
+            <a href="#ch8" class="sidebar-link"><span class="ch-num">8</span> 3-Phase 746</a>
+            <a href="#ch9" class="sidebar-link"><span class="ch-num">9</span> Hi-E Dry Portable</a>
+            <a href="#ch10" class="sidebar-link"><span class="ch-num">10</span> Engineering</a>
+            <a href="#ch11" class="sidebar-link"><span class="ch-num">11</span> Sizing &amp; Install</a>
+            <a href="#ch12" class="sidebar-link"><span class="ch-num">12</span> Selling Quest</a>
+            <a href="#ch13" class="sidebar-link"><span class="ch-num">13</span> 3A Reframing</a>
+            <a href="#ch14" class="sidebar-link"><span class="ch-num">14</span> FAQ</a>
+            <a href="#ch15" class="sidebar-link"><span class="ch-num">15</span> Quick Reference</a>
+            <a href="#ch16" class="sidebar-link"><span class="ch-num">16</span> Gap Report</a>
+        </nav>
+        <div style="padding:16px 20px; margin:16px 12px 0; background:linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%); border:1px solid rgba(46,125,50,0.2); border-left:3px solid var(--medium-green); border-radius:var(--radius-sm);">
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--dark-green); margin-bottom:6px;">CapEx Advocate</div>
+            <div style="font-size:13px; font-weight:600; color:var(--dark-green); margin-bottom:4px;">Elliott Gorfain</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:2px;"><strong>619-514-3793</strong></div>
+            <div style="font-size:11px; color:var(--text-light); word-break:break-all;">Elliott@GreenThumbDepot.com</div>
+            <a href="#ch15" style="display:inline-block; margin-top:6px; font-size:11px; color:var(--accent-dark); text-decoration:none; font-weight:600;">Full contact &rarr; Ch 15</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Green Thumb Depot</div>
+                <h1>Quest Brand Guide</h1>
+                <p class="tagline">Premium-tier commercial dehumidification from the Therma-Stor / Madison Air family &mdash; engineered transparency with real-world derating data.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="num">12</span>
+                        <span class="label">SKUs Carried</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">876 PPD</span>
+                        <span class="label">Top Single-Phase</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">Madison</span>
+                        <span class="label">Industries Family</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">2026-04-21</span>
+                        <span class="label">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+
+            <div class="verified-banner">
+                <strong>Verified as of 2026-04-21</strong> from questclimate.com spec sheet PDFs + IOMs; pricing from GTD. See the <a href="#ch16" style="color:#0D47A1; text-decoration:underline;">Gap Report</a> (Ch 16) for known limitations including discontinued-on-Quest-site SKUs, the Quest 746 refrigerant transition, and page-vs-PDF spec conflicts you must resolve before quoting.
+            </div>
+
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="ch1">
+                <div class="chapter-label">Chapter 1</div>
+                <h2>Introduction to Quest</h2>
+                <p class="chapter-intro">Quest Climate is a brand of Therma-Stor LLC, a Madison, Wisconsin dehumidification manufacturer that has been shipping commercial-grade climate control since 1977. It is the premium, commercially-focused sister brand to Anden under the Madison Air family &mdash; same ultimate parent, different market positioning, different capacity band, different price point.</p>
+
+                <h3>Who Makes Quest</h3>
+                <p><strong>Therma-Stor LLC</strong> &mdash; headquartered at 4201 Lien Rd, Madison, WI 53704 &mdash; designs, engineers, and assembles the Quest line. Therma-Stor is the warrantor of record on every Quest dehumidifier's limited warranty. When a customer files a claim, the legal entity they're dealing with is Therma-Stor LLC, not &ldquo;Quest Climate&rdquo; and not &ldquo;Madison Industries.&rdquo;</p>
+                <p><strong>Madison Industries</strong> acquired Therma-Stor in <strong>November 2017</strong>. Eight years later, in <strong>May 2025</strong>, Madison Industries also acquired Research Products Corporation (RPC) &mdash; Anden's parent. That means as of mid-2025, Quest and Anden are sister brands under the same corporate roof: Madison Air.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Corporate Timeline</div>
+                    <p><strong>1977:</strong> Therma-Stor founded in Madison, WI (per thermastor.com/about &mdash; established to apply advanced heat-transfer tech to residential and commercial markets).</p>
+                    <p><strong>Nov 2017:</strong> Madison Industries acquires Therma-Stor (Quest).</p>
+                    <p><strong>May 2025:</strong> Madison Industries acquires RPC &mdash; Research Products Corporation (Anden's parent).</p>
+                    <p><strong>Today (April 2026):</strong> Quest and Anden are sister brands under Madison Air. Different product positioning, shared corporate ownership. Note: Therma-Stor and RPC remain <em>separate subsidiaries</em> under the same parent &mdash; not a single merged company.</p>
+                    <p><strong>Sales takeaway:</strong> When a customer asks &ldquo;Quest or Anden?&rdquo; the honest answer is: <em>different positioning, same parent. Anden is the cultivation specialist. Quest is the broader commercial/industrial play with a longer commercial track record and transparent derating data.</em></p>
+                </div>
+
+                <h3>Where Quest Sits in the GTD Lineup</h3>
+                <p>Quest is the <strong>premium tier</strong> in the GTD dehumidifier catalog. Above Anden on price, above Leizig on brand recognition, above Hooga on commercial depth. The entire pitch for Quest leans on <em>engineering transparency</em> and <em>commercial track record</em>. We're not going to win a Quest deal on price &mdash; Elliott is open about this.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p><em>&ldquo;Quest is even more expensive typically than Andan. So it's not one I would recommend if we're trying to save you guys some money.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Elliott is honest about this up front, and so are we. Quest is a premium-tier buy. If the customer's primary constraint is capex, Quest isn't the pivot &mdash; Leizig or Hooga is. Quest is the pivot when the customer's primary constraint is <strong>engineering transparency</strong>, <strong>commercial service history</strong>, or <strong>needing a specific capacity class</strong> (like the only 480V 3-phase commercial option in the GTD lineup, the Quest 746).</p>
+                </div>
+
+                <h3>What This Guide Assumes</h3>
+                <p>This guide lives alongside the <strong>GTD Master Sales Framework v2</strong>. Everything in that framework &mdash; Three Tens (Belfort), SPIN (Rackham), Challenger teach, Gap Selling (Keenan), Voss tactical empathy, Klaff frame control, 3A Reframing (Hormozi), Blount 30-Day Rule &mdash; applies here verbatim. This document layers the Quest-specific knowledge on top: spec honesty, the warranty-structure gotcha, Elliott's Leizig pivot for price objections, and the engineering-transparency Challenger teach that wins Quest deals against Anden.</p>
+                <p>If you haven't read the Master Sales Framework yet, read it first. This guide assumes you know what &ldquo;acknowledge, associate, ask&rdquo; means without a footnote, and that &ldquo;CapEx&rdquo; in Elliott's vocabulary refers to facility-capital-equipment conversations rather than consumables.</p>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-label">Chapter 2</div>
+                <h2>Why Quest? The Engineering-Transparency Pitch</h2>
+                <p class="chapter-intro">Quest wins on five things: published 80/60 + 75/50 derating data on every current spec sheet, patented M-CoRR Multi-Coil Refrigeration, a multi-decade commercial track record from Therma-Stor in Madison WI, the structured 5-year warranty coverage window (1 year full + 4 additional years limited on refrigeration parts &mdash; condenser, evaporator, compressor), and the only 480V 3-phase option (Quest 746) in the GTD commercial dehu lineup. But we frame the warranty honestly &mdash; it's NOT a flat 5-year warranty.</p>
+
+                <h3>1. Published 75&deg;F/50%RH Derating &mdash; The Challenger Teach</h3>
+                <p>This is the single biggest Challenger-teach moment in the Quest playbook. Every current Quest spec sheet publishes capacity at <strong>two rating points</strong>, not one:</p>
+                <ul class="bullets">
+                    <li><strong>80&deg;F / 60%RH</strong> &mdash; the AHAM DH-1 design-load rating point. Every dehu on the market publishes this.</li>
+                    <li><strong>75&deg;F / 50%RH</strong> &mdash; closer to late-flower room conditions in cultivation. Quest publishes this on every current spec sheet. Most competitors don't.</li>
+                </ul>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p><em>&ldquo;If you look on any of the spec sheets, you can see like, the Quest spec sheets... show eighty, sixty, and then I think they show, like, seventy, fifty or something as well. So you can kind of get an idea of how quickly that range drops down.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Elliott's paraphrase is close but not exact &mdash; per current Quest spec sheets, the cooler operating point they publish is actually <strong>75&deg;F / 50%RH</strong>, not 70/50. Don't correct Elliott to a customer; just use the accurate 80/60 + 75/50 framing yourself. The <em>spirit</em> of what he's saying is right: Quest publishes a cooler derating point so you can see how capacity drops in real-world grow conditions.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p><em>&ldquo;DHUs are rated at 80 degrees Fahrenheit to 60% relative humidity. But most real world conditions are lower than that. And as you get lower temp and lower humidity, DHUs do not function nearly as well.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is Elliott's expertise flex. Most salespeople quote 80/60 numbers and walk away. Elliott &mdash; and by extension, GTD reps quoting Quest &mdash; bring up derating proactively because the customer will run into it in late flower and blame the equipment. Quest's 75/50 publication lets us show the customer what their unit <em>actually</em> does at the conditions they'll actually run.</p>
+                </div>
+
+                <h3>2. M-CoRR Multi-Coil Refrigeration (Quest's Patented Efficiency Architecture)</h3>
+                <p>Every current Quest spec sheet features the same architectural callout: <em>&ldquo;Patented M-CoRR&trade; Technology: multi-coil design achieves highest efficiency available in its class.&rdquo;</em> M-CoRR is Quest's engineered term for their multi-coil refrigeration circuit topology &mdash; distinct from the generic &ldquo;hot-gas bypass&rdquo; language that some competitors use for similar thermodynamic goals.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Don't Fabricate M-CoRR Internals</div>
+                    <p>Quest's published materials do NOT use &ldquo;hot gas bypass&rdquo; language. If a customer asks whether M-CoRR is hot-gas bypass, the honest answer is: <em>&ldquo;Quest doesn't publicly disclose the internal refrigeration-circuit architecture &mdash; M-CoRR is their engineered term for the multi-coil design. What they do publish is efficiency per kWh and the derating curves. Let me show you the spec sheet.&rdquo;</em> Don't attribute hot-gas-bypass to Quest on Quest's behalf.</p>
+                </div>
+
+                <h3>3. Variable-Speed EC Motor (On Specific SKUs Only)</h3>
+                <p>Variable-speed EC motors are a real efficiency and service-life differentiator vs. standard PSC fan motors. But do NOT imply this is universal across the Quest lineup. Per our source audit:</p>
+                <ul class="bullets">
+                    <li><strong>Quest 100 spec sheet</strong> &mdash; explicitly lists &ldquo;Variable speed EC Motor&rdquo; in features.</li>
+                    <li><strong>Quest 335 product page</strong> &mdash; explicitly lists &ldquo;Variable Speed EC Motor&rdquo; in features.</li>
+                    <li><strong>Quest 155, 205, 225, 506, 746, 876</strong> &mdash; spec sheets do NOT call out EC motor. Don't assume.</li>
+                </ul>
+                <p>When a customer asks &ldquo;does this one have a variable-speed EC motor?&rdquo; the safe answer is: <em>&ldquo;Quest calls out EC motors on the 100 and 335 specifically. On the other SKUs, the spec sheet doesn't specify &mdash; I don't want to guess, so let me verify with Quest if it matters for your install.&rdquo;</em></p>
+
+                <h3>4. MERV-13 Filtration on Every Current Overhead Unit</h3>
+                <p>Quest publishes: <em>&ldquo;Superior MERV-13 Filtration: removes more harmful contaminants from the air, such as mold, bacteria, and virus carriers.&rdquo;</em> The Quest 506 spec sheet adds: <em>&ldquo;20% more effective than MERV-11.&rdquo;</em> Every current overhead Quest (100, 155, 205, 225, 335, 506, 746, 876) ships with MERV-13. The portable Hi-E Dry line uses MERV-10 (140) and MERV-11 (195) &mdash; different use case (restoration vs. cultivation), different filter goal.</p>
+
+                <h3>5. Therma-Stor Limited Warranty &mdash; The Honest Version</h3>
+                <p>Quest's product pages use the marketing shorthand &ldquo;5 Year&rdquo; or &ldquo;5 Year Limited.&rdquo; That's technically accurate but hides the structured nature of the actual warranty. Here is the honest version, word-for-word from the Therma-Stor legal text in every current Quest IOM:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quest / Therma-Stor Limited Warranty (Structured)</div>
+                    <p><strong>Year 1 (First Year):</strong> Full warranty &mdash; parts AND labor AND freight, no charge to end-user. Everything covered.</p>
+                    <p><strong>Years 2&ndash;5 (Second Through Fifth Year):</strong> Limited to <strong>condenser, evaporator, and compressor</strong> only. Therma-Stor supplies the replacement part. End-user is responsible for labor and transportation charges.</p>
+                    <p><strong>Not covered (any year):</strong> Electronics, sensors, blowers, fans, filters, cabinet (in years 2&ndash;5); corrosion, freezing, tampering, modification, unauthorized installation (in any year).</p>
+                    <p><strong>Non-transferable.</strong> Only extends to the original end-user.</p>
+                    <p><strong>Registration:</strong> thermastor.com/registration</p>
+                    <p><strong>Warrantor of record:</strong> Therma-Stor LLC, 4201 Lien Rd, Madison, WI 53704. Service phone: 1-800-533-7533.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; How to Frame Warranty Honestly</div>
+                    <p>When a customer asks &ldquo;what's the warranty?&rdquo; don't say &ldquo;5 years.&rdquo; That's the marketing shorthand and it gets GTD in trouble when year 3 comes and they owe labor on a compressor swap.</p>
+                    <p>Correct framing: <em>&ldquo;Quest's warranty is structured. Year 1 is full &mdash; parts, labor, freight, everything. Years 2 through 5 cover the compressor, condenser, and evaporator &mdash; the refrigeration-circuit parts that are most expensive to replace &mdash; but the labor and shipping is on you. Electronics and fans are only covered in year 1. Want me to walk you through what that looks like in practice for your facility?&rdquo;</em></p>
+                    <p>That honesty builds trust faster than &ldquo;5-year warranty&rdquo; ever will &mdash; and prevents a year-3 complaint that kills the referral.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says (verbatim, transcript L1610)</div>
+                    <p><em>&ldquo;So now that Quest and Andan are both under Thermostor, we've actually had a lot of feedback that their service has kinda dropped off, and it's hard to get ahold of them, and it's harder to get things serviced and whatnot.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Elliott has flagged real-world service-response concerns in the cultivation community since the Madison/Thermastor consolidation. Note: &ldquo;Andan&rdquo; and &ldquo;Thermostor&rdquo; are auto-transcription renderings of Anden and Therma-Stor. This is NOT a reason to avoid Quest &mdash; the product is still top-tier, and the multi-decade commercial track record is real. It IS a reason to position GTD as the service advocate. When a customer files a warranty claim, <strong>GTD coordinates</strong>. We don't hand them the 1-800-533-7533 number and disappear.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Elliott Gorfain &mdash; Your CapEx Advocate (Keep This in Your Back Pocket)</div>
+                    <p>For any commercial Quest deal (Quest 335 / 506 / 746 / 876), loop Elliott in early. He handles all commercial Quest CapEx for GTD:</p>
+                    <ul class="bullets">
+                        <li><strong>Phone:</strong> 619-514-3793</li>
+                        <li><strong>Email:</strong> Elliott@GreenThumbDepot.com</li>
+                        <li><strong>Role:</strong> Director of Sales and Cultivation Strategy</li>
+                    </ul>
+                    <p><em>&ldquo;CapEx is 90% of what I do, if not more, honestly.&rdquo;</em> &mdash; Elliott. Full contact block also in <a href="#ch15">Chapter 15 (Quick Reference)</a>.</p>
+                </div>
+
+                <h3>Quest's Differentiators Summarized</h3>
+                <div class="crosssell-grid">
+                    <div class="crosssell-card">
+                        <h5>Engineering Transparency</h5>
+                        <ul>
+                            <li>Published 80/60 AND 75/50 on every current spec sheet</li>
+                            <li>AHAM DH-1 methodology disclosed</li>
+                            <li>MCA / MOP / recommended breaker published per model</li>
+                            <li>48 years of commercial track record</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Commercial Depth</h5>
+                        <ul>
+                            <li>The only 480V 3-phase option (Quest 746)</li>
+                            <li>Highest single-phase capacity (Quest 876, 876 PPD)</li>
+                            <li>Patented M-CoRR multi-coil refrigeration</li>
+                            <li>MERV-13 on every current overhead</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Honest Warranty</h5>
+                        <ul>
+                            <li>Year 1 full (parts + labor + freight)</li>
+                            <li>Years 2-5 on compressor/condenser/evaporator (end-user pays labor/freight)</li>
+                            <li>Warrantor of record: Therma-Stor LLC, Madison WI</li>
+                            <li>Non-transferable to subsequent owners</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Honest Caveats</h5>
+                        <ul>
+                            <li>Premium pricing vs. Anden (Elliott confirms)</li>
+                            <li>Post-consolidation service concerns (Elliott flagged)</li>
+                            <li>3 GTD-carried SKUs discontinued on Quest's site</li>
+                            <li>Quest 746 mid-refrigerant-transition</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 3 -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-label">Chapter 3</div>
+                <h2>Understanding the Lineup</h2>
+                <p class="chapter-intro">GTD carries 12 Quest SKUs. Quest's own manufacturer-level family structure (Overhead / Dual / Hi-E Dry) doesn't map cleanly to GTD's product-listing sort. Here is the master table, grouped by how you should think about them in a sales conversation: capacity band + voltage class. Every spec in this table comes from a Quest spec-sheet PDF or product page &mdash; zero GTD sourcing.</p>
+
+                <h3>Master SKU Table (All 12 GTD-Carried Quest Units)</h3>
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Voltage</th>
+                            <th>80/60 PPD</th>
+                            <th>75/50 PPD</th>
+                            <th>Breaker</th>
+                            <th>Refrigerant</th>
+                            <th>MSRP</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Quest Dual 105 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>105</td><td>74</td><td>[NF]</td><td>R410A</td><td>$1,799.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Quest 100</td><td>120V 1&phi;</td><td>105*</td><td>70</td><td>15A</td><td>R454B</td><td>$2,299.95</td><td>Current</td></tr>
+                        <tr><td>Quest 155</td><td>120V 1&phi;</td><td>155</td><td>90</td><td>15A</td><td>R454B</td><td>$3,299.95</td><td>Current</td></tr>
+                        <tr><td>Quest 205</td><td>120V 1&phi;</td><td>200</td><td>135</td><td>25A</td><td>R454B</td><td>$4,399.95</td><td>Current</td></tr>
+                        <tr><td>Quest Dual 165 <span class="discontinued-badge">DISCONTINUED</span></td><td>230V 1&phi;</td><td>165</td><td>112</td><td>[NF]</td><td>R410A</td><td>$1,379.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Quest 225</td><td>208/230V 1&phi;</td><td>225</td><td>130</td><td>15A</td><td>R454B</td><td>$3,799.95</td><td>Current</td></tr>
+                        <tr><td>Quest 335</td><td>208/230V 1&phi;</td><td>345</td><td>221</td><td>15A</td><td>R454B</td><td>$5,799.95</td><td>Current</td></tr>
+                        <tr><td>Quest 506</td><td>208/230V 1&phi;</td><td>500</td><td>320</td><td>25A</td><td>R454B</td><td>$8,829.95</td><td>Current</td></tr>
+                        <tr><td>Quest 876 <span class="discontinued-badge">DISCONTINUED</span></td><td>230V 1&phi;</td><td>876</td><td>614</td><td>45A</td><td>R410A</td><td>$14,599.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Quest 746</td><td>480V 3&phi;</td><td>746/730&dagger;</td><td>530/480&dagger;</td><td>10A</td><td>R410A/R454B&dagger;</td><td>$12,999.95</td><td>Transition</td></tr>
+                        <tr><td>Hi-E Dry 140 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>135*</td><td>90</td><td>15A</td><td>R454B</td><td>$3,899.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Hi-E Dry 195 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>195</td><td>145</td><td>20A min</td><td>R454B</td><td>$4,099.95</td><td>Disc. on Quest site</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p style="font-size:13px; color:var(--text-light);">*Quest 100 labeled &ldquo;100&rdquo; but current spec sheet rates 105 PPD @ 80/60. Hi-E Dry 140 labeled &ldquo;140&rdquo; but current spec sheet rates 135 PPD. Legacy marketing names. <br> &dagger; Quest 746 mid-refrigerant-transition: R410A PDF (746 PPD @ 80/60, 530 @ 75/50) vs R454B product page (730 PPD @ 80/60, 480 @ 75/50). Verify with Quest which variant is shipping before quoting. See <a href="#ch8">Chapter 8</a>.</p>
+
+                <h3>Three Quest Families (How Quest Organizes Its Own Line)</h3>
+
+                <h4>1. Overhead / Single-Circuit</h4>
+                <p>Quest 100, 155, 205, 225, 335, 506, 746, 876. Cabinet designed for overhead mounting with integrated lift/hang points. 120V units run on NEMA 5-15P or 5-20P plugs. 230V units use NEMA 6-15P or 6-20P. The 746 is the only 480V 3-phase. The 746 and 876 hardwire.</p>
+
+                <h4>2. Dual / Ducted-Overhead</h4>
+                <p>Historical family. &ldquo;Dual&rdquo; in Quest's naming means the unit can either hang overhead <em>or</em> be ducted to keep the physical unit in an adjacent space while blowing conditioned air into the target room. Legacy line that has been largely consolidated into the single-Quest 100/155/205/225 chassis with integrated hang points. GTD only carries Dual 105 and Dual 165 now, and both are <strong>discontinued on Quest's site</strong> &mdash; final-run legacy R410A inventory.</p>
+
+                <h4>3. Hi-E Dry / Portable</h4>
+                <p>Hi-E Dry 140 (wheeled, collapsible) and Hi-E Dry 195. Contractor/restoration positioning rather than cultivation. Internal condensate pump, long-reach drain hose (20&ndash;33 ft), long power cord (10&rsquo;&ndash;25&rsquo;), lower-MERV filtration focused on moisture removal rather than air cleaning. Still useful in cultivation for rapid-deploy portable moisture removal during maintenance or disaster recovery.</p>
+
+                <h3>Variant Naming Convention</h3>
+                <ul class="bullets">
+                    <li><strong>Model number</strong> = roughly the pint-per-day capacity at 80&deg;F/60%RH. Legacy marketing name. Actual spec-sheet rating may differ slightly (Quest 100 &rarr; 105 PPD; Hi-E Dry 140 &rarr; 135 PPD).</li>
+                    <li><strong>&ldquo;Dual&rdquo; prefix</strong> = legacy Dual family (overhead-or-ducted flexibility).</li>
+                    <li><strong>&ldquo;Hi-E Dry&rdquo;</strong> = portable/wheeled line.</li>
+                    <li><strong>Voltage suffix</strong> in full model name (&ldquo;208/230V&rdquo;, &ldquo;480V&rdquo;) indicates electrical class.</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Three Discontinued-on-Quest-Site SKUs</div>
+                    <p>Three of the 12 GTD-carried Quest SKUs are marked <strong>discontinued on questclimate.com</strong>, but GTD is still selling remaining stock. Before quoting any of these, verify inventory with Quest / Therma-Stor:</p>
+                    <ul class="bullets">
+                        <li><strong>Quest Dual 105</strong> <span class="discontinued-badge">DISCONTINUED</span> ($1,799.95) &mdash; successor: Quest 100</li>
+                        <li><strong>Quest Dual 165</strong> <span class="discontinued-badge">DISCONTINUED</span> ($1,379.95) &mdash; successor: Quest 225</li>
+                        <li><strong>Quest 876</strong> <span class="discontinued-badge">DISCONTINUED</span> ($14,599.95) &mdash; no single-phase successor; upgrade path is the 480V 3-phase Quest 746 (<a href="#ch8">see Ch 8</a>)</li>
+                    </ul>
+                    <p>Script: <em>&ldquo;I want to flag something upfront &mdash; that model was discontinued by Quest but we still have inventory. I want to confirm we can actually ship it to you before I finalize the quote. Let me check with our supplier and circle back in 15 minutes. Is that OK?&rdquo;</em></p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 4 -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-label">Chapter 4</div>
+                <h2>Residential &amp; Small Commercial (Dual 105, Quest 100)</h2>
+                <p class="chapter-intro">The 120V entry-point in the Quest lineup. Two SKUs at this capacity band: the legacy Quest Dual 105 (discontinued on Quest's site, still at GTD) and its current successor, the Quest 100. Both are 120V NEMA 5-15P &mdash; standard household outlet. Target customer: small-room cultivator, basement operator, retrofit without spare electrical capacity.</p>
+
+                <h3>Quest Dual 105 (Discontinued &mdash; Final-Run R410A) &mdash; $1,799.95</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued on Quest Site &mdash; Verify Stock Before Quoting</div>
+                    <p>Quest's product page reads: <em>&ldquo;Product is discontinued; successor is the Quest 100.&rdquo;</em> GTD is still listing remaining stock at $1,799.95. Before quoting, confirm with Quest / Therma-Stor that inventory is actually available. If not, pivot the customer to the <strong>Quest 100</strong> at $2,299.95 (R454B, current-refrigerant, supported long-term).</p>
+                </div>
+                <ul class="bullets">
+                    <li><strong>Capacity:</strong> 105 PPD @ 80/60 | 74 PPD @ 75/50</li>
+                    <li><strong>Electrical:</strong> 110&ndash;120V, 1&phi;, 60 Hz &mdash; 4.9A current draw, 530W. MCA/MOP/breaker: [NOT FOUND IN SOURCE] (no accessible spec sheet on Quest's current resources page).</li>
+                    <li><strong>Dimensions:</strong> 20.25&Prime; W &times; 21.75&Prime; H &times; 38&Prime; L | 140 lb</li>
+                    <li><strong>Refrigerant:</strong> R410A (legacy) | 1 lb 10 oz charge</li>
+                    <li><strong>Filter:</strong> MERV-11, 16&Prime; &times; 20&Prime; &times; 2&Prime; | CFM: 257</li>
+                    <li><strong>Drain:</strong> 3/4&Prime; Threaded NPT</li>
+                    <li><strong>Control type:</strong> [NOT FOUND IN SOURCE] (older Dual-series documentation delisted on Quest's current /resources/)</li>
+                </ul>
+
+                <h3>Quest 100 (Current R454B, Direct Successor to Dual 105) &mdash; $2,299.95</h3>
+                <p>The Quest 100 is the current-catalog entry-level Quest. R454B refrigerant, variable-speed EC motor (one of only two Quest SKUs that explicitly lists EC motor on the spec sheet; the other is the Quest 335). Standard household 120V NEMA 5-15P plug. 15A circuit.</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr><th>Metric</th><th>@ 80&deg;F / 60%RH</th><th>@ 75&deg;F / 50%RH</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Water Removal</td><td>105 PPD</td><td>70 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>7.5 P/kWh</td><td>6.0 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>3.5 L/kWh</td><td>2.8 L/kWh</td></tr>
+                        <tr><td>Current Draw</td><td>5.0A</td><td>4.4A (page)</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Quest 100 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 110&ndash;120V, 1&phi;, 60 Hz | MCA 15A | MOP 15A | Recommended breaker 15A | 540W | 10&rsquo; NEMA 5-15P cord (spec sheet) / 9&rsquo; (product page) [CONFLICTING &mdash; use spec sheet 10&rsquo;]</li>
+                    <li><strong>BTU:</strong> 6,800 total | 2,000 motor load | 4,800 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 24&Prime; L &times; 16&Prime; W &times; 14.5&Prime; H | 60 lb</li>
+                    <li><strong>Refrigerant:</strong> R454B (A2L) | 1 lb 2 oz charge</li>
+                    <li><strong>Fans:</strong> Variable speed EC Motor (explicit on spec sheet)</li>
+                    <li><strong>Filter:</strong> MERV-13, 12&Prime; &times; 14&Prime; &times; 1&Prime; | CFM 280</li>
+                    <li><strong>Drain:</strong> 3/4&Prime; Threaded NPT</li>
+                    <li><strong>Control:</strong> Digital Onboard or External (per spec sheet)</li>
+                    <li><strong>Operating range:</strong> 55&deg;F Min &ndash; 95&deg;F Max (spec sheet) / 56&deg;F min (product page) [CONFLICTING]</li>
+                </ul>
+                    </div>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quest 100 &mdash; Spec-Sheet vs Product-Page Conflict (Flag in Quote)</div>
+                    <p>The Quest 100 product page lists &ldquo;100 Pints/Day @ 80&deg;F/60%RH.&rdquo; The current A2L/R454B spec sheet PDF (PN 4044590) lists &ldquo;105&rdquo; at the same condition. Both are current Quest-authored documents. Per our source-authority rule (spec-sheet PDF is authoritative for capacity and efficiency), we use <strong>105 PPD</strong>.</p>
+                    <p><strong>When quoting:</strong> use 105 PPD from the spec-sheet PDF. If a customer cross-references the product page and flags the discrepancy, explain: <em>&ldquo;The &lsquo;100&rsquo; is the legacy model name carried over from the R410A generation. The current R454B unit is rated 105 PPD on the spec-sheet PDF, which Quest's engineering team maintains. The product page lists the marketing-name figure of 100. We quote the PDF number because it's the engineering source. I can share the PDF if you want to verify.&rdquo;</em></p>
+                </div>
+
+                <h4>A2L / R454B Installation Note</h4>
+                <p>R454B is classified as A2L &mdash; mildly flammable &mdash; which triggers specific installation requirements per the IOM. The Quest 100 IOM specifies a <strong>minimum floor area of 28 m&sup2;</strong> (roughly 300 sq ft) for installation. This is not a derating &mdash; it's a safety floor area for refrigerant diffusion. Mention this in residential and tight-space installs.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">When the Quest 100 Wins a Deal</div>
+                    <p>Customer: small grow room (&le;300 sq ft), standard 15A household outlet, wants a brand-name unit with commercial engineering but isn't ready to commit to a 230V retrofit. The Quest 100 at $2,299.95 is the right sell. Against a same-capacity Anden or Hooga unit at lower price, lead with: 105 PPD per the spec-sheet PDF, variable-speed EC motor (explicit on spec sheet), and the 80/60 + 75/50 derating data so they can see what it actually delivers at late-flower conditions.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 5 -->
+            <section class="chapter" id="ch5">
+                <div class="chapter-label">Chapter 5</div>
+                <h2>Medium Commercial 120V (Quest 155, 205, Hi-E Dry 195, Hi-E Dry 140)</h2>
+                <p class="chapter-intro">The 120V medium-commercial band. Four SKUs at this voltage class: Quest 155 (single-room flower at 15A), Quest 205 (high-capacity 120V at 25A &mdash; unusual for 200 PPD and a real Quest differentiator), plus the Hi-E Dry portable line. Use case: small-to-medium cultivation on standard residential electrical service, or retrofits without spare 230V capacity.</p>
+
+                <h3>Quest 155 &mdash; $3,299.95</h3>
+                <p>The sweet-spot 120V overhead Quest. 155 PPD at 80/60, 90 PPD at 75/50 &mdash; honest about the derating. Runs on a standard 15A household circuit with NEMA 5-15P plug. Shares a chassis with the Quest 205 (120V) and Quest 225 (230V) &mdash; same 26.8&Prime; &times; 23.6&Prime; &times; 20.9&Prime; cabinet, same 18&Prime; &times; 18&Prime; &times; 2&Prime; MERV-13 filter.</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>155 PPD</td><td>90 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>8.5 P/kWh</td><td>5.6 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>4.0 L/kWh</td><td>2.6 L/kWh</td></tr>
+                        <tr><td>Current</td><td>6.9A</td><td>5.7A (page)</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Quest 155 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 110&ndash;120V, 1&phi;, 60 Hz | MCA 15A | MOP 15A | Breaker 15A | 750W | 9&rsquo; 14/3 SJTW NEMA 5-15P</li>
+                    <li><strong>BTU:</strong> 9,700 total | 2,600 motor | 7,100 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 26.8&Prime; L &times; 23.6&Prime; W &times; 20.9&Prime; H | 130 lb</li>
+                    <li><strong>Refrigerant:</strong> R454B, 3 lb charge</li>
+                    <li><strong>Filter:</strong> MERV-13, 18&Prime; &times; 18&Prime; &times; 2&Prime; | CFM 500</li>
+                    <li><strong>Control:</strong> Digital Onboard or External</li>
+                    <li><strong>Variable-speed EC motor:</strong> [NOT FOUND IN SOURCE on Quest 155 spec sheet] &mdash; do not claim</li>
+                </ul>
+                    </div>
+                </div>
+
+                <h3>Quest 205 &mdash; $4,399.95</h3>
+                <p>Unusual 120V unit &mdash; most 200+ PPD dehus are 230V. Quest engineered this one to let cultivators add 200 PPD of capacity to a space that doesn't have spare 230V service. Trade-off: 25A breaker required (not a standard 15A outlet). Shares the same chassis as the 155 and 225.</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>200 PPD</td><td>135 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>7.7 P/kWh</td><td>5.4 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>3.6 L/kWh</td><td>2.6 L/kWh</td></tr>
+                        <tr><td>Current</td><td>10.0A</td><td>8.9A (page)</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 110&ndash;120V | MCA 15A | MOP <strong>25A</strong> | Recommended breaker <strong>25A</strong> | 1100W | 9&rsquo; NEMA 5-15P</li>
+                    <li><strong>BTU:</strong> 12,800 total</li>
+                    <li><strong>Dimensions:</strong> 26.8&Prime; L &times; 23.6&Prime; W &times; 20.9&Prime; H | 130 lb (chassis-mate with 155 and 225)</li>
+                    <li><strong>Refrigerant:</strong> R454B, 3 lb 2 oz</li>
+                    <li><strong>Filter:</strong> MERV-13, 18&Prime; &times; 18&Prime; &times; 2&Prime; | CFM 575</li>
+                    <li><strong>Control:</strong> Digital Onboard, low-voltage terminal block for external</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Qualifying the 205 vs. 225</div>
+                    <p>When a customer is between the 120V Quest 205 and the 230V Quest 225, the electrical question is everything. If they have spare 230V capacity, Elliott's voltage philosophy says pick the 225 (see <a href="#ch6">Ch 6</a>). If the facility is wired only for 120V/25A &mdash; a basement room, a garage retrofit, a leased space &mdash; the 205 is the right call and the 225 is not a real option.</p>
+                </div>
+
+                <h3>Quest Hi-E Dry 195 <span class="discontinued-badge">DISCONTINUED</span> &mdash; $4,099.95</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued on Quest Site &mdash; GTD Stocks Legacy Inventory</div>
+                    <p>Quest's product page states: <em>&ldquo;This product has been discontinued&rdquo;</em> &mdash; Quest notes they &ldquo;redesigned the Quest HI-E DRY 195 utilizing a more environmentally-friendly refrigerant&rdquo; and redirects to the successor. <strong>GTD still carries final-run inventory at $4,099.95.</strong> Before quoting, confirm stock with Quest / Therma-Stor. This remains a legitimate buy for restoration contractors who want the current unit; just verify availability.</p>
+                </div>
+                <p>The largest portable in the Quest lineup. 195 PPD at 80/60, 145 PPD at 75/50. Wheeled cabinet, internal condensate pump capable of lifting water 17 feet, 30-foot drain hose. Unlike the overhead units, this one is designed for rapid-deploy restoration work &mdash; disaster recovery, water-damage remediation, temporary cultivation setup.</p>
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Hi-E Dry 195 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 110&ndash;120 VAC, 1&phi;, 60 Hz | MCA 17A | MOP 25A | Breaker <strong>20A minimum</strong> | 1,385W | 10&rsquo; 14ga NEMA 5-20P (20A plug)</li>
+                    <li><strong>BTU:</strong> 13,400 total | 4,500 motor | 8,900 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 19&Prime; L &times; 20&Prime; W &times; 42&Prime; H | 130 lb</li>
+                    <li><strong>Refrigerant:</strong> R454B, 1 lb 12 oz</li>
+                    <li><strong>Filter:</strong> MERV-11, 16&Prime; &times; 20&Prime; &times; 2&Prime; | CFM 610</li>
+                    <li><strong>Drain:</strong> 1/4&Prime; ID push-to-connect | 30-ft hose (product page &ldquo;30&rsquo;&rdquo; and &ldquo;33&rsquo;&rdquo; internally conflict; use 30&rsquo;)</li>
+                    <li><strong>Control:</strong> Onboard digital dehumidistat</li>
+                    <li><strong>Operating range:</strong> 56&deg;F Min &ndash; 95&deg;F Max (product page) &mdash; note: spec sheet has a typo &ldquo;95&deg;F Min&rdquo; that should read &ldquo;95&deg;F Max.&rdquo;</li>
+                </ul>
+                    </div>
+                </div>
+
+                <h3>Quest Hi-E Dry 140 Portable <span class="discontinued-badge">DISCONTINUED</span> &mdash; $3,899.95</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued on Quest Site &mdash; GTD Stocks Legacy Inventory</div>
+                    <p>Quest's Hi-E Dry 140 product URL (/dehumidifiers/hi-e-dry-140/) now returns 404 &mdash; the listing has been removed from questclimate.com. <strong>GTD still carries inventory at $3,899.95.</strong> Before quoting, verify stock with Quest / Therma-Stor. Quest's successor line is the redesigned environmentally-friendly portable referenced on the 195 discontinuation notice.</p>
+                </div>
+                <p>Smaller portable. Rated &ldquo;140&rdquo; but current R454B/A2L spec sheet lists 135 PPD at 80/60, 90 PPD at 75/50. 12-inch recessed wheels, 25-foot power cord &mdash; the longest cord in the Quest lineup. Collapsible stacking design for truck-bed transport. Internal condensate pump lifts 20 feet, with a 33-foot drain hose.</p>
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Hi-E Dry 140 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 110&ndash;120V, 1&phi;, 60 Hz | MCA 15A | MOP 15A | Breaker 15A | 780W | <strong>25&rsquo;</strong> 14/3 SJTW NEMA 5-15P</li>
+                    <li><strong>BTU:</strong> 8,850 total | 2,650 motor | 6,200 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 20&Prime; L &times; 24.5&Prime; W &times; 18&Prime; H | 85 lb (lightest overhead-or-portable Quest)</li>
+                    <li><strong>Refrigerant:</strong> R454B, 1 lb 3 oz</li>
+                    <li><strong>Filter:</strong> MERV-10, 12&Prime; &times; 14&Prime; &times; 1&Prime; | CFM 300</li>
+                    <li><strong>Drain:</strong> 3/8&Prime; Push to Connect | 33-ft hose | 20-ft vertical lift</li>
+                    <li><strong>Control:</strong> Onboard Digital</li>
+                </ul>
+                    </div>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Hi-E Dry 140 Current-Draw Anomaly</div>
+                    <p>The product page notes current draw is <em>higher</em> at 75&deg;F/50%RH (7.3A) than at 80&deg;F/60%RH (6.8A). This is atypical &mdash; current draw usually drops with lower load. If a customer is installing on a borderline-amp circuit, verify with Quest before finalizing the breaker size. Quote it as 7.3A worst-case, not 6.8A.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 6 -->
+            <section class="chapter" id="ch6">
+                <div class="chapter-label">Chapter 6</div>
+                <h2>Medium Commercial 230V (Quest 165, 225, 335)</h2>
+                <p class="chapter-intro">The 230V single-phase workhorses of the Quest lineup. When the customer has 230V service, Elliott's voltage philosophy says this is where you go. The Quest 225 is the current-catalog mainline 230V overhead; the Quest 335 is Quest's most-efficient single-cabinet unit at 8.5 P/kWh. The Quest Dual 165 is the legacy R410A still-in-inventory option.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Voltage Philosophy</div>
+                    <p><em>&ldquo;I am a firm believer you should use the highest voltage possible with anything with a compressor.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Elliott's voltage-philosophy applies directly here. If the customer has 230V available, prefer the 225 / 335 over the equivalent-capacity 120V unit. Compressors run cooler, fuses trip less, wiring runs smaller gauge for the same load. This is a recurring Challenger teach: <em>&ldquo;Your 200 PPD unit can run on 120V/25A or 230V/15A. Same capacity, half the amperage. Which do you think is more electrically stable over a 5-year duty cycle?&rdquo;</em></p>
+                </div>
+
+                <h3>Quest Dual 165 (Discontinued &mdash; Legacy R410A) &mdash; $1,379.95</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued on Quest Site &mdash; Verify Stock</div>
+                    <p>GTD's listing is &ldquo;Quest 165 Overhead 165 Pint, 230V&rdquo;; the underlying SKU is the Dual 165 (PN 4037410). Quest has discontinued it; successor for current-catalog sales is the <strong>Quest 225 208/230V</strong>. Verify inventory before quoting. R410A refrigerant &mdash; not the current platform.</p>
+                </div>
+                <ul class="bullets">
+                    <li><strong>Capacity:</strong> 165 PPD @ 80/60 | 112 PPD @ 75/50</li>
+                    <li><strong>Electrical:</strong> 220&ndash;240 VAC, 1&phi;, 60 Hz | 3.6A | 860W | MCA/MOP [NOT FOUND IN SOURCE] &mdash; older Dual 165/225 spec sheet predates MCA/MOP publication standard | 10&rsquo; 14/3 SJTW NEMA 6-15P cord | Requires buck/boost transformer for 208V or 277V</li>
+                    <li><strong>Dimensions:</strong> 20.25&Prime; W &times; 21.75&Prime; H &times; 37.88&Prime; L | 140 lb unit / 160 lb shipping</li>
+                    <li><strong>Refrigerant:</strong> R410A, 2 lb charge</li>
+                    <li><strong>Filter:</strong> MERV-11, 16&Prime; &times; 20&Prime; &times; 2&Prime;</li>
+                    <li><strong>CFM:</strong> 391 @ 0.0&Prime; WG (spec sheet) &mdash; <strong>NOT 526</strong> despite product-page claim</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Dual 165 CFM Transposition on Product Page</div>
+                    <p>The Quest Dual 165 product page shows &ldquo;526 CFM.&rdquo; This is wrong. The spec-sheet PDF explicitly attributes <strong>391 CFM</strong> to the Dual 165 (PN 4037410) and <strong>526 CFM</strong> to the legacy Dual 225 (PN 4035400). The product page transposed the two values. Quote 391 CFM for the Dual 165.</p>
+                </div>
+
+                <h3>Quest 225 208/230V (Current R454B Mainline 230V) &mdash; $3,799.95</h3>
+                <p>The current-catalog mainline 230V overhead. Direct successor to the discontinued Dual 165 &mdash; more capacity, current refrigerant, supported long-term by Therma-Stor. Dual-rated at 208V and 230V. Same 26.8&Prime; &times; 23.6&Prime; &times; 20.9&Prime; chassis as the 155 and 205 (see note below on chassis-mate install retrofits).</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>225 PPD</td><td>130 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>7.6 P/kWh</td><td>4.7 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>3.6 L/kWh</td><td>2.2 L/kWh</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 208V / 230V dual-rated, 1&phi;, 60 Hz | 6.1A @ 208V / 5.5A @ 230V | MCA 15A | MOP 15A | Breaker 15A | 1230W | NEMA 6-15P, 9&rsquo; (spec sheet) / 6&rsquo; (product page) [CONFLICTING]</li>
+                    <li><strong>BTU:</strong> 14,400 total | 4,200 motor | 10,200 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 26.8&Prime; L &times; 23.6&Prime; W &times; 20.9&Prime; H | 130 lb</li>
+                    <li><strong>Refrigerant:</strong> R454B, 3 lb 4 oz</li>
+                    <li><strong>Filter:</strong> MERV-13, 18&Prime; &times; 18&Prime; &times; 2&Prime; | CFM 630</li>
+                    <li><strong>Control:</strong> Digital Onboard or External | Filter-compensation (fan speed increases with filter-loading, per product page)</li>
+                </ul>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Chassis-Mate Retrofit Opportunity</div>
+                    <p>The Quest 155, 205, and 225 share the same 26.8&Prime; &times; 23.6&Prime; &times; 20.9&Prime; cabinet, the same 18&Prime; &times; 18&Prime; &times; 2&Prime; MERV-13 filter, and (effectively) the same mounting bracket footprint. If a facility has a Quest 155 (120V) already mounted and wants to upgrade capacity when they get 230V wired, the 225 swaps into the same bracket with the same filter SKU. Great retrofit story. Use it: <em>&ldquo;Whatever chassis bracket you install today stays when you upgrade to 230V next year. No re-engineering the overhead mount.&rdquo;</em></p>
+                </div>
+
+                <h3>Quest 335 208/230V (The Efficiency Leader) &mdash; $5,799.95</h3>
+                <p>Quest's most-efficient single-cabinet unit at <strong>8.5 P/kWh at 80/60</strong> (per spec sheet &mdash; product page says 8.2, use spec sheet). Runs on either 208V or 230V. 345 PPD at 80/60. Notable: <strong>explicit Variable Speed EC Motor</strong> on the product page (one of only two Quest SKUs where this is documented; the other is the Quest 100).</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>345 PPD</td><td>221 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>8.5 P/kWh</td><td>6.0 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>4.0 L/kWh</td><td>2.8 L/kWh</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Quest 335 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 208&ndash;230 VAC, 1&phi;, 60 Hz | 8.4A @ 208V / 7.6A @ 230V | MCA 15A | MOP 20A | Breaker <strong>15A</strong> (on either voltage) | 1,700W | NEMA 6-15P cord</li>
+                    <li><strong>BTU:</strong> 21,500 total | 5,800 motor | 15,700 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 32.9&Prime; L &times; 24.6&Prime; W &times; 23.7&Prime; H | 215 lb</li>
+                    <li><strong>Refrigerant:</strong> R454B, 3 lb 8 oz</li>
+                    <li><strong>Filter:</strong> MERV-13, 20&Prime; &times; 22&Prime; &times; 2&Prime; (different size from 155/205/225) | CFM 900</li>
+                    <li><strong>Fan:</strong> <strong>Variable Speed EC Motor</strong> (explicit on product page)</li>
+                    <li><strong>Control:</strong> Digital Onboard or External</li>
+                    <li><strong>277V variant also available</strong> (PN 4046210) for commercial buildings with 480/277V service</li>
+                </ul>
+                    </div>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quest 335 &mdash; Efficiency Conflict</div>
+                    <p>Product page: 8.2 P/kWh, 3.8 L/kWh @ 80/60. Spec sheet PDF: 8.5 P/kWh, 4.0 L/kWh @ 80/60. Per source-authority rule: PDF wins. Quote 8.5 P/kWh as the 335's efficiency. If a customer cross-references the product page, explain briefly: <em>&ldquo;The spec sheet is the authoritative source &mdash; product pages sometimes lag when Quest updates a rating.&rdquo;</em></p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The 335 is Your Efficiency Story</div>
+                    <p>At 8.5 P/kWh, the Quest 335 is the best efficiency in the Quest commercial line short of the 506 (9.2 P/kWh &mdash; but the 506 steps up to 25A and a bigger cabinet). For a 230V cultivator burning electricity 18+ hours a day, efficiency math compounds fast. Use it: <em>&ldquo;Across 345 pints/day at 8.5 pints per kWh, you're pulling about 41 kWh per day of electricity to hit your dry-air target. Do the math on your electric rate and that's [facility-specific $] a year in just dehumidification &mdash; the efficiency gap between 7.6 and 8.5 P/kWh compounds fast.&rdquo;</em></p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 7 -->
+            <section class="chapter" id="ch7">
+                <div class="chapter-label">Chapter 7</div>
+                <h2>Large Commercial (Quest 506, Quest 876)</h2>
+                <p class="chapter-intro">The top of the Quest single-phase lineup. Quest 506 at 500 PPD on a 25A circuit, Quest 876 at 876 PPD on a 45A circuit. The 876 is the highest-capacity single-phase dehu in the GTD Quest catalog &mdash; but it's been discontinued on Quest's site. For customers needing bigger, the upgrade path is the 480V 3-phase Quest 746 (<a href="#ch8">see Ch 8</a>).</p>
+
+                <h3>Quest 506 208/230V (Industry's First 500-Pint) &mdash; $8,829.95</h3>
+                <p>Quest's own marketing calls this &ldquo;the industry's first 500-pint dehumidifier.&rdquo; Best efficiency in the lineup at 9.2 P/kWh @ 80/60. Steps up to a 25A breaker and a larger cabinet (44.8&Prime; L &times; 29&Prime; W &times; 27.4&Prime; H, 280 lb). Dual-filter-bank? No &mdash; single 18&Prime; &times; 20&Prime; &times; 2&Prime; MERV-13 filter, but higher airflow (1,150 CFM).</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Two Distinct 506 Variants &mdash; GTD Ships the R454B</div>
+                    <p>Quest's site has <strong>two Quest 506 product pages</strong>:</p>
+                    <ul class="bullets">
+                        <li><strong>Quest 506 208/230V (R454B, PN 4046300)</strong> &mdash; current, 500 PPD, 320 PPD @ 75/50, 9.2 P/kWh, 1,150 CFM. This is what GTD sells as &ldquo;Quest 506 Overhead 500 Pint&rdquo; at $8,829.95.</li>
+                        <li><strong>Legacy Quest 506 (R410A)</strong> &mdash; <span class="discontinued-badge">DISCONTINUED</span> 506 PPD, 349 PPD @ 75/50, 8.1 P/kWh, 1,500 CFM. GTD does NOT carry this variant.</li>
+                    </ul>
+                    <p>If a customer cites &ldquo;506 PPD&rdquo; or a 349-pint derating figure, they're looking at the old R410A page. Correct them gently: <em>&ldquo;Quest redesigned the 506 on R454B refrigerant &mdash; it's now rated 500 PPD at 80/60, 320 at 75/50. The older 506/349 numbers are the retired R410A unit. We ship the current R454B version.&rdquo;</em></p>
+                </div>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>500 PPD</td><td>320 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>9.2 P/kWh</td><td>6.8 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>4.4 L/kWh</td><td>3.2 L/kWh</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 208&ndash;230 VAC, 1&phi;, 60 Hz | 10.9A @ 208V / 9.9A @ 230V | MCA 20A | MOP 25A | Breaker <strong>25A</strong> | 2,250W | 12/3 SJTW 6&rsquo; NEMA 6-20P cord</li>
+                    <li><strong>BTU:</strong> 30,500 total | 7,700 motor | 22,800 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 44.8&Prime; L &times; 29&Prime; W &times; 27.4&Prime; H | 280 lb (spec sheet) / 275 lb (product page) [CONFLICTING &mdash; use spec sheet 280 lb]</li>
+                    <li><strong>Refrigerant:</strong> R454B, 3 lb 14 oz</li>
+                    <li><strong>Filter:</strong> MERV-13, 18&Prime; &times; 20&Prime; &times; 2&Prime; | CFM 1,150</li>
+                    <li><strong>Control:</strong> Onboard digital control with low-voltage terminal block</li>
+                    <li><strong>277V variant:</strong> Quest 506 277V (PN 4046310)</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The 506 Positioning Play</div>
+                    <p>On a single 25A circuit, the Quest 506 delivers 500 PPD. The Quest 335 delivers 345 PPD on a 15A/20A circuit. The 506 is the right call when the facility has 25A+ capacity available and needs overhead-mounted 500 PPD without going to a 480V 3-phase 746. Sizing script: <em>&ldquo;If you're over 300 PPD need and you've got a 25A breaker available, the 506 is actually more efficient than stacking two 225s. One cabinet, one filter, one drain.&rdquo;</em></p>
+                </div>
+
+                <h3>Quest 876 (Highest Single-Phase Capacity &mdash; Discontinued) &mdash; $14,599.95</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued on Quest Site &mdash; Verify Stock</div>
+                    <p>Quest's product page reads: <em>&ldquo;Note: This product is discontinued.&rdquo;</em> GTD still carries remaining stock. Before quoting, verify inventory with Quest / Therma-Stor. No single-phase successor exists in Quest's current catalog &mdash; customers needing larger capacity must move to the 480V 3-phase <a href="#ch8">Quest 746</a>.</p>
+                </div>
+                <p>The highest-capacity single-phase Quest. 876 PPD at 80/60, 614 PPD at 75/50. Dual-fan, dual 18&Prime; &times; 20&Prime; &times; 2&Prime; MERV-13 filter bank. Hardwired only (no cord). Requires external humidistat &mdash; <strong>ships without onboard controls</strong>.</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>@ 80/60</th><th>@ 75/50</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity</td><td>876 PPD</td><td>614 PPD</td></tr>
+                        <tr><td>Efficiency</td><td>6.6 P/kWh</td><td>5.2 P/kWh</td></tr>
+                        <tr><td>Energy Factor</td><td>3.1 L/kWh</td><td>2.5 L/kWh</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header">
+                        <span>Quest 876 &mdash; Full electrical / BTU / dimensions / filter specs (click to expand)</span>
+                        <span class="arrow">&#9654;</span>
+                    </div>
+                    <div class="collapsible-body">
+                <ul class="bullets">
+                    <li><strong>Electrical:</strong> 220&ndash;240 VAC, 1&phi;, 60 Hz | 24.7A @ 80/60 / 22.4A @ 75/50 | MCA <strong>42.5A</strong> | MOP <strong>70A</strong> | Recommended breaker <strong>45A</strong> | 5,500W | Hardwire only, 3/4&Prime; electrical knockout</li>
+                    <li><strong>Rated @ design-load (104&deg;F / 36%RH):</strong> 31.5A (spec sheet) / 34.6A (manual) [CONFLICTING]</li>
+                    <li><strong>BTU:</strong> 58,200 total | 18,600 motor | 39,600 heat of condensation</li>
+                    <li><strong>Dimensions:</strong> 44.8&Prime; L &times; 28.9&Prime; W &times; 34.1&Prime; H | 340 lb (spec sheet) / 350 lb (product page) [CONFLICTING &mdash; use spec sheet 340] | 420 lb shipping</li>
+                    <li><strong>Refrigerant:</strong> R410A, 6 lb 4 oz &mdash; legacy refrigerant</li>
+                    <li><strong>Filter:</strong> MERV-13, <strong>(2) filters</strong> 18&Prime; &times; 20&Prime; &times; 2&Prime; &mdash; plan PM consumables accordingly | CFM 1,850</li>
+                    <li><strong>Control:</strong> <strong>Requires external control, not provided</strong></li>
+                    <li><strong>Operating range:</strong> 56&deg;F Min &ndash; <strong>95&deg;F Max</strong> (per Quest 876 IOM Rev G, 05/2025 &mdash; supersedes the older 2019 Shopify spec sheet that listed 110&deg;F). Product page confirms 95&deg;F.</li>
+                    <li><strong>Voltage note:</strong> Requires buck/boost transformer to run on 208V or 277V</li>
+                </ul>
+                    </div>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Quest 876 &mdash; The 45A Breaker Reality</div>
+                    <p>The 876 is the <strong>single most demanding electrical load</strong> in the GTD Quest lineup. 45A recommended breaker, 42.5A MCA, 70A max MOP. Every other Quest SKU fits on a 15A, 20A, or 25A circuit. A customer retrofitting an 876 into a space wired only for 30A will fail installation.</p>
+                    <p><strong>Mandatory electrical qualifying question</strong> before quoting an 876: <em>&ldquo;What's your available breaker capacity at the panel for a dedicated dehu circuit? I need to know that before I recommend this model &mdash; it needs 45A.&rdquo;</em></p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quest 876 vs. Anden A710 &mdash; Honest Framing</div>
+                    <p>Anden's flagship A710 does 710 PPD on a 30A breaker with VLGR technology<sup>1</sup>. Quest 876 does 876 PPD on a 45A breaker with R410A and M-CoRR. These are different capacity bands, not directly comparable. Don't pitch the 876 as &ldquo;more pints per amp&rdquo; than the A710 &mdash; the A710's 30A result is real engineering at its capacity class, and Elliott has publicly acknowledged that. The honest framing:</p>
+                    <p><em>&ldquo;If you need 710 PPD and you've got 30A, the Anden A710 is engineered for that capacity band. If you need 876 PPD, the Quest 876 is the answer on 230V single-phase &mdash; but you need 45A. And if you can't wire 45A, the upgrade path is 480V 3-phase on the Quest 746. Three different solutions for three different electrical realities.&rdquo;</em></p>
+                    <p style="font-size:12px; color:var(--text-light); margin-top:8px;"><sup>1</sup> Anden A710V1 VLGR rating per Anden A710V1 Specification Sheet (Form No. 6563, Sept 2020) &mdash; see anden source file a710v1.md.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quest 506 vs. Anden A710V1 &mdash; Side-by-Side (Most Common Cross-Shop)</div>
+                    <p>This is the most common cross-shop SKU pair. Same honest framing as the 876 vs A710: different capacity bands, both legit for different facilities. Here's the comparison:</p>
+                    <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Metric</th><th>Quest 506</th><th>Anden A710V1</th></tr></thead>
+                        <tbody>
+                            <tr><td>PPD @ 80/60</td><td>500</td><td>710</td></tr>
+                            <tr><td>PPD @ 75/50</td><td>320 (published)</td><td>[not published]</td></tr>
+                            <tr><td>Voltage</td><td>208/230V 1&phi;</td><td>208&ndash;240V 1&phi;</td></tr>
+                            <tr><td>Current / Breaker</td><td>9.9A @ 230V / 25A breaker</td><td>19.6A / 30A breaker</td></tr>
+                            <tr><td>Weight</td><td>280 lb</td><td>360 lb</td></tr>
+                            <tr><td>Refrigerant</td><td>R454B</td><td>[see Anden spec]</td></tr>
+                            <tr><td>Efficiency (P/kWh @ 80/60)</td><td>9.2</td><td>6.35</td></tr>
+                            <tr><td>MSRP (GTD)</td><td>$8,829.95</td><td>$7,888.00</td></tr>
+                            <tr><td>Key Differentiator</td><td>Published 75/50 derating; better P/kWh</td><td>VLGR grow-optimized + cultivation-specific controls</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <p><em>&ldquo;If you need a 500-PPD-class commercial unit with published 75/50 derating so you can size to flower-room conditions, the Quest 506 is engineered for that. If you need 710 PPD in the same voltage class with cultivation-specific VLGR controls, the Anden A710V1 is engineered for that. They're different capacity bands solving different problems. Let me size to your facility and tell you which one actually fits.&rdquo;</em></p>
+                    <p style="font-size:12px; color:var(--text-light); margin-top:8px;">Sources: Quest 506 spec sheet PDF (PN 4046300, A2L/R454B) &mdash; see quest/quest-506.md; Anden A710V1 Spec Sheet (Form No. 6563, Sept 2020) &mdash; see anden/a710v1.md.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">876 &mdash; No Onboard Controls</div>
+                    <p>Unlike the 100 through 506, the Quest 876 ships <strong>without onboard digital controls</strong>. The spec sheet footnote: <em>&ldquo;requires external control not provided.&rdquo;</em> The customer must budget and install a separate wall-mounted humidistat. Call this out in the quote explicitly or the customer will install the unit and find they have no way to turn it on.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 8 -->
+            <section class="chapter" id="ch8">
+                <div class="chapter-label">Chapter 8</div>
+                <h2>3-Phase Flagship (Quest 746)</h2>
+                <p class="chapter-intro">The Quest 746 is the only 480V 3-phase unit in the GTD Quest lineup &mdash; and one of very few 480V 3-phase commercial dehumidifiers in the GTD catalog at all. Target customer: industrial or large-commercial facilities with 480V service (medium-to-large commercial buildings often have this for HVAC and motor loads). Complications: mid-refrigerant-transition (R410A vs R454B) with materially different specs per variant (see below).</p>
+
+                <h3>The 746 Refrigerant-Transition Problem</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Quest 746 &mdash; Confirm Which Variant Ships Before Quoting</div>
+                    <p>Quest's site currently hosts <strong>two product pages</strong> for the 746 and <strong>two spec documents</strong>:</p>
+                    <ul class="bullets">
+                        <li><strong>R410A legacy</strong> &mdash; Quest PN 4037610 &mdash; spec-sheet PDF dated 2022 &mdash; rated <strong>746 PPD @ 80/60</strong>, 530 PPD @ 75/50, 4,300W, 6.5A draw, 340 lb; <strong>ships without onboard controls</strong> (external humidistat required)</li>
+                        <li><strong>R454B current</strong> &mdash; PN referenced as 4046320 on the newer page &mdash; rated <strong>730 PPD @ 80/60</strong>, 480 PPD @ 75/50, 3,665W, 4.9A draw, <strong>300 lb</strong>; ships with <strong>onboard digital controls</strong> plus low-voltage terminal block for optional external control</li>
+                    </ul>
+                    <p>GTD's listing &ldquo;Quest 746 Overhead 746 Pint, 480V&rdquo; &mdash; the &ldquo;746 Pint&rdquo; capacity matches the R410A variant. Before quoting any specific capacity or electrical number to a customer, <strong>contact Quest / Therma-Stor</strong> and confirm which variant GTD is currently receiving. If the customer orders the &ldquo;746 pint&rdquo; unit and gets a 730-pint R454B, they will blame GTD.</p>
+                    <p>Correct script: <em>&ldquo;Quest is transitioning this model from R410A to R454B refrigerant. Both variants are on their site with slightly different capacity specs &mdash; 746 vs. 730 pints. Before I quote you a firm capacity number, let me confirm with Quest which SKU is currently shipping. Can I call you back in an hour?&rdquo;</em></p>
+                </div>
+
+                <h3>Quest 746 Specs (R410A Legacy &mdash; Current GTD Shipment Assumption)</h3>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Metric</th><th>R410A (PDF, PN 4037610)</th><th>R454B (page, current)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Capacity @ 80/60</td><td>746 PPD</td><td>730 PPD</td></tr>
+                        <tr><td>Capacity @ 75/50</td><td>530 PPD</td><td>480 PPD</td></tr>
+                        <tr><td>Efficiency @ 80/60</td><td>7.3 P/kWh</td><td>8.3 P/kWh</td></tr>
+                        <tr><td>Current Draw</td><td>6.5A</td><td>4.9A</td></tr>
+                        <tr><td>Power</td><td>4,300W</td><td>3,665W</td></tr>
+                        <tr><td>Weight</td><td>340 lb</td><td>300 lb</td></tr>
+                        <tr><td>BTU Total</td><td>48,400</td><td>45,700</td></tr>
+                        <tr><td>CFM</td><td>1,750</td><td>1,650</td></tr>
+                        <tr><td>Refrigerant Charge</td><td>6 lb 4 oz</td><td>6 lb 8 oz</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <ul class="bullets">
+                    <li><strong>Voltage:</strong> 480V, 3&phi;, 60 Hz (only 480V option in GTD Quest lineup)</li>
+                    <li><strong>Electrical (R410A spec):</strong> MCA 10A | MOP 15A | Recommended breaker <strong>10A</strong> | Hardwire, no cord</li>
+                    <li><strong>Dimensions:</strong> 44.8&Prime; L &times; 28.9&Prime; W &times; 27.4&Prime; H (product page) / 34.1&Prime; hang height in spec sheet diagram</li>
+                    <li><strong>Filter:</strong> MERV-13, 18&Prime; &times; 20&Prime; &times; 2&Prime;</li>
+                    <li><strong>Drain:</strong> 3/4&Prime; Threaded NPT</li>
+                    <li><strong>Operating range:</strong> 56&deg;F Min &ndash; 95&deg;F Max</li>
+                    <li><strong>Control:</strong> <strong>External control required, not provided</strong> &mdash; same as the 876</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">746 &mdash; Controls Vary by Variant</div>
+                    <p>The R410A legacy 746 (currently the likely-shipping variant per GTD's &ldquo;746 Pint&rdquo; listing) ships <strong>without onboard digital controls</strong> &mdash; customer must budget and install an external wall-mounted humidistat. The newer R454B 746 (PN 4046320, per product page) <strong>does include onboard digital controls</strong> with an optional external-control terminal block.</p>
+                    <p>This is a material difference. If GTD is shipping the R410A variant, the quote must include a line item for a commercial humidistat. If it's the R454B variant, onboard controls are included and external is optional. This is standard commercial practice for a 480V 3-phase install regardless &mdash; an electrician is already doing the wiring &mdash; but confirm with Quest which variant ships before the customer opens the box and finds no display where they expected one.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">When the 746 Wins</div>
+                    <p>The 746 is the right call when:</p>
+                    <ul class="bullets">
+                        <li>The facility has 480V 3-phase service (most medium-to-large commercial buildings with 100+ HP motor loads do)</li>
+                        <li>Capacity requirement is 700&ndash;875 PPD and splitting into multiple 230V units creates more failure points and service overhead than a single 3-phase unit</li>
+                        <li>The customer already runs external humidistats for other climate equipment (integration is trivial)</li>
+                        <li>The customer wants the most efficient path to 700+ PPD (per R410A spec, 7.3 P/kWh; per R454B page, 8.3 P/kWh)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CHAPTER 9 -->
+            <section class="chapter" id="ch9">
+                <div class="chapter-label">Chapter 9</div>
+                <h2>Hi-E Dry Family (140 Portable, 195)</h2>
+                <p class="chapter-intro">Quest's Hi-E Dry line is the portable/wheeled positioning &mdash; a different product category than the overhead commercial units. Target customer: contractor doing restoration work, disaster recovery operator, facility manager who needs rapid-deploy portable moisture removal, or a cultivator buying a roll-around unit for maintenance-cycle use. Both units have internal condensate pumps and long-reach drain hoses. Hi-E Dry 140 specs are detailed in <a href="#ch5">Ch 5</a>; this chapter focuses on the family positioning.</p>
+
+                <h3>The Hi-E Dry Positioning</h3>
+                <p>&ldquo;Hi-E Dry&rdquo; is Quest's branded portable line. The engineering goals are different from the overhead units:</p>
+                <ul class="bullets">
+                    <li><strong>Wheeled cabinet</strong> &mdash; 12-inch recessed wheels (Hi-E Dry 140) for stairs and uneven floors; casters (Hi-E Dry 195)</li>
+                    <li><strong>Internal condensate pump</strong> &mdash; lifts water 17 ft (195) or 20 ft (140) to a window drain, sink, or upper-floor standpipe</li>
+                    <li><strong>Long-reach drain hose</strong> &mdash; 30 ft (195), 33 ft (140)</li>
+                    <li><strong>Long power cord</strong> &mdash; 10 ft (195), <strong>25 ft (140, longest cord in Quest lineup)</strong></li>
+                    <li><strong>MERV-10 (140) or MERV-11 (195)</strong> &mdash; lower than the MERV-13 on the overhead commercial units, because the Hi-E Dry workflow prioritizes moisture removal throughput over filtration</li>
+                </ul>
+
+                <h3>Hi-E Dry 140 <span class="discontinued-badge">DISCONTINUED</span> &mdash; Rapid-Deploy Contractor Unit</h3>
+                <p>See <a href="#ch5">Chapter 5</a> for full specs. The defining feature: collapsible stacking storage (41.25&Prime;&ndash;49.25&Prime; stacking height range per the spec-sheet diagram) lets a contractor load multiple 140s in a truck bed between jobs. 85 lb &mdash; the lightest unit in the Quest lineup. Runs on a 15A standard outlet. Right for: water-damage restoration, disaster recovery (especially two-story homes where the drain hose has to reach up), small-space cultivation maintenance cycles.</p>
+
+                <h3>Hi-E Dry 195 <span class="discontinued-badge">DISCONTINUED</span> &mdash; High-Capacity Portable</h3>
+                <p>See <a href="#ch5">Chapter 5</a> for full specs. Discontinued on Quest's site (GTD stocks legacy inventory). The step up from the 140 &mdash; 195 PPD at 80/60, 1,385W, 20A minimum breaker. Right for: larger restoration jobs, facility-management rapid-deploy kit for commercial spaces, cultivators running a roll-around unit across multiple flower rooms during maintenance.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Hi-E Dry Sell for Cultivators</div>
+                    <p>Cultivators sometimes ask &ldquo;do I need a portable?&rdquo; Answer: usually no, unless they have a specific maintenance-cycle use case &mdash; shutting down one room to clean between crops while keeping RH controlled, or running drying racks in a space that wasn't designed as a dehu zone. For permanent installation, always prefer an overhead (Quest 155, 205, 225, etc.). For rapid-deploy temporary moisture removal, the Hi-E Dry line is the right answer.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Hi-E Dry Efficiency Trade-off</div>
+                    <p>The Hi-E Dry 195 rates 6.1 P/kWh at 80/60 &mdash; lower than the overhead units (7.5&ndash;9.2 P/kWh). This isn't a Quest engineering failure; it's a form-factor constraint. The portable cabinet limits coil size and heat-exchange area. Portability <em>is</em> the value proposition, not efficiency. Be honest: <em>&ldquo;The portable costs you about 20% more electricity per pint than the equivalent overhead. You're paying that premium for the wheels and the drain hose. If you're installing permanent, put it overhead and keep the efficiency.&rdquo;</em></p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 10 -->
+            <section class="chapter" id="ch10">
+                <div class="chapter-label">Chapter 10</div>
+                <h2>Engineering Differentiators</h2>
+                <p class="chapter-intro">What Quest publishes, what Quest doesn't, and what makes the engineering story defensible in a sales conversation. This chapter is the deep dive on the technical differentiators you'll defend in objection handling &mdash; M-CoRR, 75/50 derating, variable-speed EC motor per-SKU, and the honest warranty structure. Everything here traces to a Quest spec sheet, IOM, or product page.</p>
+
+                <h3>M-CoRR Multi-Coil Refrigeration (Quest's Patented Architecture)</h3>
+                <p>Every current Quest spec sheet features this call-out: <em>&ldquo;Patented M-CoRR&trade; Technology: multi-coil design achieves highest efficiency available in its class.&rdquo;</em> The Quest 506 spec sheet adds: <em>&ldquo;multi-coil design achieves highest efficiency available in its class.&rdquo;</em></p>
+                <p>M-CoRR = Multi-Coil Refrigeration. It's Quest's engineered term for their patent. Quest does NOT publish the internal refrigeration-circuit architecture &mdash; they don't say whether it uses hot-gas bypass, whether it's a two-stage refrigeration cycle, or whether it uses secondary coils for reheat. They call it &ldquo;M-CoRR&rdquo; and publish the <em>measurable outcomes</em>: efficiency per kWh and derating at 75/50.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Don't Attribute Unpublished Internals to Quest</div>
+                    <p>If a customer asks &ldquo;is M-CoRR the same as hot-gas bypass?&rdquo; the honest answer is: <em>&ldquo;Quest doesn't publicly disclose the internal architecture of M-CoRR. What they publish is the efficiency and the derating data, and those are what you'll actually experience in your facility. I'd rather show you the spec sheet than guess at internals.&rdquo;</em></p>
+                    <p>Hot-gas bypass is a well-known industry technique and may be used inside M-CoRR, but Quest does not say so &mdash; don't say so on their behalf.</p>
+                </div>
+
+                <h3>Published 80/60 + 75/50 Derating (The Real Competitive Moat)</h3>
+                <p>This is Quest's single most defensible engineering differentiator vs. Anden. Every current Quest spec sheet publishes capacity at BOTH rating points. This lets the customer see how capacity drops as conditions move from design-load to real-world growing-room conditions.</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Model</th><th>80/60 PPD</th><th>75/50 PPD</th><th>Derating %</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quest 100</td><td>105</td><td>70</td><td>~33%</td></tr>
+                        <tr><td>Quest 155</td><td>155</td><td>90</td><td>~42%</td></tr>
+                        <tr><td>Quest 205</td><td>200</td><td>135</td><td>~33%</td></tr>
+                        <tr><td>Quest 225</td><td>225</td><td>130</td><td>~42%</td></tr>
+                        <tr><td>Quest 335</td><td>345</td><td>221</td><td>~36%</td></tr>
+                        <tr><td>Quest 506</td><td>500</td><td>320</td><td>~36%</td></tr>
+                        <tr><td>Quest 746 (R410A)</td><td>746</td><td>530</td><td>~29%</td></tr>
+                        <tr><td>Quest 876</td><td>876</td><td>614</td><td>~30%</td></tr>
+                        <tr><td>Hi-E Dry 140</td><td>135</td><td>90</td><td>~33%</td></tr>
+                        <tr><td>Hi-E Dry 195</td><td>195</td><td>145</td><td>~26%</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Challenger Teach &mdash; The Derating Conversation</div>
+                    <p>This is the set-piece Challenger teach for a Quest sale against an Anden sale. Deploy it when the customer is comparing price per PPD between Quest and a competitor.</p>
+                    <p><em>&ldquo;Most vendors show you one capacity number &mdash; 80 degrees and 60% humidity. That's the AHAM design-load rating, and it's never what your flower room actually runs. Late flower you're targeting 68-72 degrees and 45-50% humidity. Your dehu doesn't pull the same air at those conditions &mdash; it derates.</em></p>
+                    <p><em>&ldquo;Quest publishes the derating. Every current spec sheet shows 80/60 AND 75/50. So when you compare a Quest 225 at 225 pints to a competitor at 210 pints 'rated,' you need to ask: what do they do at 75/50? Because at those conditions, a lot of equipment drops 40 percent. Quest's 225 drops to 130 &mdash; they tell you that. What does the competitor drop to? They won't say. That's not a pricing comparison; that's a transparency comparison.&rdquo;</em></p>
+                </div>
+
+                <h3>Variable-Speed EC Motor &mdash; Per-SKU Truth</h3>
+                <p>EC motors are genuinely better than standard PSC &mdash; tighter speed control, longer service life, variable-speed capability for filter-compensation. Quest explicitly calls out EC motors on TWO spec sheets:</p>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Model</th><th>EC Motor Documented?</th><th>Where</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quest 100</td><td>Yes</td><td>Spec sheet (explicit)</td></tr>
+                        <tr><td>Quest 335</td><td>Yes</td><td>Product page (explicit)</td></tr>
+                        <tr><td>Quest 155, 205, 225, 506, 746, 876</td><td>[NOT FOUND IN SOURCE]</td><td>Not in spec sheet or IOM &mdash; do not assume</td></tr>
+                        <tr><td>Hi-E Dry 140, 195</td><td>[NOT FOUND IN SOURCE]</td><td>Not in spec sheet or IOM</td></tr>
+                        <tr><td>Dual 105, Dual 165</td><td>[NOT FOUND IN SOURCE]</td><td>Pre-date EC-motor documentation &mdash; don't assume</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Customer Asks About EC Motor</div>
+                    <p>If the customer specifically wants variable-speed EC and says &ldquo;I need it&rdquo;: route them to the <strong>Quest 100</strong> (120V) or <strong>Quest 335</strong> (230V). Those are the two SKUs where it's documented.</p>
+                    <p>If they ask about EC on other SKUs: <em>&ldquo;Quest only calls out EC motors on the 100 and 335 spec sheets. On the other units, it's not specified &mdash; I don't want to guess. Can I confirm with Quest whether the [specific SKU] has one? I'd rather give you the right answer than the fast answer.&rdquo;</em></p>
+                </div>
+
+                <h3>Therma-Stor Warranty &mdash; The Structured Version</h3>
+                <p>Reminder (this was covered in <a href="#ch2">Chapter 2</a>, summarizing here because every objection-handling conversation touches it): Quest's warranty is NOT a flat 5 years. Product pages use the &ldquo;5 Year&rdquo; or &ldquo;5 Year Limited&rdquo; marketing shorthand. The real structure, from the Therma-Stor IOM:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Warranty Structure (Required Honesty)</div>
+                    <p><strong>Year 1:</strong> Everything. Parts, labor, freight. No end-user cost.</p>
+                    <p><strong>Years 2&ndash;5:</strong> ONLY condenser, evaporator, compressor. Therma-Stor supplies the part. <strong>End-user pays labor and freight.</strong></p>
+                    <p><strong>Not covered in years 2&ndash;5:</strong> Electronics, sensors, blowers, fans, filters, cabinet.</p>
+                    <p><strong>Non-transferable</strong> &mdash; only the original end-user.</p>
+                    <p><strong>Warrantor of record:</strong> Therma-Stor LLC, Madison WI. Service: 1-800-533-7533.</p>
+                    <p><strong>Residential vs. commercial:</strong> [NOT FOUND IN SOURCE] &mdash; Therma-Stor warranty text does not distinguish. Same terms for basement and commercial cultivation.</p>
+                </div>
+
+                <h3>What Quest Doesn't Publish</h3>
+                <p>In the spirit of &ldquo;if in doubt, say so,&rdquo; here is what Quest <strong>does NOT</strong> publish:</p>
+                <ul class="bullets">
+                    <li><strong>Compressor type</strong> (rotary, scroll, variable-speed) &mdash; not on any spec sheet or IOM. Don't fabricate.</li>
+                    <li><strong>Hot-gas bypass architecture</strong> &mdash; M-CoRR is the umbrella term; internals not disclosed.</li>
+                    <li><strong>70&deg;F / 50%RH rating</strong> &mdash; Elliott's paraphrase is &ldquo;70/50&rdquo; but Quest publishes 75/50. Don't quote 70/50.</li>
+                    <li><strong>Dual 105 MCA/MOP</strong> &mdash; no accessible spec sheet on current /resources/ page.</li>
+                    <li><strong>Dual 165 MCA/MOP</strong> &mdash; predates the publication standard.</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 11 -->
+            <section class="chapter" id="ch11">
+                <div class="chapter-label">Chapter 11</div>
+                <h2>Sizing &amp; Installation for Cultivation</h2>
+                <p class="chapter-intro">How to size a Quest unit to a cultivation facility using the published derating data, how to match breaker capacity to SKU, and how to frame the voltage decision. Same rhythm as the Anden guide's sizing chapters but leveraging Quest's transparency advantage: you can show the customer the 75/50 number directly.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">15-Second Sizing Lookup (Plants &rarr; PPD &rarr; SKU)</div>
+                    <p>For a quick gut-check before a deep sizing conversation. Uses Quest's published 75/50 PPD (not 80/60 nameplate). Assumes 4 pints/plant/day in late flower &times; 1.4 HVAC/infiltration multiplier. Always confirm with full math in the body of this chapter before quoting:</p>
+                    <div style="overflow-x:auto;">
+                    <table>
+                        <thead><tr><th>Plant Count (late flower)</th><th>~Peak PPD @ 75/50</th><th>Quest SKU (voltage)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Up to 12 plants</td><td>~70 PPD</td><td>Quest 100 (120V, 15A) &mdash; $2,299.95</td></tr>
+                            <tr><td>15&ndash;20 plants</td><td>~90 PPD</td><td>Quest 155 (120V, 15A) &mdash; $3,299.95</td></tr>
+                            <tr><td>25&ndash;35 plants</td><td>~130 PPD</td><td>Quest 225 (230V, 15A) or Quest 205 (120V, 25A)</td></tr>
+                            <tr><td>40&ndash;55 plants</td><td>~220 PPD</td><td>Quest 335 (230V, 15A) &mdash; best P/kWh</td></tr>
+                            <tr><td>60&ndash;90 plants</td><td>~320 PPD</td><td>Quest 506 (230V, 25A) &mdash; $8,829.95</td></tr>
+                            <tr><td>100&ndash;140 plants</td><td>~480&ndash;530 PPD</td><td>Quest 746 (480V 3&phi;, verify refrigerant variant)</td></tr>
+                            <tr><td>150&ndash;180 plants</td><td>~614 PPD</td><td>Quest 876 (230V, 45A) &mdash; verify discontinued stock</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);"><strong>This is a gut-check, not a quote.</strong> Real sizing needs actual transpiration per plant, HVAC infiltration rate, door-opening frequency, lighting heat load, and target RH. Use the full math below and the derating data from the Quest spec sheets before committing a customer to any SKU.</p>
+                </div>
+
+                <h3>The Sizing Math (Starting Point)</h3>
+                <p>Cultivation sizing starts with plant transpiration load, not floor area:</p>
+                <ul class="bullets">
+                    <li><strong>Early veg:</strong> ~1 pint/plant/day transpired water &mdash; low humidity load</li>
+                    <li><strong>Late veg / early flower:</strong> ~2&ndash;3 pints/plant/day</li>
+                    <li><strong>Late flower (peak):</strong> ~3&ndash;5 pints/plant/day</li>
+                </ul>
+                <p>For a 100-plant late-flower room at 4 pints/plant/day peak, transpiration load is 400 PPD. But you're also fighting HVAC infiltration, door openings, and equipment heat. Rule of thumb: multiply peak transpiration by <strong>1.3&ndash;1.5&times;</strong> for real-world sizing, and then <strong>derate to 75/50 conditions</strong>, because that's how your room actually runs in flower.</p>
+
+                <h3>Using Quest's Published Derating (The Advantage)</h3>
+                <p>Here's the Quest advantage in action. Customer asks: &ldquo;I've got a 100-plant late-flower room, about 400 PPD transpiration. What Quest unit do I need?&rdquo;</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Sizing Script</div>
+                    <p><strong>You:</strong> &ldquo;Good question. The important thing is the conditions your room actually runs at, not the 80/60 rating. Your flower room is going to sit closer to 72 degrees at 50% humidity most of the time. So we need to size for the derated capacity, not the nameplate.&rdquo;</p>
+                    <p><strong>You (continued):</strong> &ldquo;For 400 PPD of actual moisture removal at 75/50 conditions, let me show you the options. The Quest 506 is rated 500 PPD at 80/60 but <strong>320 PPD at 75/50</strong> &mdash; that's under your target. The Quest 746 is rated 746 PPD at 80/60 and <strong>530 PPD at 75/50</strong> &mdash; that gives you real headroom. The 506 would cycle near capacity all day; the 746 gives you margin.&rdquo;</p>
+                    <p><strong>You:</strong> &ldquo;Most vendors would sell you the 506 and you'd be chasing RH in late flower. Quest publishes 75/50 so I can actually size you correctly. Can we talk about the electrical side &mdash; do you have 480V 3-phase for the 746 or are we in single-phase territory?&rdquo;</p>
+                </div>
+
+                <h3>Breaker Sizing Table (All 12 Quest Units)</h3>
+
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Model</th><th>Voltage</th><th>MCA</th><th>MOP</th><th>Recommended Breaker</th><th>Cord / Plug</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quest 100</td><td>120V</td><td>15A</td><td>15A</td><td>15A</td><td>NEMA 5-15P, 10&rsquo;</td></tr>
+                        <tr><td>Quest 155</td><td>120V</td><td>15A</td><td>15A</td><td>15A</td><td>NEMA 5-15P, 9&rsquo;</td></tr>
+                        <tr><td>Quest 205</td><td>120V</td><td>15A</td><td>25A</td><td>25A</td><td>NEMA 5-15P, 9&rsquo;</td></tr>
+                        <tr><td>Quest 225</td><td>208/230V</td><td>15A</td><td>15A</td><td>15A</td><td>NEMA 6-15P, 9&rsquo;</td></tr>
+                        <tr><td>Quest 335</td><td>208/230V</td><td>15A</td><td>20A</td><td>15A</td><td>NEMA 6-15P</td></tr>
+                        <tr><td>Quest 506</td><td>208/230V</td><td>20A</td><td>25A</td><td>25A</td><td>NEMA 6-20P, 6&rsquo;</td></tr>
+                        <tr><td>Quest 746 (R410A)</td><td>480V 3&phi;</td><td>10A</td><td>15A</td><td>10A</td><td>Hardwire, no cord</td></tr>
+                        <tr><td>Quest 876</td><td>230V</td><td>42.5A</td><td>70A</td><td><strong>45A</strong></td><td>Hardwire only</td></tr>
+                        <tr><td>Quest Dual 105</td><td>120V</td><td>[NF]</td><td>[NF]</td><td>[NF]</td><td>[NF]</td></tr>
+                        <tr><td>Quest Dual 165</td><td>230V</td><td>[NF]</td><td>[NF]</td><td>[NF]</td><td>NEMA 6-15P, 10&rsquo;</td></tr>
+                        <tr><td>Hi-E Dry 140</td><td>120V</td><td>15A</td><td>15A</td><td>15A</td><td>NEMA 5-15P, 25&rsquo;</td></tr>
+                        <tr><td>Hi-E Dry 195</td><td>120V</td><td>17A</td><td>25A</td><td>20A min</td><td>NEMA 5-20P, 10&rsquo;</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <h3>Voltage Decision Tree</h3>
+                <div class="callout callout-data">
+                    <div class="callout-title">Voltage Decision Tree</div>
+                    <p><strong>Customer has 480V 3-phase and needs &ge;700 PPD?</strong> &rarr; Quest 746 (see <a href="#ch8">Ch 8</a> for refrigerant-transition caveat)</p>
+                    <p><strong>Customer has 230V 1-phase and needs &ge;700 PPD?</strong> &rarr; Quest 876 (verify discontinued stock first) or pair two Quest 506s</p>
+                    <p><strong>Customer has 230V 1-phase and needs 300&ndash;500 PPD?</strong> &rarr; Quest 335 (15A, best efficiency) or Quest 506 (25A, higher capacity)</p>
+                    <p><strong>Customer has 230V 1-phase and needs 150&ndash;250 PPD?</strong> &rarr; Quest 225 (current R454B) &mdash; NOT the Dual 165 unless verified stock and R410A is acceptable</p>
+                    <p><strong>Customer has only 120V 1-phase and needs 150&ndash;200 PPD?</strong> &rarr; Quest 205 (25A breaker required) or Quest 155 (15A, less capacity)</p>
+                    <p><strong>Customer has only 120V 1-phase and needs &le;105 PPD?</strong> &rarr; Quest 100</p>
+                    <p><strong>Customer needs portable / rapid-deploy?</strong> &rarr; Hi-E Dry 195 (high capacity) or Hi-E Dry 140 (lighter, stackable)</p>
+                </div>
+
+                <h3>A2L Refrigerant Installation Notes</h3>
+                <p>Current-platform Quest units (100, 155, 205, 225, 335, 506, Hi-E Dry 140, 195) run R454B, an A2L-class refrigerant &mdash; mildly flammable. The IOM triggers specific install requirements:</p>
+                <ul class="bullets">
+                    <li><strong>Minimum floor area:</strong> Quest 100 IOM specifies <strong>28 m&sup2;</strong> (~300 sq ft). Check each unit's IOM for its specific minimum.</li>
+                    <li><strong>Ventilation openings:</strong> Required per IOM spec for refrigerant diffusion in a leak scenario.</li>
+                    <li><strong>No ignition sources in ductwork:</strong> If the unit is ducted, check for electrical components, heaters, or open flames in the duct path.</li>
+                </ul>
+                <p>Legacy R410A units (Dual 105, Dual 165, Quest 876, the R410A Quest 746) don't have A2L install restrictions &mdash; this is one of the few positive aspects of the legacy refrigerant still in the GTD inventory.</p>
+            </section>
+
+            <!-- CHAPTER 12 -->
+            <section class="chapter" id="ch12">
+                <div class="chapter-label">Chapter 12</div>
+                <h2>Selling Quest: Framework-Driven Talk Tracks</h2>
+                <p class="chapter-intro">This chapter applies the GTD Master Sales Framework v2 frameworks directly to Quest selling &mdash; Three Tens, SPIN, Challenger, Gap Selling, Voss tactical empathy, Cialdini's authority, Klaff frame control, and Blount's 30-Day Rule. Every framework reference here assumes you've read the Master Sales Framework; this layer is Quest-specific talk tracks.</p>
+
+                <h3>The Three Tens Scorecard (Belfort) for Quest</h3>
+                <p>Belfort's framework: for a customer to buy, certainty in <strong>Product</strong>, <strong>Personal</strong> (salesperson), and <strong>Company</strong> must each score 8+/10. Here is Quest's scorecard:</p>
+
+                <h4>Product Certainty &mdash; How Quest Earns It</h4>
+                <ul class="bullets">
+                    <li>Patented M-CoRR multi-coil refrigeration architecture</li>
+                    <li>Published 80/60 + 75/50 derating on every current spec sheet (transparency vs. competitors who only publish 80/60)</li>
+                    <li>Variable-speed EC motor on select SKUs (100, 335 &mdash; documented; do not claim beyond these)</li>
+                    <li>MERV-13 filtration on every current overhead unit, &ldquo;20% more effective than MERV-11&rdquo; per Quest 506 spec sheet</li>
+                    <li>1-year full warranty + 4 additional years limited on refrigeration parts (condenser, evaporator, compressor) &mdash; total 5-year coverage window. Years 2-5 labor/freight is end-user, but the refrigeration parts are Therma-Stor-supplied.</li>
+                    <li>48 years of commercial track record from Therma-Stor (founded 1977)</li>
+                </ul>
+
+                <h4>Personal Certainty &mdash; How You Earn It</h4>
+                <ul class="bullets">
+                    <li>Name the conflict proactively (&ldquo;The spec sheet says 345 PPD at 80/60, but your flower room will run 75/50 where it's actually 221 PPD &mdash; let me walk through what that means&rdquo;)</li>
+                    <li>Admit what you don't know (&ldquo;Quest doesn't publish compressor type. Want me to ask Therma-Stor, or is that not a dealbreaker for your decision?&rdquo;)</li>
+                    <li>Resolve page-vs-PDF conflicts in the customer's favor (&ldquo;Spec sheet says 280 lb, product page says 275 &mdash; I'll order on the heavier number so your rigger doesn't get surprised&rdquo;)</li>
+                    <li>Name your role: &ldquo;I'm your CapEx advocate. The full warranty coverage is year 1; after that, labor and freight is on you &mdash; and that's where GTD's relationship with Therma-Stor matters.&rdquo;</li>
+                </ul>
+
+                <h4>Company Certainty &mdash; How GTD Earns It</h4>
+                <ul class="bullets">
+                    <li>GTD is drop-ship only &mdash; no warehouse overhead passed to you (Elliott: <em>&ldquo;We're drop ship only... and that's actually how we can really service our customers best... [competitors] have so much overhead.&rdquo;</em>)</li>
+                    <li>GTD handles warranty claim coordination when Therma-Stor's post-consolidation service is slow</li>
+                    <li>Elliott Gorfain personally handles CapEx. <em>&ldquo;CapEx is 90% of what I do, if not more, honestly.&rdquo;</em></li>
+                    <li>GTD has multi-brand depth (Anden, Quest, Leizig, Hooga, others) &mdash; you're not locked into one supplier's pitch</li>
+                </ul>
+
+                <h3>SPIN Sequence for a Quest 506 / 876 Commercial Sale (Rackham)</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Commercial Quest SPIN Sequence</div>
+                    <p><strong>Situation:</strong> &ldquo;Tell me about the room this is going into &mdash; square footage, plant count, target RH in flower, your current electrical service at the panel.&rdquo;</p>
+                    <p><strong>Problem:</strong> &ldquo;What's happening with your current setup &mdash; are you hitting your RH target in late flower, or is it climbing above 55% when the lights cycle?&rdquo;</p>
+                    <p><strong>Implication:</strong> &ldquo;If your RH is creeping to 55-60% in late flower, that's exactly the window where bud rot and powdery mildew start. How much of a harvest are you losing to those problems? What's the dollar impact across a year at [facility-specific $] per lb of flower?&rdquo;</p>
+                    <p><strong>Need-Payoff:</strong> &ldquo;If we could hold your RH solid at 45-50% through the entire lights-off cycle &mdash; with a dehu sized to the 75/50 derating, not the 80/60 nameplate &mdash; what would that do to your yield consistency and your PM rate?&rdquo;</p>
+                </div>
+
+                <h3>Challenger Teach: The Derating Conversation</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Challenger Set-Piece (Quest's Core Teach)</div>
+                    <p><strong>You:</strong> &ldquo;Quick question before we go to pricing &mdash; have you ever sized a dehumidifier using the 80/60 nameplate number?&rdquo;</p>
+                    <p><strong>Customer:</strong> &ldquo;Yeah, that's what's on every spec sheet.&rdquo;</p>
+                    <p><strong>You:</strong> &ldquo;That's how most people size, and it's how most of them end up chasing RH in late flower. 80/60 is the AHAM DH-1 design-load rating. Your flower room isn't that &mdash; it's 68-72 degrees and 45-50% humidity. Equipment derates as those conditions drop, and some units drop a lot. Most vendors don't publish the derating, so you're guessing.</em></p>
+                    <p><strong>You (continued):</strong> &ldquo;Quest publishes it. Every current Quest spec sheet shows 80/60 AND 75/50. So when I'm sizing you, I can show you the actual capacity at your actual conditions, not the marketing number. The Quest 225 is rated 225 pints &mdash; at 75/50, it does 130. That's the real delta. Do you want me to size you against the nameplate or against reality?&rdquo;</p>
+                </div>
+
+                <h3>Gap Selling Example (Keenan) &mdash; Use Placeholders, Not Invented Numbers</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Gap Example &mdash; Quest 506 to 876 Upgrade</div>
+                    <p><strong>Current State:</strong> Customer has a Quest 155 (or similar 150 PPD commercial) in a growing operation that has doubled plant count over 18 months. RH climbs to 60%+ in late flower. They're losing about <strong>[facility-specific $]</strong> per cycle to PM and bud rot retreatment. They also run their HVAC cooling harder than necessary because the dehu can't keep up, adding <strong>[facility-specific $]</strong>/month in electricity.</p>
+                    <p><strong>Desired State:</strong> RH solid at 48% throughout flower. PM/rot losses drop to minimal. HVAC cycles normally because dehu is actually sized to the load.</p>
+                    <p><strong>Gap:</strong> Need to move from 155 PPD to ~500 PPD of real capacity &mdash; at 75/50, that means a Quest 506 (320 at 75/50) plus the existing 155 (90 at 75/50) for ~410 PPD of derated capacity, OR single-unit Quest 876 at 614 PPD @ 75/50. Former is cheaper, latter simplifies service and eliminates the legacy 155.</p>
+                    <p><strong>The sale:</strong> Quote both paths. Let the customer weigh simplicity (876) vs. capex (506 + keep existing). Elliott pulls this conversation into facility-planning consultation mode.</p>
+                </div>
+
+                <h3>Voss Calibrated Questions, Labels, and Mirrors (Tactical Empathy)</h3>
+                <p>Voss's &ldquo;How am I supposed to do that?&rdquo; and calibrated &ldquo;How&rdquo;/&ldquo;What&rdquo; questions work naturally in Quest conversations because the derating and warranty complexity demand customer self-discovery rather than pitching:</p>
+                <ul class="bullets">
+                    <li><em>&ldquo;How are you currently sizing dehus for late flower?&rdquo;</em> (surfaces their baseline assumption about 80/60 ratings)</li>
+                    <li><em>&ldquo;What happens to your RH in the last two weeks of flower?&rdquo;</em> (reveals their real-world problem)</li>
+                    <li><em>&ldquo;How did you hear about Quest &mdash; was it from a spec-sheet comparison or from someone you trust in the industry?&rdquo;</em> (surfaces their influence channel)</li>
+                    <li><em>&ldquo;What would make this the obvious choice for you?&rdquo;</em> (surfaces their decision criteria)</li>
+                    <li><em>&ldquo;How am I supposed to recommend a unit without understanding your electrical panel capacity?&rdquo;</em> (Voss's classic, redirected to qualifying)</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Voss Labels (Name the Emotion Before They Do)</div>
+                    <p>Labels de-escalate by making the customer feel heard. Deploy these when the customer is frustrated, skeptical, or hesitant:</p>
+                    <ul class="bullets">
+                        <li><em>&ldquo;It sounds like you've been burned before by a unit that underperformed in late flower.&rdquo;</em></li>
+                        <li><em>&ldquo;It seems like the post-Thermastor service experience has left a mark.&rdquo;</em></li>
+                        <li><em>&ldquo;It sounds like you want the best spec-sheet transparency you can get before committing to a $14k piece of equipment.&rdquo;</em></li>
+                        <li><em>&ldquo;It seems like the voltage/electrical side is what's actually making this decision hard.&rdquo;</em></li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Voss Mirrors (Repeat Their Last Few Words)</div>
+                    <p>Mirrors invite the customer to keep talking and clarify their own thinking. Use them in response to a vague or loaded statement:</p>
+                    <ul class="bullets">
+                        <li>Customer: &ldquo;I just can't keep chasing RH all night.&rdquo; &rarr; You: <em>&ldquo;...chasing RH all night?&rdquo;</em></li>
+                        <li>Customer: &ldquo;The price is steep for what you get.&rdquo; &rarr; You: <em>&ldquo;...steep for what you get?&rdquo;</em> (they'll now elaborate what they think they're getting vs. paying for)</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Discovery-Deflection Reframe &mdash; Premature Quote Requests</div>
+                    <p>A useful analogy when a customer opens with &ldquo;just send me a quote for a Quest 506&rdquo; before you've qualified the room or the electrical: <em>&ldquo;Quoting without discovery is like a mechanic quoting a repair before they've looked under the hood. Let me ask you a few questions about your operation first so I can give you the right recommendation, not just any recommendation.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This isn't a verbatim Elliott line &mdash; it's a framework-level deflection you can deploy in your own words. Especially on Quest &mdash; with the warranty structure, the refrigerant transitions, the discontinued SKUs, and the derating math, quoting-without-discovery is how you sell the wrong unit and lose the referral. Elliott's actual discovery pattern (see transcripts): he asks a few questions upfront &mdash; room specs, voltage, plant count &mdash; before committing to a specific model.</p>
+                </div>
+
+                <h3>Hormozi Value Equation for a Quest CapEx Decision</h3>
+                <p>When a customer anchors on sticker price (&ldquo;$14,599 is a lot for a dehu&rdquo;), Hormozi's Value Equation reframes the math. Apply it directly to a Quest 876 commercial purchase:</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Hormozi Value Equation &mdash; Quest 876 CapEx Decision</div>
+                    <p><strong>Value = (Dream Outcome &times; Perceived Likelihood) / (Time Delay &times; Effort)</strong></p>
+                    <ul class="bullets">
+                        <li><strong>Dream Outcome:</strong> Consistent 48% RH hold through late flower, zero PM/bud-rot losses, predictable yield cycle after cycle.</li>
+                        <li><strong>Perceived Likelihood:</strong> Quest publishes 75/50 derating; external humidistat gives full control; GTD's Elliott has commercial track record on 876 deployments. You can model performance <em>before</em> you buy.</li>
+                        <li><strong>Time Delay:</strong> Delivered + installed within [timeline]. Performing on first flower cycle, not &ldquo;maybe in 3 months after we figure it out.&rdquo;</li>
+                        <li><strong>Effort:</strong> GTD handles sourcing, Elliott coordinates install sizing and refrigerant-variant verification, external humidistat is a 15-minute wire-up for the electrician already on-site.</li>
+                    </ul>
+                    <p>When a customer compares a $14,599 Quest 876 to &ldquo;saving money now,&rdquo; the Value Equation reframes it as multi-year yield-protection math &mdash; not a one-time capex line item.</p>
+                </div>
+
+                <h3>Cialdini's Seven Principles &mdash; Quest Playbook</h3>
+                <p>Cialdini's Influence principles show up throughout Quest selling; below is where each one lives in this guide, with explicit tags so you can deploy deliberately.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Reciprocity (Cialdini) &mdash; Free Sizing Consults &amp; Derating PDFs</div>
+                    <p>Every time a GTD rep offers a free 75/50 derating calculation, shares the Quest spec-sheet PDF before a quote, or does facility-planning consult work that the customer doesn't pay for, that's <strong>Reciprocity</strong> in action &mdash; the customer feels a subtle obligation to return the favor by buying. Deploy it honestly: <em>&ldquo;Before we talk price, let me send you the 75/50 derating chart for the 506 so you can see what it actually does in your flower room conditions. No commitment.&rdquo;</em> Reciprocity only works when the value delivered is real, not performative.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Commitment / Consistency (Cialdini) &mdash; The Cold-Inbound Commitment Gate</div>
+                    <p>Elliott's cold-inbound opener (see later in this chapter, transcript L20&ndash;22) is a textbook <strong>Commitment</strong> move: <em>&ldquo;Are you still interested?&rdquo;</em> The moment the customer says &ldquo;yes,&rdquo; they've made a small verbal commitment &mdash; and people work to stay consistent with their prior statements. Once the &ldquo;yes&rdquo; lands, the conversation naturally progresses to sizing and quoting. Don't skip the opener; the commitment-gate is doing real work.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Social Proof (Cialdini) &mdash; Commercial Client References</div>
+                    <p>Elliott's references to specific commercial clients running Quest &mdash; FAQ Q10 (&ldquo;Can I see an actual customer running a Quest 506 or 876?&rdquo;) and the &ldquo;other cultivators in your region&rdquo; framing &mdash; are <strong>Social Proof</strong>. When a customer is uncertain, they look at what similar operators are doing. Deploy: <em>&ldquo;Elliott has two commercial clients in your region running Quest 506s in flower rooms your size. Want me to ask if one of them would take a 15-minute call from you?&rdquo;</em> (Only offer when the reference actually exists &mdash; Elliott keeps the list; don't fabricate.)</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Liking (Cialdini) &mdash; Voss Labels &amp; Tactical Empathy</div>
+                    <p>The Voss labels earlier in this chapter (&ldquo;It sounds like you've been burned before by a unit that underperformed in late flower&rdquo;) are <strong>Liking</strong> moves &mdash; demonstrated understanding creates rapport, and rapport is the engine of Liking. Customers buy from people they like and trust. Voss's tactical empathy is the mechanism; Liking is what it delivers. Use labels to name the emotion before the customer does; you become the advocate who &ldquo;gets it.&rdquo;</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Unity (Cialdini) &mdash; GTD-as-Advocate Framing</div>
+                    <p><strong>Unity</strong> is Cialdini's seventh principle: the sense of shared identity or in-group belonging. When a rep positions GTD as <em>&ldquo;your CapEx advocate&rdquo;</em> or <em>&ldquo;your service advocate when Therma-Stor's post-consolidation support is slow&rdquo;</em> (see <a href="#ch13">Ch 13 Obj 2</a>), that's Unity &mdash; the rep is on the customer's side of the table, not across from them. Elliott's drop-ship framing (&ldquo;we're not the public-company middleman&rdquo;) reinforces the in-group identity of scrappy operator-serving operator. Deploy: <em>&ldquo;When you file a claim, you're not calling a 1-800 number alone &mdash; we're in it with you.&rdquo;</em></p>
+                </div>
+
+                <h3>Cialdini Authority Move (Therma-Stor Heritage)</h3>
+                <p>Cialdini's Authority principle says: people defer to perceived experts. Quest's commercial pitch has genuine authority credentials to deploy:</p>
+                <ul class="bullets">
+                    <li>Therma-Stor has been shipping commercial-grade dehumidification since 1977 (per thermastor.com/about) &mdash; multi-decade track record in Madison, WI</li>
+                    <li>Design, engineering, and assembly in Madison, Wisconsin (domestic)</li>
+                    <li>Madison Industries acquired Therma-Stor in November 2017; Madison Industries also acquired RPC (Anden's parent) in May 2025. Quest/Therma-Stor and Anden/RPC are <em>separate subsidiaries</em> sharing a common parent &mdash; not one company</li>
+                    <li>M-CoRR is a <em>patented</em> technology, not just a branding term</li>
+                </ul>
+                <p>Don't over-lean on authority &mdash; it can read as puffery. Deploy selectively when a customer is comparing Quest to a newer no-name brand and you need to shift the frame from price to track record.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Scarcity (Cialdini) &mdash; The Discontinued-SKU Move</div>
+                    <p>Three SKUs in the GTD Quest lineup are <strong>discontinued on Quest's manufacturing line</strong> but still GTD-sold from final-run inventory: <strong>Quest Dual 105, Quest Dual 165, and Quest 876</strong>. That's a textbook Cialdini Scarcity play &mdash; deploy it honestly:</p>
+                    <p><em>&ldquo;The Dual 105, Dual 165, and Quest 876 are discontinued on Quest's manufacturing line. GTD has final-run inventory. Once it's gone, the customer has to step up to the current-generation SKU at a different price point. This isn't a high-pressure tactic &mdash; it's an honest heads-up that drives quicker decisions on customers who've been deliberating.&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Use only when it's true. Always verify stock with Therma-Stor before invoking scarcity on a specific quote.</p>
+                </div>
+
+                <h3>Klaff Prize-Frame for Commoditization Pushback</h3>
+                <p>When a customer treats Quest like a commoditized dehu (&ldquo;they all pull pints of water, what's the difference&rdquo;), Klaff's prize-frame says: reframe YOU as the prize, not the product. Applied to Quest:</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Prize-Frame Script</div>
+                    <p><strong>Customer:</strong> &ldquo;A dehumidifier is a dehumidifier. Why is Quest worth the extra money?&rdquo;</p>
+                    <p><strong>You:</strong> &ldquo;Honestly, I have a lot of customers. I'm not trying to sell every one of them a Quest. If you're primarily solving for lowest-capex, Quest isn't the right answer &mdash; I'd send you to a different brand. Quest works for a specific kind of operator: one who's going to run this equipment 24/7 for 5+ years, who cares about the engineering transparency on derating, and who's going to get on the phone with me or Elliott when something's off. Is that you, or is this a capex-floor decision?&rdquo;</p>
+                    <p>That flips the frame &mdash; they have to qualify <em>themselves</em> to you. If they're actually a Quest customer, they'll step up. If they're not, you pivot them to Leizig or Hooga without wasting either party's time.</p>
+                </div>
+
+                <h3>Blount 30-Day Rule (Commercial Quest Pipeline)</h3>
+                <p>Blount's 30-Day Rule: the deals closing <em>today</em> came from prospecting activity 30 days ago. The corollary: silence from a commercial prospect isn't &ldquo;dead&rdquo; &mdash; it's usually the middle of their internal approval process. Applied to commercial Quest:</p>
+                <ul class="bullets">
+                    <li>Commercial Quest quotes (506, 746, 876) often have 2&ndash;6 week CapEx cycles (or longer for facility-construction-driven deals) because of approval committees, electrical retrofits, and facility lead times</li>
+                    <li>Keep touchpoints alive on a <strong>Day 3 / Day 7 / Day 14 / Day 30</strong> cadence &mdash; silence isn't dead, it's the middle of their internal approval process</li>
+                    <li>Touches aren't pitches. Use value adds: &ldquo;Wanted to share the 75/50 derating chart for the 506 so you can see what it does in late flower&rdquo; or &ldquo;Confirmed with Therma-Stor &mdash; the 746 shipping now is the R410A variant with 746 PPD at 80/60&rdquo;</li>
+                    <li>If the prospect goes quiet past Day 30: Elliott's cold-re-engage language (see next section) works verbatim</li>
+                </ul>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott's Cold-Inbound Opening (normalized from transcript L20&ndash;22)</div>
+                    <p><em>&ldquo;This is Elliott [Gorfain] calling from Green Thumb Depot. I saw you've had an inquiry into our old chatbot regarding [product]. Are you still interested?&rdquo;</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Note: auto-transcription renders Elliott's name as &ldquo;Eli Gorkane&rdquo; and &ldquo;GreenTown Depot&rdquo; on the first call in the transcript file &mdash; the actual rep is Elliott Gorfain of Green Thumb Depot. The opener above is normalized to the correct human-readable form. &ldquo;Old chatbot&rdquo; is Elliott's specific phrasing &mdash; keep it. The language sets up a low-pressure reopening where the customer can say &ldquo;yeah, still thinking&rdquo; without feeling pushed.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 13 -->
+            <section class="chapter" id="ch13">
+                <div class="chapter-label">Chapter 13</div>
+                <h2>3A Reframing for Common Quest Objections</h2>
+                <p class="chapter-intro">Hormozi's 3A Reframing &mdash; Acknowledge, Associate, Ask &mdash; is the objection-handling backbone from the GTD Master Sales Framework. This chapter applies it to the eight most common Quest objections. Every reframe here uses the 3A structure explicitly. Never just answer an objection head-on &mdash; acknowledge it, associate it to something larger, then ask a question that moves the conversation forward.</p>
+
+                <h3>Objection 1: &ldquo;Quest is too expensive vs Anden&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;You're right &mdash; Elliott says the same thing. Quest is typically more expensive than Anden. That's not me denying it.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;The price delta comes from two things: Quest's 48-year commercial track record and their published 80/60 + 75/50 derating on every current spec sheet. That derating transparency is why some operators pick Quest &mdash; they can see exactly what they're getting at their actual room conditions rather than guessing. Anden is a great cultivation brand with its own engineering, and for a lot of operators it's the right buy. But if you want the derating transparency, Quest is where you pay for it.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;What matters more to you on this decision &mdash; the spec transparency, or total spend? Honestly &mdash; there's no wrong answer and I'll size you correctly either way.&rdquo;</p>
+
+                <h3>Objection 2: &ldquo;I heard Quest service dropped off after the Thermastor consolidation&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;If you've heard concerns about post-consolidation service response times, here's what we know: the service experience has shifted since the Therma-Stor/Madison ownership changes, and we're not going to pretend otherwise. What we CAN do is name how we handle it on our side.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;What matters is how we handle it. When you buy from GTD, we're your service advocate &mdash; we coordinate the warranty claim, stay on Therma-Stor, and don't disappear. Year 1 is fully covered (parts, labor, freight) so if something's off out of the box, it's a call to me, not a self-service ticket. Years 2-5 on the compressor/condenser/evaporator &mdash; we walk you through what a real claim looks like so nothing's a surprise.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;What would give you confidence on the service side &mdash; a direct line to me for claim coordination? Or do you want the warranty language in writing before we finalize the quote?&rdquo;</p>
+
+                <h3>Objection 3: &ldquo;I only have 208V available, which Quest actually fits?&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;That's one of the first things I ask on every commercial quote &mdash; I've seen customers order a 230V-rated unit and find out their service is actually 208V. Voltage matters.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;Quest has three SKUs explicitly dual-rated for 208V and 230V: the <strong>Quest 225</strong>, <strong>Quest 335</strong>, and <strong>Quest 506</strong>. The spec sheet tabulates current draw at both voltages (the 225 is 6.1A at 208V vs 5.5A at 230V, for example). For the older Dual 165 and the Quest 876, the spec sheet notes they &lsquo;require a buck/boost transformer to run on 208V or 277V&rsquo; &mdash; they're rated 220-240V native. So for a 208V facility, stick to the 225, 335, or 506 to skip the transformer.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;What's your peak PPD need &mdash; that's going to drive which of the three is right for your facility?&rdquo;</p>
+
+                <h3>Objection 4: &ldquo;Can I get one with onboard controls?&rdquo; (Quest 746 / 876 buyer)</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;Totally fair question. Yeah &mdash; the 746 and 876 don't ship with onboard controls. That's a gap, and if you were expecting the same plug-and-play display you'd get on a 335 or 506, I want to flag it before we finalize.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;In commercial 480V 3-phase and high-amp 230V installs, external humidistats are actually the standard approach &mdash; usually you want the control mounted on a wall near the facility manager, not on the unit itself overhead. An electrician is already doing the wiring for the unit, so wiring a humidistat is incremental. Budget an extra [facility-specific $] for a good commercial humidistat and you've got cleaner control and easier daily operation.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;Do you want me to include a humidistat recommendation with the quote so the install scope is complete, or is your electrician spec'ing their own?&rdquo;</p>
+
+                <h3>Objection 5: &ldquo;Your spec PDF says one thing, the product page says another&rdquo; (Quest 100, 335, 506, 746, 876)</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;Yep, you caught it. Quest has several page-vs-PDF discrepancies &mdash; I'm not going to pretend they don't exist. The 100 says 100 on the page and 105 on the PDF. The 335 says 8.2 P/kWh on the page and 8.5 on the PDF. The 506 says 275 lb on the page and 280 on the PDF. That's real.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;The reason is usually that spec sheets get updated faster than product pages when Quest revises ratings. Our rule at GTD: the <strong>PDF is authoritative</strong> on capacity and efficiency numbers, because that's what Quest's engineering team maintains. On physical weight and dimensions, we use the heavier/larger number so your rigger and install crew don't get surprised. We're not spinning this &mdash; we're resolving conflicts on the conservative side of the customer.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;Which number matters most for your decision &mdash; capacity, efficiency, or install logistics? I'll make sure the quote uses the right source on that dimension.&rdquo;</p>
+
+                <h3>Objection 6: &ldquo;Amazon has this cheaper&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;You can probably find list price a bit lower on Amazon or a gray-market reseller. That's real &mdash; not going to pretend otherwise.&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;What you don't get on Amazon: warranty advocacy when year 3 hits and the compressor fails (remember, years 2-5 you pay labor and freight; without a relationship, that claim is a cold call to 1-800-533-7533). You also don't get sizing advice that factors in your actual 75/50 derating &mdash; you get the product page and you're on your own. And you don't get inventory confirmation on the three Quest SKUs that are discontinued at Quest but still available through authorized channels. Total cost of ownership &mdash; equipment plus service plus sizing error cost &mdash; tilts the other direction pretty quickly.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;If we're within a reasonable range on price &mdash; say [facility-specific $] difference &mdash; is the warranty coordination and sizing support worth that gap for you?&rdquo;</p>
+
+                <h3>Objection 7: &ldquo;Can you price-match Quest from another vendor?&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;Let me be honest with you about what we can and can't do on Quest pricing.&rdquo;</p>
+                <p><strong>Associate:</strong> Use Elliott's verbatim language. This is verbatim from his call transcripts and it's the right move for the &ldquo;too expensive&rdquo; pivot to Leizig:</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Leizig Pivot (Verbatim from transcripts L1585&ndash;1619)</div>
+                    <p><em>&ldquo;Quest is even more expensive typically than Andan. So it's not one I would recommend if we're trying to save you guys some money.&rdquo;</em> (L1585&ndash;1586)</p>
+                    <p><em>&ldquo;There is another brand that we work with a lot. The brand is called Leizig, l e I z I g... They've been around in China for, like, thirty years, and they've done a lot of very technical climate control for tech companies like Tesla and whatnot.&rdquo;</em> (L1588&ndash;1592)</p>
+                    <p><em>&ldquo;They're not a no name brand for sure, but they are less known when compared to Quest or Andan... we have a really good relationship with LASIK, and they're trying to get more market share in The US.&rdquo;</em> (L1606, L1615)</p>
+                    <p><em>&ldquo;So those customers that are looking for good deals can get them, and they're solid units.&rdquo;</em> (L1619)</p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Note on name: Elliott uses both &ldquo;Leizig&rdquo; and &ldquo;LASIK&rdquo; for the same Chinese manufacturer across his calls (the transcripts show both spellings; Leizig appears to be the correct brand name, LASIK is auto-transcription). Use this script when a customer pushes back on Quest pricing &mdash; Elliott's phrasing matters: honest (Quest IS more expensive), then opens the Leizig door with real credibility markers (30 years, Tesla climate-control work).</p>
+                </div>
+
+                <p><strong>Ask:</strong> &ldquo;If Quest's price stays where it is, but Leizig can give you the same capacity class at a better number &mdash; and they've got 30 years of commercial track record including tech-company climate control &mdash; would you want me to quote both side by side? Or is Quest specifically the brand you want?&rdquo;</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Pre-Calculated Savings &mdash; LG880 vs. Quest 876 (Highest-Capacity Cross-Shop)</div>
+                    <p>When a customer is between the discontinued-stock Quest 876 and the current Leizig LG880 at comparable capacity class, the math is concrete:</p>
+                    <ul class="bullets">
+                        <li><strong>Quest 876:</strong> $14,599.95 &mdash; 876 PPD @ 80/60 &mdash; R410A &mdash; DISCONTINUED (legacy stock only)</li>
+                        <li><strong>Leizig LG880:</strong> $10,331.00 &mdash; 880 PPD @ 80/60 &mdash; current</li>
+                        <li><strong>Delta:</strong> <strong>$4,268.95 savings (29%)</strong> at essentially the same nameplate capacity class (880 vs 876 PPD)</li>
+                    </ul>
+                    <p>Use this number when Elliott's Leizig pivot opens the door: <em>&ldquo;Same capacity class, current platform, and you save $4,268.95 &mdash; that's a 29% difference on a line item that delivers the same pints per day. If you want the Therma-Stor brand and the 48-year track record, Quest is still a legitimate buy while the discontinued-stock lasts. If you want the same capacity at a better number and a current-production unit, Leizig is engineered for that.&rdquo;</em></p>
+                    <p style="font-size:12px; color:var(--text-light); margin-top:8px;">Numbers pulled from GTD listings: Quest 876 at $14,599.95 (Quest-876-Overhead-876-Pint-230V), Leizig LG880 at $10,331.00. Verify current pricing before quoting; GTD prices can shift.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; &ldquo;Check with China&rdquo; (verbatim, transcript L1764&ndash;1766)</div>
+                    <p>After a customer balked at a $3.20/pint Quest price point, Elliott's actual pivot language on the call was:</p>
+                    <p><em>&ldquo;Usually, we cannot get cheaper for&hellip; I mean, I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can, you know, get some sources that that maybe are able to get that.&rdquo;</em> (L1764)</p>
+                    <p><em>&ldquo;And then I'll also check with China and see if they can get me a special deal for you because we have a great pricing. But sometimes when I reach out and I give them a soft story, they give me better pricing.&rdquo;</em> (L1766&ndash;1767)</p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">&ldquo;Check with China&rdquo; is Elliott's own language for the Leizig manufacturer relationship. It's authentic, it signals real vendor access, and it puts the ball back in his court without promising anything. Use this phrasing verbatim when a customer pushes on price &mdash; it's more credible than corporate-speak about &ldquo;alternative suppliers.&rdquo;</p>
+                </div>
+
+                <h3>Objection 8: &ldquo;Why should I pick Quest over Anden &mdash; they're sister brands now&rdquo;</h3>
+                <p><strong>Acknowledge:</strong> &ldquo;You're right &mdash; since May 2025, Quest and Anden are both under Madison Air. Same corporate parent. So the natural question is: why would I pick one over the other?&rdquo;</p>
+                <p><strong>Associate:</strong> &ldquo;Different positioning, not different parentage. Anden is purpose-built as a cultivation-specialist dehumidifier &mdash; VPD-aware controls on every unit, 5-year parts warranty including refrigeration (different structure than Quest's 1+5), AHAM DH-1 ratings honestly published. Quest is the broader commercial/industrial line with 48 years of deep track record, published 75/50 derating as a default, and the only 480V 3-phase option (the 746). Pick Anden when cultivation specificity and the full 5-year parts coverage are the priorities. Pick Quest when engineering transparency and the commercial-class capacity bands are the priorities. Same parent, different tools for different problems.&rdquo;</p>
+                <p><strong>Ask:</strong> &ldquo;What's your deal-closer on this &mdash; is it the warranty structure, the capacity class, or the derating transparency?&rdquo;</p>
+            </section>
+
+            <!-- CHAPTER 14 -->
+            <section class="chapter" id="ch14">
+                <div class="chapter-label">Chapter 14</div>
+                <h2>Common Customer Questions (FAQ)</h2>
+                <p class="chapter-intro">Ten of the most common Quest-specific questions customers ask, with scripted answers built on the GTD Master Sales Framework voice. Every answer here traces to a Quest spec sheet, IOM, product page, or source caveat &mdash; no fabricated information.</p>
+
+                <h3>Q1: &ldquo;What's Quest's warranty &mdash; is it really 5 years?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Quest's warranty is structured &mdash; it's not a flat 5-year. Year 1 is full: parts, labor, freight, everything covered. Years 2 through 5 cover only the compressor, condenser, and evaporator &mdash; the refrigeration-circuit parts &mdash; and end-user pays labor and freight in those years. Electronics and fans aren't covered past year 1. The warrantor is Therma-Stor LLC in Madison, Wisconsin &mdash; they make Quest. Non-transferable to a subsequent owner. Product pages say &lsquo;5 Year Limited&rsquo; as marketing shorthand, but that's the structured version &mdash; and when you file a claim in year 3, the structure is what matters.&rdquo;</p>
+                </div>
+
+                <h3>Q2: &ldquo;What does Quest's 75/50 capacity rating actually mean?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;It's the capacity rating at 75 degrees Fahrenheit ambient and 50% relative humidity. That's closer to what your flower room actually runs than the 80/60 nameplate rating. The reason it matters: dehumidifiers lose capacity as conditions get cooler and drier &mdash; the air has less moisture in it and the refrigeration cycle extracts less per pass. Quest publishes both 80/60 and 75/50 on every current spec sheet so you can size to reality, not to the marketing number. Example: Quest 225 rated 225 PPD at 80/60, 130 PPD at 75/50. That's the derating a lot of vendors don't tell you about.&rdquo;</p>
+                </div>
+
+                <h3>Q3: &ldquo;What refrigerant does Quest use?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Current Quest overhead units (100, 155, 205, 225, 335, 506) and the portable line (Hi-E Dry 140 and 195) all run R454B &mdash; that's an A2L-class refrigerant, which triggers some minimum-floor-area install requirements per the IOM. Three units are still on legacy R410A: the discontinued Quest Dual 105, Quest Dual 165, and Quest 876 &mdash; those are inventory clearance from Quest. The Quest 746 is in the middle of a transition &mdash; Quest has both R410A and R454B variants on their site. For the 746 specifically, we verify with Therma-Stor which version is currently shipping before we quote capacity numbers.&rdquo;</p>
+                </div>
+
+                <h3>Q4: &ldquo;Can I hang a Quest overhead myself?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Quest designed most of the overhead line &mdash; 100, 155, 205, 225, 335, 506, 746, 876 &mdash; with integrated lift and hang points. But the weights add up fast: 60 lb for the Quest 100, 130 lb for 155/205/225, 215 lb for the 335, 280 lb for the 506, 340 lb for the 876 and 746. Anything over the 225 (130 lb) is really a two-person or rigging-equipment install. For the 506/746/876 we always recommend a rigger for the overhead mount &mdash; and remember, the 746 and 876 are hardwired, so you need a licensed electrician regardless. The small overhead units (100, 155) a handy facility person can hang if they know what they're doing with Unistrut and drywall anchors.&rdquo;</p>
+                </div>
+
+                <h3>Q5: &ldquo;Is the Quest Dual 165 still a good buy if you have it?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Honest answer: depends on your priorities. The Dual 165 is a solid unit &mdash; 165 PPD at 80/60, 112 at 75/50, 230V, the Therma-Stor warranty applies. But it's R410A &mdash; legacy refrigerant &mdash; and it's discontinued on Quest's site. If you want the current platform with full manufacturer support long-term, the Quest 225 at $3,799.95 is the direct successor &mdash; more capacity, R454B refrigerant, current Quest catalog. If you want the price advantage and you're OK with final-run inventory and the legacy refrigerant, the Dual 165 at $1,379.95 is a legitimate buy &mdash; but let me confirm stock before we finalize, because Quest could close it out at any point.&rdquo;</p>
+                </div>
+
+                <h3>Q6: &ldquo;How do I size a Quest for my flower room?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Start with transpiration &mdash; figure 3-5 pints per plant per day in late flower. Multiply by your plant count, then by 1.3-1.5 for HVAC infiltration and door-opening losses. That gives you peak PPD demand. Now &mdash; here's the Quest-specific step &mdash; derate to 75/50 because that's closer to your actual flower-room conditions. So if you calculate 400 PPD peak need, you actually need a unit rated ~400 PPD at 75/50, not at 80/60. For 400 PPD at 75/50, we're looking at the Quest 746 (530 PPD at 75/50), OR the Quest 506 plus a smaller supplementary unit. See <a href="#ch11">Chapter 11</a> for the full voltage decision tree. Real sizing needs a conversation about your room &mdash; can I pull up a facility-planning call for you?&rdquo;</p>
+                </div>
+
+                <h3>Q7: &ldquo;What's the loudest Quest unit?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Quest doesn't publish dBA sound levels on any of their current spec sheets &mdash; that's [NOT FOUND IN SOURCE] territory. I don't want to guess. What I can tell you: the units with variable-speed EC motors &mdash; the Quest 100 and Quest 335 &mdash; will generally run quieter at partial-load because they can modulate fan speed instead of cycling on/off at full. The 876 with its dual-fan, 1,850 CFM design is physically the largest airflow and likely the loudest, but again &mdash; I'm inferring from airflow, not from a measured spec. If sound matters for your install &mdash; like a dispensary or a retail-adjacent space &mdash; let me call Therma-Stor and get you actual numbers.&rdquo;</p>
+                </div>
+
+                <h3>Q8: &ldquo;Does Quest have a VPD mode like Anden?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Not in the same branded way. Anden publishes '1-2-3 for VPD' on their control spec. Quest's onboard digital controls on the 100, 155, 205, 225, 335, 506, and Hi-E Dry 140/195 have standard humidistat setpoint functionality &mdash; you set your RH target, it holds. The 746 and 876 require external control &mdash; you pair them with a commercial humidistat that can be VPD-aware if you want. If VPD automation is a deal-breaker for you, Anden's purpose-built engineering there is tighter. Quest's play is spec transparency and commercial capacity classes &mdash; not VPD-specific branding.&rdquo;</p>
+                </div>
+
+                <h3>Q9: &ldquo;How long does it take to ship a Quest from GTD?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;We're drop-ship only &mdash; which is actually how we give you the best pricing and service. Standard shipping from Therma-Stor to you is typically 1-2 weeks for current-platform models. For the discontinued SKUs &mdash; Dual 105, Dual 165, Quest 876 &mdash; I need to verify inventory first; it might be 2-4 weeks or Therma-Stor might be out. For the Quest 746 specifically, I verify with Quest which refrigerant variant is shipping before we commit to a delivery date. Can I check on the specific model you're interested in and give you a firm ETA within an hour?&rdquo;</p>
+                </div>
+
+                <h3>Q10: &ldquo;Can I see an actual customer running a Quest 506 or 876?&rdquo;</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> &ldquo;Honest answer: we don't publish customer names in a public-facing case studies page &mdash; most cultivation customers prefer confidentiality. What I can do: Elliott handles facility-planning consultations on commercial Quest deployments, and he can speak to what he's seen across GTD's commercial customer base on performance and service patterns. Would you like me to set up a 20-minute call with him? He'll walk through a real facility deployment pattern without naming names, and you can ask him hard questions on the service-degradation concerns Therma-Stor has had since the Madison consolidation.&rdquo;</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 15 -->
+            <section class="chapter" id="ch15">
+                <div class="chapter-label">Chapter 15</div>
+                <h2>Quick Reference</h2>
+                <p class="chapter-intro">The master reference page. Everything a rep needs at-a-glance: SKU table with pricing and verified specs, sizing cheat sheet, Elliott's contact info, and pointers to the Gap Report for every caveat that can't be compressed onto this page.</p>
+
+                <h3>Master SKU / Pricing / Specs Table</h3>
+                <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Voltage</th>
+                            <th>80/60 PPD</th>
+                            <th>75/50 PPD</th>
+                            <th>Breaker</th>
+                            <th>Weight</th>
+                            <th>Refrigerant</th>
+                            <th>MSRP</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Quest 100</td><td>120V 1&phi;</td><td>105</td><td>70</td><td>15A</td><td>60 lb</td><td>R454B</td><td>$2,299.95</td><td>Current</td></tr>
+                        <tr><td>Quest 155</td><td>120V 1&phi;</td><td>155</td><td>90</td><td>15A</td><td>130 lb</td><td>R454B</td><td>$3,299.95</td><td>Current</td></tr>
+                        <tr><td>Quest 205</td><td>120V 1&phi;</td><td>200</td><td>135</td><td>25A</td><td>130 lb</td><td>R454B</td><td>$4,399.95</td><td>Current</td></tr>
+                        <tr><td>Quest 225</td><td>208/230V 1&phi;</td><td>225</td><td>130</td><td>15A</td><td>130 lb</td><td>R454B</td><td>$3,799.95</td><td>Current</td></tr>
+                        <tr><td>Quest 335</td><td>208/230V 1&phi;</td><td>345</td><td>221</td><td>15A</td><td>215 lb</td><td>R454B</td><td>$5,799.95</td><td>Current</td></tr>
+                        <tr><td>Quest 506</td><td>208/230V 1&phi;</td><td>500</td><td>320</td><td>25A</td><td>280 lb</td><td>R454B</td><td>$8,829.95</td><td>Current</td></tr>
+                        <tr><td>Quest 746</td><td>480V 3&phi;</td><td>746/730&dagger;</td><td>530/480&dagger;</td><td>10A</td><td>340 lb</td><td>R410A/R454B&dagger;</td><td>$12,999.95</td><td>Transition</td></tr>
+                        <tr><td>Quest 876 <span class="discontinued-badge">DISCONTINUED</span></td><td>230V 1&phi;</td><td>876</td><td>614</td><td>45A</td><td>340 lb</td><td>R410A</td><td>$14,599.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Quest Dual 105 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>105</td><td>74</td><td>[NF]</td><td>140 lb</td><td>R410A</td><td>$1,799.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Quest Dual 165 <span class="discontinued-badge">DISCONTINUED</span></td><td>230V 1&phi;</td><td>165</td><td>112</td><td>[NF]</td><td>140 lb</td><td>R410A</td><td>$1,379.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Hi-E Dry 140 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>135</td><td>90</td><td>15A</td><td>85 lb</td><td>R454B</td><td>$3,899.95</td><td>Disc. on Quest site</td></tr>
+                        <tr><td>Hi-E Dry 195 <span class="discontinued-badge">DISCONTINUED</span></td><td>120V 1&phi;</td><td>195</td><td>145</td><td>20A min</td><td>130 lb</td><td>R454B</td><td>$4,099.95</td><td>Disc. on Quest site</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p style="font-size:13px; color:var(--text-light);"><strong>&dagger;</strong> Quest 746 is mid-refrigerant-transition; see <a href="#ch8">Ch 8</a> for R410A vs R454B variant details. <strong>Always verify stock and refrigerant variant before quoting discontinued SKUs or the 746.</strong></p>
+
+                <h3>Sizing Cheat Sheet</h3>
+                <div class="callout callout-data">
+                    <div class="callout-title">Quick Sizing Map (Target &mdash; 75/50 Derated Capacity)</div>
+                    <p><strong>Up to ~70 PPD @ 75/50</strong> (small room, &le;25 plants late flower): Quest 100 ($2,299.95)</p>
+                    <p><strong>~90 PPD @ 75/50</strong> (single-room 30-40 plants): Quest 155 ($3,299.95) or Hi-E Dry 140 <span class="discontinued-badge">DISCONTINUED</span> ($3,899.95 portable, legacy stock only)</p>
+                    <p><strong>~130&ndash;135 PPD @ 75/50</strong> (larger room, 230V avail.): Quest 225 ($3,799.95) or Quest 205 ($4,399.95, 120V/25A)</p>
+                    <p><strong>~145 PPD @ 75/50</strong> (restoration / mobile): Hi-E Dry 195 <span class="discontinued-badge">DISCONTINUED</span> ($4,099.95 portable, legacy stock only)</p>
+                    <p><strong>~220 PPD @ 75/50</strong> (efficiency-optimized 230V): Quest 335 ($5,799.95) &mdash; best P/kWh in the line</p>
+                    <p><strong>~320 PPD @ 75/50</strong> (high-capacity 230V, 25A): Quest 506 ($8,829.95)</p>
+                    <p><strong>~480&ndash;530 PPD @ 75/50</strong> (3-phase industrial): Quest 746 ($12,999.95, verify refrigerant variant)</p>
+                    <p><strong>~614 PPD @ 75/50</strong> (highest single-phase, 45A): Quest 876 <span class="discontinued-badge">DISCONTINUED</span> ($14,599.95) &mdash; verify discontinued-stock availability</p>
+                </div>
+
+                <div class="featured-section">
+                    <div class="role">Your CapEx Advocate</div>
+                    <h3>Elliott Gorfain</h3>
+                    <p><strong>Director of Sales and Cultivation Strategy</strong></p>
+                    <p>Elliott handles all commercial Quest deals at GTD &mdash; facility planning, multi-unit orders, refrigerant-transition verification, warranty advocacy. If you're quoting anything 335 or above, bring Elliott into the deal early.</p>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-value">619-514-3793</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">Elliott@GreenThumbDepot.com</span>
+                        </div>
+                    </div>
+
+                    <p><em>&ldquo;CapEx is 90% of what I do, if not more, honestly.&rdquo;</em> &mdash; Elliott</p>
+                </div>
+
+                <h3>Quest / Therma-Stor Warranty Contacts</h3>
+                <ul class="bullets">
+                    <li><strong>Therma-Stor LLC</strong> &mdash; warrantor of record &mdash; 4201 Lien Rd, Madison, WI 53704</li>
+                    <li><strong>Service / warranty claims:</strong> 1-800-533-7533</li>
+                    <li><strong>Quest Climate support:</strong> 1-877-420-1330</li>
+                    <li><strong>Warranty claim submission:</strong> questclimate.com/warranty/</li>
+                    <li><strong>Product registration:</strong> thermastor.com/registration</li>
+                </ul>
+
+                <h3>GTD Rep Checklist &mdash; Before Sending Any Quest Quote</h3>
+                <ul class="checklist">
+                    <li>Confirmed customer's electrical service (voltage, amperage available at panel)</li>
+                    <li>Derated capacity to 75/50 for cultivation sizing &mdash; not 80/60 nameplate</li>
+                    <li>For Quest 100, 335, 506, 746, 876: noted spec-sheet-vs-product-page conflicts in quote, used PDF as authoritative</li>
+                    <li>For Quest Dual 105, Dual 165, 876: verified inventory with Therma-Stor before quoting</li>
+                    <li>For Quest 746: confirmed refrigerant variant (R410A vs R454B) before quoting capacity and electrical</li>
+                    <li>For Quest 746 / 876: flagged no-onboard-controls in quote; customer understands external humidistat is separate</li>
+                    <li>For A2L / R454B units: confirmed minimum floor area requirement (Quest 100 IOM: 28 m&sup2;; check each unit's IOM)</li>
+                    <li>Warranty framed honestly (1 year full, 5 years limited on condenser/evaporator/compressor with end-user labor/freight)</li>
+                    <li>Elliott looped in for any deal $8,000+ or any 480V 3-phase deployment</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 16 -->
+            <section class="chapter" id="ch16">
+                <div class="chapter-label">Chapter 16</div>
+                <h2>Gap Report</h2>
+                <p class="chapter-intro">Every [NOT FOUND IN SOURCE] flag, every [CONFLICTING] page-vs-PDF discrepancy, every discontinued-on-Quest-site SKU, and every known caveat from the Quest source audit. This is the honesty page. When a customer asks something that lives in this section and you don't have a memorized answer, the correct script is: <em>&ldquo;I want to give you a specific answer rather than wing it. Let me confirm that with Quest or Elliott and call you back &mdash; is 2 PM today good?&rdquo;</em> That builds trust. Making up a number and getting it wrong destroys it.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Discontinued-on-Quest-Site SKUs (Still in GTD Inventory)</div>
+                    <p>Five GTD-listed Quest SKUs are marked <strong>discontinued on questclimate.com</strong> (per 2026-04-21 verification). GTD still carries final-run inventory on all five. Verify stock with Therma-Stor before quoting:</p>
+                    <ul class="bullets">
+                        <li><strong>Quest Dual 105</strong> <span class="discontinued-badge">DISCONTINUED</span> ($1,799.95) &mdash; Quest successor: Quest 100 ($2,299.95, R454B)</li>
+                        <li><strong>Quest Dual 165</strong> <span class="discontinued-badge">DISCONTINUED</span> ($1,379.95) &mdash; Quest successor: Quest 225 ($3,799.95, R454B)</li>
+                        <li><strong>Quest 876</strong> <span class="discontinued-badge">DISCONTINUED</span> ($14,599.95) &mdash; no single-phase successor; upgrade path is 480V 3-phase Quest 746</li>
+                        <li><strong>Quest Hi-E Dry 195</strong> <span class="discontinued-badge">DISCONTINUED</span> ($4,099.95) &mdash; Quest cites redesign with more environmentally-friendly refrigerant; GTD stocks current legacy inventory</li>
+                        <li><strong>Quest Hi-E Dry 140</strong> <span class="discontinued-badge">DISCONTINUED</span> ($3,899.95) &mdash; product page returns 404 on questclimate.com; treat as retired on Quest's site, GTD stocks legacy</li>
+                    </ul>
+                    <p style="margin-top:12px; font-size:13px;"><strong>Legacy R410A 506 variant note:</strong> Quest also lists the older R410A Quest 506 (/dehumidifiers/quest-506/, 506 PPD, 349 PPD @ 75/50, 8.1 P/kWh, 1,500 CFM, R410A) as discontinued &mdash; superseded by the current R454B Quest 506 208/230V (500 PPD, 320 @ 75/50, 9.2 P/kWh, 1,150 CFM) that GTD sells as &ldquo;Quest 506 Overhead 500 Pint&rdquo; at $8,829.95. GTD's SKU is the current R454B unit (PN 4046300), not the discontinued R410A 506. If a customer asks about a &ldquo;506 Pint&rdquo; unit or cites the older 349 @ 75/50 number, explain the R410A variant was replaced by the R454B variant and that GTD ships the current R454B unit.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Quest 746 &mdash; Refrigerant Transition Unresolved (R410A vs R454B)</div>
+                    <p>Quest's site hosts <strong>both R410A and R454B variants</strong> of the 746. Specs differ materially:</p>
+                    <ul class="bullets">
+                        <li><strong>R410A legacy</strong> (PN 4037610, 2022): 746 PPD @ 80/60, 530 PPD @ 75/50, 4,300W, 6.5A, 340 lb, <strong>no onboard controls</strong> (external humidistat required)</li>
+                        <li><strong>R454B current</strong> (PN 4046320): 730 PPD @ 80/60, 480 PPD @ 75/50, 3,665W, 4.9A, <strong>300 lb</strong>, <strong>onboard digital controls</strong> + optional external terminal block</li>
+                    </ul>
+                    <p>Material variant differences include: weight (340 vs 300 lb), onboard controls presence, wattage, capacity at both rating points. <strong>Before any 746 quote:</strong> contact Therma-Stor and confirm which variant GTD is currently receiving. Do not quote from spec-page values alone.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Updated Sources &mdash; 2026-04-21 Audit</div>
+                    <ul class="bullets">
+                        <li><strong>Quest 876 IOM:</strong> Now on <strong>Rev G (May 2025)</strong>, TS-2004_Quest_Manual_876_RevG.pdf. Supersedes Rev E (2023). Confirms 56-95&deg;F operating range (not 110&deg;F from the stale 2019 Shopify spec sheet).</li>
+                        <li><strong>Quest 876 status:</strong> Discontinued on Quest's site (confirmed 2026-04-21). Product page displays &ldquo;Discontinued&rdquo; banner and &ldquo;This product has been discontinued.&rdquo;</li>
+                        <li><strong>Hi-E Dry 195 status:</strong> Discontinued on Quest's site (confirmed 2026-04-21). Quest cites redesign with more environmentally-friendly refrigerant.</li>
+                        <li><strong>Hi-E Dry 140 status:</strong> Product URL returns 404 on questclimate.com (2026-04-21). Treat as retired from Quest's line; GTD stocks legacy inventory.</li>
+                        <li><strong>Legacy R410A Quest 506:</strong> Discontinued on Quest's site. This is a <em>different</em> product from the current R454B Quest 506 208/230V that GTD carries. Do not confuse the two &mdash; if a customer cites &ldquo;506 PPD&rdquo; or &ldquo;349 PPD @ 75/50&rdquo; they're looking at the retired R410A variant.</li>
+                        <li><strong>Quest 746 controls:</strong> Varies by variant &mdash; R410A legacy has no onboard controls; R454B current includes onboard digital. Material difference for quoting humidistats.</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Page-vs-PDF Spec Conflicts (PDF is Authoritative)</div>
+                    <p>Per Quest source-data audit, the following SKUs have real discrepancies between product-page values and spec-sheet PDF values. Always quote from the PDF:</p>
+                    <ul class="bullets">
+                        <li><strong>Quest 100:</strong> Page 100 PPD &hellip; PDF <strong>105 PPD</strong> (use PDF)</li>
+                        <li><strong>Quest 100:</strong> Page 56&deg;F min &hellip; PDF <strong>55&deg;F min</strong> (use PDF)</li>
+                        <li><strong>Quest 100:</strong> Page 9&rsquo; cord &hellip; PDF <strong>10&rsquo; cord</strong> (use PDF)</li>
+                        <li><strong>Quest 225:</strong> Page 6&rsquo; cord &hellip; PDF <strong>9&rsquo; cord</strong> (use PDF)</li>
+                        <li><strong>Quest 335:</strong> Page 8.2 P/kWh &amp; 3.8 L/kWh &hellip; PDF <strong>8.5 P/kWh, 4.0 L/kWh</strong> (use PDF)</li>
+                        <li><strong>Quest 506:</strong> Page 275 lb &hellip; PDF <strong>280 lb</strong> (use PDF)</li>
+                        <li><strong>Quest 746:</strong> Nearly every electrical, capacity, weight, and refrigerant spec differs between R410A PDF and R454B page &mdash; refrigerant-transition artifact. See above.</li>
+                        <li><strong>Quest 876:</strong> Page 350 lb &hellip; PDF <strong>340 lb</strong> (use PDF). Operating range: Rev G IOM (05/2025) and product page both confirm <strong>56-95&deg;F</strong>; the 110&deg;F figure on the old 2019 Shopify spec sheet is stale and should not be used.</li>
+                        <li><strong>Quest 876:</strong> Spec sheet 31.5A at design-load &hellip; Manual 34.6A (both at 104&deg;F/36%RH &mdash; flag if install is borderline)</li>
+                        <li><strong>Hi-E Dry 140:</strong> Page 56&deg;F min &hellip; PDF <strong>55&deg;F min</strong>; Page 7.3A @ 75/50 &hellip; PDF 6.8A @ 80/60 (atypical, verify)</li>
+                        <li><strong>Hi-E Dry 195</strong> <span class="discontinued-badge">DISCONTINUED</span><strong>:</strong> PDF typo &ldquo;95&deg;F Min&rdquo; should read &ldquo;95&deg;F Max&rdquo; per product page. Unit discontinued on Quest's site; GTD stocks legacy inventory.</li>
+                        <li><strong>Dual 165:</strong> Product page shows 526 CFM &mdash; wrong. PDF <strong>391 CFM</strong> (transposed with Dual 225's value)</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Missing / Undocumented Data ([NOT FOUND IN SOURCE])</div>
+                    <ul class="bullets">
+                        <li><strong>Quest Dual 105 MCA/MOP and breaker:</strong> no accessible spec sheet PDF on Quest's current /resources/ index</li>
+                        <li><strong>Quest Dual 165 MCA/MOP:</strong> older Dual 165/225 spec sheet predates the MCA/MOP disclosure standard</li>
+                        <li><strong>Dual 105 power cord spec:</strong> unavailable</li>
+                        <li><strong>Compressor type</strong> (rotary vs scroll vs variable-speed) on every Quest SKU &mdash; not disclosed on any spec sheet or IOM</li>
+                        <li><strong>Hot-gas bypass architecture</strong> &mdash; Quest uses &ldquo;M-CoRR Multi-Coil Refrigeration&rdquo; umbrella language; internals not disclosed. Do not attribute hot-gas-bypass to Quest on Quest's behalf.</li>
+                        <li><strong>70&deg;F / 50%RH rating</strong> &mdash; Elliott's paraphrase mentions 70/50, but Quest publishes <strong>75/50</strong> not 70/50. Do not quote 70/50.</li>
+                        <li><strong>Residential vs. commercial warranty distinction</strong> &mdash; Therma-Stor warranty text does not distinguish. Same terms apply regardless.</li>
+                        <li><strong>Sound / dBA ratings</strong> &mdash; not published on any current Quest spec sheet</li>
+                        <li><strong>Variable-speed EC motor</strong> on Quest 155, 205, 225, 506, 746, 876, Dual 105, Dual 165, Hi-E Dry 140, Hi-E Dry 195 &mdash; not documented in spec sheets. Only Quest 100 (spec sheet) and Quest 335 (product page) explicitly call it out.</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Operational Gotchas (Flag in Every Relevant Quote)</div>
+                    <ul class="bullets">
+                        <li><strong>Quest 746 and 876 ship WITHOUT onboard controls.</strong> Customer must budget and install a separate commercial humidistat. Every 746 / 876 quote should include a line item for the humidistat or an explicit &ldquo;humidistat not included, please spec separately&rdquo; note.</li>
+                        <li><strong>Quest 876 electrical anomaly &mdash; 45A breaker.</strong> Must confirm customer's panel capacity before quoting. 42.5A MCA, 70A max MOP. Every other Quest fits on 15A/20A/25A.</li>
+                        <li><strong>R454B A2L install requirements.</strong> Quest 100 IOM specifies minimum floor area of 28 m&sup2;. Check each unit's IOM for its specific minimum. Tight-space residential installs may fail the minimum-floor-area requirement.</li>
+                        <li><strong>Dual 165 requires buck/boost transformer</strong> on 208V or 277V service &mdash; spec sheet note.</li>
+                        <li><strong>Quest 876 requires buck/boost transformer</strong> on 208V or 277V service &mdash; spec sheet note.</li>
+                        <li><strong>Residential vs. commercial warranty is NOT differentiated</strong> in Therma-Stor language &mdash; assume the same 1+5 structure applies to both.</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Final Rule</div>
+                    <p>When a customer's question touches something in this Gap Report and you don't have the memorized answer: <strong>do not guess</strong>. The correct script is: <em>&ldquo;I want to give you a specific answer rather than wing it. Let me confirm that with Quest or Elliott and call you back &mdash; is 2 PM today good?&rdquo;</em></p>
+                    <p>That script has shipped a lot of Quest sales at GTD. Making up a number and getting it wrong is how you lose a commercial customer and their referral network. The Quest line has real engineering substance &mdash; our job is to represent it accurately, not to sand off every ambiguity.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Final Cross-Reference</div>
+                    <p>This guide is designed to live alongside the <strong>GTD Master Sales Framework v2</strong> as a brand-specific companion &mdash; sibling to the <strong>Anden Brand Guide</strong> and the other brand guides in GTD's library. If a customer asks a question that's frameworks (SPIN, Three Tens, Challenger, Gap, Voss, Klaff, 3A Reframing, Blount 30-Day, Cialdini's 7), go to the Master Sales Framework. If it's Quest-product-specific, go to this guide. If it's cross-brand comparison, both documents and Elliott.</p>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop">&uarr;</button>
+
+    <script>
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.chapter');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progress').textContent = Math.round(scrolled) + '%';
+
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const collapsibleHeaders = document.querySelectorAll('.collapsible-header');
+        collapsibleHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const parent = header.parentElement;
+                parent.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Things Dehumidification — GTD Product Type Guide</title>
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            --dark-green: #1B5E20;
+            --medium-green: #2E7D32;
+            --bright-green: #43A047;
+            --light-green: #C8E6C9;
+            --pale-green: #F1F8F2;
+            --accent: #F57C00;
+            --accent-dark: #E65100;
+            --light-accent: #FFE0B2;
+            --text: #1a1a1a;
+            --text-secondary: #424242;
+            --text-light: #757575;
+            --border: #E0E0E0;
+            --border-light: #F5F5F5;
+            --blue: #1565C0;
+            --red: #D32F2F;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background:#fafafa; color:var(--text); line-height:1.6;
+        }
+
+        /* ============================================
+           FIXED HEADER
+           ============================================ */
+        header {
+            position:fixed; top:0; left:0; right:0; height:var(--header-h);
+            background:#fff; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 40px;
+            z-index:1000; box-shadow:var(--shadow-xs);
+        }
+        header h1 {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-title {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-spacer { flex:1; }
+        .progress-circle {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--pale-green); border:2px solid var(--medium-green);
+            display:flex; align-items:center; justify-content:center;
+            font-size:11px; font-weight:700; color:var(--dark-green);
+        }
+
+        /* ============================================
+           SIDEBAR NAVIGATION
+           ============================================ */
+        .sidebar {
+            position:fixed; left:0; top:var(--header-h); width:var(--sidebar-w);
+            height:calc(100vh - var(--header-h)); background:#fff;
+            border-right:1px solid var(--border-light);
+            overflow-y:auto; z-index:100; padding:24px 0;
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+        .nav-label {
+            font-size:10px; font-weight:700; text-transform:uppercase;
+            color:var(--text-light); letter-spacing:1.5px;
+            padding:0 20px; margin:16px 0 8px;
+        }
+        .sidebar nav a {
+            display:flex; align-items:center; gap:12px;
+            padding:9px 20px; color:var(--text-secondary);
+            text-decoration:none; font-size:13px; font-weight:500;
+            border-left:3px solid transparent;
+            transition: var(--transition); margin:1px 0;
+        }
+        .sidebar nav a:hover {
+            background:rgba(46,125,50,0.06); color:var(--dark-green);
+            border-left-color:rgba(46,125,50,0.3);
+        }
+        .sidebar nav a.active {
+            background:rgba(46,125,50,0.08); color:var(--dark-green);
+            border-left-color:var(--accent); font-weight:600;
+        }
+        .ch-num {
+            display:flex; align-items:center; justify-content:center;
+            width:26px; height:26px; min-width:26px;
+            background:var(--light-green); border-radius:8px;
+            font-size:11px; font-weight:700; color:var(--medium-green);
+            transition: var(--transition);
+        }
+        .sidebar nav a.active .ch-num {
+            background:var(--accent); color:#fff;
+        }
+        .sidebar nav a:hover .ch-num {
+            background:var(--medium-green); color:#fff;
+        }
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: calc(var(--header-h) + 3px);
+            min-height:100vh;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(160deg, #0D3B10 0%, var(--dark-green) 30%, var(--medium-green) 70%, #388E3C 100%);
+            color:#fff; padding:100px 80px 80px; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-200px; right:-100px;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(245,124,0,0.12) 0%, transparent 70%);
+            border-radius:50%; animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content:''; position:absolute; bottom:-150px; left:-50px;
+            width:400px; height:400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); opacity:0.8; }
+            100% { transform: translate(-30px,20px) scale(1.1); opacity:1; }
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-eyebrow {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            letter-spacing:2.5px; color:rgba(255,255,255,0.6);
+            margin-bottom:16px;
+        }
+        .hero h1 {
+            font-size:48px; font-weight:800; margin-bottom:16px;
+            letter-spacing:-1px; line-height:1.1;
+        }
+        .hero .tagline {
+            font-size:20px; font-weight:300; opacity:0.9;
+            margin-bottom:32px; line-height:1.6; max-width:640px;
+        }
+        .hero-stats {
+            display:flex; gap:32px; flex-wrap:wrap; margin-top:32px;
+        }
+        .hero-stat {
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:var(--radius-md); padding:16px 24px;
+            backdrop-filter:blur(8px);
+        }
+        .hero-stat .num { font-size:28px; font-weight:800; display:block; }
+        .hero-stat .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+
+        /* ============================================
+           CONTENT WRAPPER
+           ============================================ */
+        .content {
+            max-width:820px; margin:0 auto; padding:48px 60px 100px;
+        }
+
+        /* ============================================
+           CHAPTERS
+           ============================================ */
+        .chapter {
+            padding-top:48px; margin-bottom:32px;
+            padding-bottom:48px; position:relative;
+        }
+        .chapter + .chapter {
+            border-top: 1px solid var(--border-light);
+        }
+        .chapter-label {
+            display:inline-flex; align-items:center; gap:6px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color:#fff; font-size:10px; font-weight:700; padding:4px 14px;
+            border-radius:20px; text-transform:uppercase; letter-spacing:1.5px;
+            margin-bottom:16px; box-shadow: var(--shadow-sm);
+        }
+        .chapter h2 {
+            font-size:34px; font-weight:800; color:var(--dark-green);
+            margin-bottom:8px; letter-spacing:-0.5px; line-height:1.2;
+            position:relative; padding-bottom:16px;
+        }
+        .chapter h2::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:48px; height:3px; border-radius:2px;
+            background: linear-gradient(90deg, var(--accent), rgba(245,124,0,0.2));
+        }
+        .chapter h3 {
+            font-size:22px; font-weight:700; color:var(--text);
+            margin:40px 0 16px; padding-top:24px;
+        }
+        .chapter h3:first-of-type { padding-top:0; }
+        .chapter h4 {
+            font-size:17px; font-weight:700; color:var(--text-secondary);
+            margin:28px 0 10px;
+        }
+        .chapter-intro {
+            font-size:16px; color:var(--text-secondary); margin-bottom:32px;
+            padding-bottom:24px; border-bottom:2px solid var(--light-green);
+            line-height:1.8;
+        }
+        p { margin-bottom:16px; font-size:15px; line-height:1.85; }
+
+        /* ============================================
+           CALLOUT BOXES
+           ============================================ */
+        .callout {
+            border-radius:var(--radius-md); padding:24px 28px;
+            margin:28px 0; position:relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .callout:hover { box-shadow: var(--shadow-md); transform:translateY(-1px); }
+        .callout-title {
+            font-size:11px; font-weight:700; text-transform:uppercase;
+            letter-spacing:1.2px; margin-bottom:10px; display:flex;
+            align-items:center; gap:8px;
+        }
+        .callout p:last-child { margin-bottom:0; }
+
+        /* Elliott Says */
+        .callout-elliott {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-left:4px solid var(--medium-green);
+            border:1px solid rgba(46,125,50,0.15);
+            border-left:4px solid var(--medium-green);
+        }
+        .callout-elliott .callout-title { color:var(--dark-green); }
+        .callout-elliott em { color:var(--dark-green); font-style:italic; }
+
+        /* Script */
+        .callout-script {
+            background:#fff; border:1px solid rgba(27,94,32,0.12);
+            border-top:3px solid var(--dark-green);
+        }
+        .callout-script .callout-title { color:var(--dark-green); }
+
+        /* Pro Tip */
+        .callout-tip {
+            background: linear-gradient(135deg, var(--light-accent) 0%, #FFF8F0 100%);
+            border:1px solid rgba(245,124,0,0.15);
+            border-left:4px solid var(--accent);
+        }
+        .callout-tip .callout-title { color:var(--accent-dark); }
+
+        /* Warning */
+        .callout-warning {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F5 100%);
+            border:1px solid rgba(211,47,47,0.12);
+            border-left:4px solid var(--red);
+        }
+        .callout-warning .callout-title { color:#C62828; }
+
+        /* Data */
+        .callout-data {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.12);
+            border-left:4px solid var(--blue);
+        }
+        .callout-data .callout-title { color:#0D47A1; }
+
+        /* ============================================
+           STAT CARDS
+           ============================================ */
+        .stat-row { display:flex; gap:16px; margin:28px 0; flex-wrap:wrap; }
+        .stat-card {
+            flex:1; min-width:140px; background:#fff;
+            border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition: var(--transition); position:relative; overflow:hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+        }
+        .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .stat-card .stat-num {
+            font-size:36px; font-weight:800; color:var(--dark-green);
+            letter-spacing:-1px; line-height:1;
+        }
+        .stat-card .stat-label {
+            font-size:11px; color:var(--text-light); margin-top:8px;
+            text-transform:uppercase; letter-spacing:0.8px; font-weight:600;
+        }
+
+        /* ============================================
+           TABLES
+           ============================================ */
+        table {
+            width:100%; border-collapse:separate; border-spacing:0;
+            margin:24px 0; font-size:13.5px;
+            border-radius:var(--radius-md); overflow:hidden;
+            box-shadow: var(--shadow-sm); border:1px solid var(--border-light);
+        }
+        thead { background: linear-gradient(135deg, var(--dark-green), var(--medium-green)); }
+        th {
+            padding:13px 16px; text-align:left; font-weight:600;
+            font-size:11.5px; color:#fff; text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+        td {
+            padding:11px 16px; border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        tbody tr { transition: var(--transition); background:#fff; }
+        tbody tr:nth-child(even) { background:var(--pale-green); }
+        tbody tr:hover { background:rgba(46,125,50,0.06); }
+        tbody tr:last-child td { border-bottom:none; }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position:fixed; bottom:32px; right:32px;
+            width:48px; height:48px; background:var(--dark-green);
+            color:#fff; border:none; border-radius:50%; font-size:18px;
+            cursor:pointer; opacity:0; visibility:hidden;
+            transition:var(--transition); box-shadow:var(--shadow-lg);
+        }
+        .back-to-top:hover { background:var(--medium-green); transform:translateY(-3px); }
+        .back-to-top.show { opacity:1; visibility:visible; }
+
+        .verified-banner {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.2);
+            border-left:4px solid var(--blue);
+            border-radius:var(--radius-md);
+            padding:14px 22px; margin:24px 0 0;
+            font-size:13px; color:#0D47A1; font-weight:500;
+        }
+        .verified-banner strong { color:#0D47A1; }
+
+        ul.bullets { margin:12px 0 16px; padding-left:24px; font-size:14.5px; color:var(--text-secondary); line-height:1.75; }
+        ul.bullets li { margin:6px 0; }
+        ul.bullets li::marker { color:var(--accent); }
+
+        .sales-bridge {
+            background:#fff; border:1px dashed var(--medium-green);
+            border-radius:var(--radius-md); padding:18px 24px;
+            margin:28px 0 12px; font-size:14.5px;
+        }
+        .sales-bridge strong { color:var(--dark-green); }
+
+        /* Responsive */
+        @media (max-width:1200px) {
+            .sidebar { width:240px; }
+            .main { margin-left:240px; }
+            .content { padding:48px 40px 100px; }
+        }
+        @media (max-width:768px) {
+            .sidebar { width:200px; }
+            .main { margin-left:200px; }
+            header { padding:0 20px; }
+            .hero { padding:60px 30px 40px; }
+            .hero h1 { font-size:36px; }
+            .content { padding:32px 24px 80px; }
+            .chapter h2 { font-size:28px; }
+            .stat-row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">All Things Dehumidification</div>
+        <div class="header-spacer"></div>
+        <div class="progress-circle">
+            <span id="progress">0%</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="nav-label">Getting Started</div>
+        <nav id="sidebar-nav">
+            <a href="#ch1" class="sidebar-link active"><span class="ch-num">1</span> Why Dehu Is CapEx</a>
+            <a href="#ch2" class="sidebar-link"><span class="ch-num">2</span> How Dehu Works</a>
+        </nav>
+        <div class="nav-label">Core Concepts</div>
+        <nav>
+            <a href="#ch3" class="sidebar-link"><span class="ch-num">3</span> 80/60 &amp; Derating</a>
+            <a href="#ch4" class="sidebar-link"><span class="ch-num">4</span> Sizing Math</a>
+            <a href="#ch5" class="sidebar-link"><span class="ch-num">5</span> Efficiency (IEF)</a>
+        </nav>
+        <div class="nav-label">Engineering Deep Dives</div>
+        <nav>
+            <a href="#ch6" class="sidebar-link"><span class="ch-num">6</span> VFD &amp; Cycling</a>
+            <a href="#ch7" class="sidebar-link"><span class="ch-num">7</span> VPD &amp; Architecture</a>
+            <a href="#ch8" class="sidebar-link"><span class="ch-num">8</span> Voltage</a>
+        </nav>
+        <div class="nav-label">Failure Modes</div>
+        <nav>
+            <a href="#ch9" class="sidebar-link"><span class="ch-num">9</span> When Dehus Fail</a>
+            <a href="#ch10" class="sidebar-link"><span class="ch-num">10</span> Brand Service</a>
+        </nav>
+        <div class="nav-label">Sales Execution</div>
+        <nav>
+            <a href="#ch11" class="sidebar-link"><span class="ch-num">11</span> When to Push Leizig</a>
+            <a href="#ch12" class="sidebar-link"><span class="ch-num">12</span> Sizing Calculator</a>
+            <a href="#ch13" class="sidebar-link"><span class="ch-num">13</span> Competitor Template</a>
+            <a href="#ch14" class="sidebar-link"><span class="ch-num">14</span> Objection Handling</a>
+            <a href="#glossary" class="sidebar-link"><span class="ch-num">G</span> Glossary</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Green Thumb Depot · Product-Type Guide</div>
+                <h1>All Things Dehumidification</h1>
+                <p class="tagline">GTD's commercial dehumidifier buying guide — VFD engineering, real-world derating, and when to push Leizig.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="num">14</span>
+                        <span class="label">Chapters</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">3</span>
+                        <span class="label">Brands Covered</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">VFD</span>
+                        <span class="label">Deep-Dive</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">2026-04-21</span>
+                        <span class="label">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+
+            <div class="verified-banner">
+                <strong>Verified as of 2026-04-21</strong> from Quest/Anden/Leizig source documents, Elliott call transcripts, and Leizig Catalog 202601. This guide extends the original "All Things Dehumidification" product-type PDF with two net-new chapters: VFD compressor engineering (Ch 6) and Leizig positioning (Ch 11).
+            </div>
+
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="ch1">
+                <div class="chapter-label">Chapter 1</div>
+                <h2>Why Dehumidification Is CapEx, Not Commodity</h2>
+                <p class="chapter-intro">Dehumidification is not an accessory. In a commercial grow room it is a mandatory production input — on the same tier as lighting, irrigation, and nutrients. Sell it that way, and the conversation shifts from "price per pint" to "equipment selection that protects the crop." That reframe is the entire premise of this guide.</p>
+
+                <h3>The Mission-Critical Framing</h3>
+                <p>Cannabis flower pulls water out of plants by the liter. A healthy flowering canopy releases roughly <strong>1 liter of water per square foot per day</strong> through evapotranspiration. A 1,000 sq ft flower room at peak bloom is dumping ~1,000 liters (~2,113 pints) of water vapor into the air <em>every single day</em>. That water has to go somewhere. Either a correctly-sized dehumidifier captures it, or it condenses on leaves, walls, and bud — and then you are selling botrytis, powdery mildew, and a failed harvest.</p>
+                <p>Humidity is temperature-dependent. The same absolute moisture load reads as 50% RH at 75°F and 70% RH at 68°F. That is why lights-off is dangerous: the moment HID or LED heat comes off the canopy, temperature drops, RH spikes, and the dew point gets uncomfortably close to leaf surface temperature. A dehu sized for lights-on conditions will be under-sized for lights-off conditions. Design for lights-off.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Discovery Opener — Leading with Humidity Risk</div>
+                    <p><strong>You:</strong> <em>"One quick question before we talk equipment — how are you managing humidity in your grow space right now? Specifically, what happens to your RH at lights-off?"</em></p>
+                    <p style="margin-top:10px;"><em>Listen for:</em> "It spikes." "We don't track it." "AC can't keep up." "We had botrytis last crop."</p>
+                    <p style="margin-top:10px;">That one question tells you whether the customer understands the problem or is flying blind. Either way, you can sell into both — but the conversation shape is completely different.</p>
+                </div>
+
+                <h3>The Three Consequences of Wrong Humidity</h3>
+                <ul class="bullets">
+                    <li><strong>Crop loss (botrytis / powdery mildew zone: 63–75°F + &gt;60% RH).</strong> A single mold outbreak in late flower writes off 10–100% of the room. One lost harvest can write off tens of thousands of dollars &mdash; buys a lot of dehumidifier.</li>
+                    <li><strong>Yield suppression (VPD out of band).</strong> Plants close stomata at the wrong VPD. Transpiration stalls, nutrient uptake slows, yield drops 10–20% without visible disease. Silent tax.</li>
+                    <li><strong>Worker health / bioaerosol.</strong> Mold spores and mycotoxins accumulate in moist grow environments. Occupational asthma and respiratory claims follow. Legal liability is real.</li>
+                </ul>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott's Qualifying Approach</div>
+                    <p>Elliott always asks for floor plans first. <em>"If we can get the floor plans, then we can start thinking about the first step."</em> He also asks about growing media type — coco, rockwool, or living soil — because it directly affects moisture load. Coco in pots drains differently than beds of living soil, and the dehumidification requirement changes.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Customers who frame dehu as a budget line item are buying wrong. Customers who frame it as crop insurance buy correctly. Your first job on every dehu call is to move the customer from "commodity box" framing to "mission-critical input" framing. Everything in this guide — VFD, VLGR, Leizig pricing, voltage, IEF — is downstream of that reframe.</div>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-label">Chapter 2</div>
+                <h2>How a Dehumidifier Actually Works</h2>
+                <p class="chapter-intro">Every commercial dehumidifier GTD sells is a refrigeration-cycle machine. Understand the physics and you can qualify performance claims instantly. Most vendor marketing confuses "pints per day nameplate" with "pints per day at your operating conditions" — the two are rarely the same number.</p>
+
+                <h3>The Refrigeration Cycle — Simplified</h3>
+                <p>A refrigerant-based dehumidifier pulls humid air across a cold evaporator coil. Water vapor hits cold metal, condenses into liquid, and drips into a drain pan or condensate line. The cooled-and-dried air then passes over a hot condenser coil (where the compressor's heat is rejected back into the airstream) and exits the machine warmer and drier than it entered.</p>
+                <p>The four components are the same whether you are looking at a <a href="quest-guide.html">Quest 225</a>, an <a href="anden-guide.html">Anden A710</a>, or a <a href="leizig-guide.html">Leizig LG880</a>:</p>
+                <ul class="bullets">
+                    <li><strong>Compressor</strong> — the pump that drives refrigerant through the cycle. The single most expensive part to replace. Longevity is the headline specification.</li>
+                    <li><strong>Evaporator coil (cold)</strong> — where water vapor condenses out of the air.</li>
+                    <li><strong>Condenser coil (hot)</strong> — where the heat of vaporization is rejected back into the room.</li>
+                    <li><strong>Fan</strong> — moves air across both coils. On some units (Quest 100, Quest 335) the fan runs on a variable-speed EC motor; more on that in <a href="#ch6">Ch 6</a>.</li>
+                </ul>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The 970 BTU/lb Rule</div>
+                    <p>Condensing water vapor releases <strong>970 BTU per pound of water</strong> (the latent heat of vaporization). A dehu pulling 200 pints/day is rejecting <strong>~970 BTU × 208 lb ≈ 202,000 BTU/day</strong> back into the room as sensible heat — roughly a 2.5-ton heat load that your HVAC has to absorb. This is why dehumidification and cooling are coupled problems, not independent ones. Size both together or you fight yourself.</p>
+                </div>
+
+                <h3>The Nameplate Lie</h3>
+                <p>Pints-per-day (PPD) ratings are published at a test condition. For AHAM-certified units that is typically <strong>80°F / 60% RH</strong>. Your customer's flower room at lights-off is <strong>65°F / 75% RH</strong> or <strong>75°F / 50% RH</strong>. Those are dramatically different operating points, and a dehu's actual capacity at your customer's condition can be 40–70% of the nameplate number.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">The Buyer Mistake</div>
+                    <p>Never, ever size based on nameplate pints/day alone. Always request performance data at YOUR operating conditions. If a supplier can't provide dehumidifier performance curves across temperature and RH ranges, walk away. They're hiding something.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> When a customer says "I'm looking at a 225 pint unit" — your next question is always "225 pints at what condition?" That single question repositions you from price-taker to technical consultant, and in many cases it's enough to uncover that the customer has been under-quoted by a competitor sizing to nameplate instead of real-world.
+                </div>
+            </section>
+
+            <!-- CHAPTER 3 -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-label">Chapter 3</div>
+                <h2>The 80/60 vs Real-World Derating Problem</h2>
+                <p class="chapter-intro">This is where Elliott flexes his expertise and where most competitors get caught. AHAM DH-1 is a residential-basement test condition. Commercial cultivation never runs at AHAM. The honest play is to publish both the nameplate number and the grow-room derating number — Quest does this; most competitors don't.</p>
+
+                <h3>The Two Test Conditions That Matter</h3>
+                <ul class="bullets">
+                    <li><strong>AHAM 80/60:</strong> 80°F / 60% RH. Residential basement. Warm, moderately-humid air. Dehus look biggest here — compressor capacity is high and the coil surface temperature is far above the dew point, so the machine pulls a lot of water fast.</li>
+                    <li><strong>Grow-room 75/50:</strong> 75°F / 50% RH. Late-flower target. Cooler air, lower absolute humidity. Dehus look smaller here — less moisture in the air, and the coil has to run closer to dew point to keep pulling water, which drags capacity down by 25–40%.</li>
+                </ul>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Derating Benchmarks (From Published Quest Data)</div>
+                    <p>A Quest 225 rated at <strong>225 pints/day @ 80°F/60%RH</strong> is published at <strong>130 pints/day @ 75°F/50%RH (per Quest R454B spec sheet PN 4044540)</strong>. That's a <strong>~42% reality haircut</strong> before you account for duct losses or coil fouling. Extend that to every brand:</p>
+                    <p style="margin-top:8px;"><strong>Anden</strong> publishes dual capacities on every industrial unit. <strong>Quest</strong> publishes dual capacities. <strong>Leizig</strong> publishes a full 9-column × 8-row performance curve chart in Catalog 202601 that lets you read the exact capacity at any temp/RH combination — more detailed than Quest's two-point publish, but less familiar format.</p>
+                </div>
+
+                <h3>Elliott's 25% Haircut Rule</h3>
+                <p>When in doubt, cut the published capacity by 25% before sizing. This accounts for:</p>
+                <ul class="bullets">
+                    <li>Grow-room vs AHAM conditions (biggest factor)</li>
+                    <li>Duct losses (if ducted — usually 5–10%)</li>
+                    <li>Coil fouling over time (3–5% per year without maintenance)</li>
+                    <li>Voltage drop under commercial load (modest; largely mitigated by Elliott's 480V-first rule — see <a href="#ch8">Ch 8</a>)</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Short-Cycling and Equipment Failure</div>
+                    <p>Rapid cycling (AC on, off, dehu on, off, AC on again) causes compressors to wear out faster, capacitors to fail, and liquid slugging in compressor lines. You'll see 50–70% shorter equipment life if sensible and latent loads are fighting each other. This is the physical basis for the VFD argument in <a href="#ch6">Chapter 6</a> — modulation eliminates cycling.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Ask every commercial customer for their target RH at lights-off. If they say "50% at 75°F" — great, now you know to quote derated capacity, not nameplate. If they can't answer, that's the opening to discuss design conditions, which is the entry to a consultative sale.
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Keenan's Gap Selling Applied</div>
+                    <p>Keenan's Gap Selling framework maps cleanly onto the 80/60 derating conversation: <strong>current state</strong> (customer has an undersized fixed-speed dehu quoted at AHAM 80/60 nameplate, missing the late-flower 50%RH target) &rarr; <strong>desired state</strong> (consistent 50%RH hold, lights-on and lights-off, across the full harvest cycle) &rarr; <strong>the gap</strong> (spec-vs-real-world capacity delta, plus the cycling/wear cost of running an undersized unit at 100% duty cycle). The sale closes when the customer sees the gap clearly and owns the consequence, not when you push the feature list.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Challenger Sale: Teach / Tailor / Take Control</div>
+                    <p><strong>Teach:</strong> The 80/60 AHAM illusion. Most customers think a "225 pint" rating is what they'll get. Teach them that AHAM is a residential-basement test condition and commercial cultivation never runs at 80/60. That single insight reframes the entire quote conversation.</p>
+                    <p style="margin-top:8px;"><strong>Tailor:</strong> To the customer's <em>actual</em> grow-room conditions — 75/50 for late flower, 68/55 for terpene-preservation cultivars, 65/60 for veg rooms. Pull their setpoint out in discovery, then show derated capacity at that specific point rather than the generic nameplate.</p>
+                    <p style="margin-top:8px;"><strong>Take Control:</strong> of the sizing conversation. Don't let the customer anchor on nameplate PPD from a competitor quote. Redirect: <em>"Before we compare headline numbers, let's agree on the condition we're sizing to. Once we align there, the brand comparison becomes apples-to-apples."</em> The salesperson who controls the sizing methodology controls the deal.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 4 -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-label">Chapter 4</div>
+                <h2>Sizing — Pints, Plants, and Real-World Math</h2>
+                <p class="chapter-intro">Sizing a dehumidifier correctly is a combination of physics (evapotranspiration per sq ft), equipment reality (AHAM derating), and design choice (headroom for lights-off and summer peaks). This chapter gives you the calculator logic Elliott uses on every commercial call.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; SPIN Discovery Applied to Sizing</div>
+                    <p>The SPIN sequence from the GTD Master Sales Framework applies here: <strong>Situation</strong> (room square footage, light schedule, existing HVAC) &rarr; <strong>Problem</strong> (what's the current RH failure mode &mdash; cycling, mildew, VPD drift?) &rarr; <strong>Implication</strong> (crop loss, yield suppression, compressor wear) &rarr; <strong>Need-Payoff</strong> (right-sized dehu with reality-haircut applied). Run sizing conversations in that order and the quote lands as a conclusion, not a pitch.</p>
+                </div>
+
+                <h3>The Physics Sizing Formula</h3>
+                <p>Start with evapotranspiration: <strong>1 liter per square foot of flowering canopy per day</strong>. Convert to pints: <strong>× 2.113 pints/liter</strong>. That is the theoretical moisture load. Then apply a reality adjustment (the 25% haircut) for lights-off peaks, AHAM vs grow-room derating on whatever dehu you select, and duct/environment losses.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Sizing Quick Reference</div>
+                    <table style="margin-top:8px;">
+                        <thead>
+                            <tr><th>Flower Sq Ft</th><th>Evap (L/day)</th><th>Pints/day</th><th>With 25% Reality Haircut</th><th>Recommended Dehu Capacity</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>500</td><td>500</td><td>1,057</td><td>~790</td><td>800 PPD (one large or two mid-size)</td></tr>
+                            <tr><td>1,000</td><td>1,000</td><td>2,113</td><td>~1,585</td><td>1,600 PPD across 2–3 units</td></tr>
+                            <tr><td>2,000</td><td>2,000</td><td>4,226</td><td>~3,170</td><td>3,200 PPD across 4–5 units or staggered rooms</td></tr>
+                            <tr><td>5,000</td><td>5,000</td><td>10,565</td><td>~7,924</td><td>8,000 PPD across multiple units + architecture discussion</td></tr>
+                            <tr><td>10,000+</td><td>10,000+</td><td>21,130+</td><td>~15,848+</td><td>16,000+ PPD across many units — large commercial / industrial; requires N+1 redundancy sizing (see callout below)</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:12px; font-size:12.5px;">Figures assume commercial flowering canopy at peak bloom. Veg rooms transpire less per sq ft (smaller plants, shorter photoperiod heat). Always size to flower room peak, not average.</p>
+                    <div class="callout callout-warning" style="margin-top:12px;">
+                        <div class="callout-title">N+1 Redundancy for 10,000+ Sq Ft Rooms</div>
+                        <p>For 10,000+ sq ft commercial rooms, size for N+1 redundancy — if one unit fails mid-flower, you need peer capacity to carry the load. Round up the unit count by one beyond the pure sizing math, and balance the failure case into the quote. A single 710 PPD unit going down in a 10K room can drop RH control for enough hours to trigger powdery mildew or bud rot; the incremental CapEx of one extra unit is trivial compared to the crop loss.</p>
+                    </div>
+                </div>
+
+                <h3>Growing Media Affects Load</h3>
+                <p>Same canopy area, different media, different transpiration profile. This is one of Elliott's favorite qualifying questions.</p>
+                <ul class="bullets">
+                    <li><strong>Coco in pots:</strong> Drains fast, high-frequency fertigation, peak transpiration concentrated in the 2–3 hours after each feed. Higher peak latent load; dehu sizing should account for bursts.</li>
+                    <li><strong>Rockwool slabs:</strong> Moderate retention, programmed irrigation cycles. Steadier transpiration. Easier to size to average load + modest headroom.</li>
+                    <li><strong>Living soil in beds:</strong> High water retention, slow release. Lower peak latent load per sq ft but evaporation from soil surface adds a continuous background load. Sizing closer to average, but the dehu runs continuously.</li>
+                    <li><strong>Hybrid (coco + perlite):</strong> Varies. Ask the grower for irrigation frequency and volume and back-calculate.</li>
+                </ul>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott's Staggering Approach</div>
+                    <p>Elliott's approach: think about room design holistically &mdash; four flower rooms all staggered, harvest every two weeks. Peak moisture load is spread across time rather than hitting all rooms simultaneously. You don't need a single massive dehumidifier. You can right-size dehumidifiers for each room and avoid over-provisioning.</p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is a consultative selling angle — a customer planning four rooms with one harvest day needs 4&times; the peak capacity vs a customer staggering. Staggering saves CapEx and improves cash flow. [Paraphrase summarizing Elliott's staggered-room thinking across multiple call moments; not a single verbatim utterance.]</p>
+                </div>
+
+                <h3>Vapor Pressure Deficit (VPD) — Plant Language</h3>
+                <p>Growers are increasingly literate in VPD (kPa), not RH. VPD is the difference between the moisture the air could hold and the moisture it's actually holding, expressed as pressure. It's what the plant actually feels.</p>
+                <ul class="bullets">
+                    <li><strong>Veg VPD target:</strong> 0.8–1.2 kPa (higher RH, younger canopy)</li>
+                    <li><strong>Early flower VPD target:</strong> 1.0–1.4 kPa</li>
+                    <li><strong>Late flower VPD target:</strong> 1.2–1.5 kPa (lower RH to prevent bud rot)</li>
+                </ul>
+                <p>Anden ships "1-2-3 for VPD" stickers on every unit — a plug-and-play way for growers to dial in their setpoint. If your customer speaks VPD, you match their language. If they speak RH, you let them speak RH. Both are correct.</p>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> A correctly-sized quote is a defensible quote. An over-sized quote looks like you're trying to upsell. An under-sized quote kills the customer's crop and your referral. Size right, show the math, and the price conversation becomes a secondary question.
+                </div>
+            </section>
+
+            <!-- CHAPTER 5 -->
+            <section class="chapter" id="ch5">
+                <div class="chapter-label">Chapter 5</div>
+                <h2>Efficiency — L/kWh, IEF, and What the Numbers Actually Mean</h2>
+                <p class="chapter-intro">Once you've sized correctly, the next question is operating cost. Dehus run 18–24 hours/day in commercial cultivation. The difference between a 2.0 L/kWh unit and a 3.0 L/kWh unit is real money at the utility meter.</p>
+
+                <h3>The IEF Spectrum</h3>
+                <p><strong>IEF = Integrated Energy Factor</strong>, measured in liters of water removed per kWh of electricity consumed. Commercial dehumidifier IEF typically falls in the <strong>2.0–3.5 L/kWh</strong> range:</p>
+                <ul class="bullets">
+                    <li><strong>2.0 L/kWh</strong> — older standalone units or heavily-derated conditions. Acceptable but not efficient.</li>
+                    <li><strong>2.5–3.0 L/kWh</strong> — mainstream commercial dehus at nominal conditions. Most Quest/Anden industrial units live here.</li>
+                    <li><strong>3.0–3.5 L/kWh</strong> — premium tier, usually VFD-modulated or VLGR (Anden A710 reports ~3.0 L/kWh at nominal; higher on partial loads).</li>
+                </ul>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Quick Energy Cost Estimator</div>
+                    <p><strong>kWh/day</strong> = (Liters removed per day) ÷ (Dehumidifier IEF)</p>
+                    <p><strong>Monthly cost</strong> = kWh/day × 30 × $/kWh</p>
+                    <p style="margin-top:10px;"><strong>Example:</strong> 710 L/day removed ÷ 3.0 L/kWh = 237 kWh/day → 237 × 30 × $0.12 = <strong>~$853/month</strong> per large-flagship unit. Drop to 2.0 L/kWh and that same removal costs <strong>~$1,280/month</strong> — a $427/month delta, $5,124/year, per unit.</p>
+                </div>
+
+                <h3>What Drives IEF</h3>
+                <ul class="bullets">
+                    <li><strong>Compressor modulation</strong> (VFD or VLGR) — biggest single lever. Fixed-speed compressors waste energy every cycle.</li>
+                    <li><strong>Coil geometry and refrigerant charge</strong> — better coils extract more water per unit of compressor work.</li>
+                    <li><strong>Fan efficiency</strong> — EC motors on fans (Quest 100, Quest 335) save ~10–15% on fan power vs PSC motors.</li>
+                    <li><strong>Voltage</strong> — higher voltage means lower current for the same power, which means lower I²R losses in the wiring upstream. 480V 3-phase is the gold standard for commercial grow ops.</li>
+                    <li><strong>Refrigerant</strong> — R32 (Leizig) and R454B (Quest/Anden transitioning) are newer, higher-efficiency refrigerants than legacy R410A.</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip — IEF vs AHAM vs Real-World</div>
+                    <p>Always check whether the published IEF is measured at <strong>AHAM 80/60</strong> (higher IEF, easier for the dehu) or at <strong>grow-room conditions</strong> (lower IEF, more honest). Most manufacturers publish AHAM. Elliott's rule: cut published IEF by 10–15% for late-flower conditions when doing real-world operating cost math.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Framework &mdash; Hormozi Value Equation Applied to Dehu Efficiency</div>
+                    <p style="font-family: ui-monospace, Menlo, monospace; font-size:14px; text-align:center; padding:8px 0;"><strong>Value = (Dream Outcome &times; Likelihood) &divide; (Time Delay &times; Effort &amp; Sacrifice)</strong></p>
+                    <ul class="bullets">
+                        <li><strong>Dream Outcome:</strong> Consistent flower yield, tight RH hold across the full harvest cycle, no lights-off RH spikes, no late-flower powdery mildew.</li>
+                        <li><strong>Likelihood:</strong> Verified derating math at the customer's actual conditions (not AHAM 80/60), real published warranty (5-year Anden refrigeration, 1+4 Quest/Leizig structure), Intertek ETL listing documents.</li>
+                        <li><strong>Time Delay:</strong> Immediate capacity at commissioning. Quest/Anden stock at GTD for same-week ship. Leizig batch cadence from Guangzhou — factor into the quote timeline.</li>
+                        <li><strong>Effort &amp; Sacrifice:</strong> Free MCA/MOP calcs from GTD for Leizig (customer's electrician doesn't have to re-derive from current draw), free sizing math, free four-room staggered-harvest architecture review.</li>
+                    </ul>
+                    <p style="margin-top:8px;">The premium-VFD pitch (<a href="anden-guide.html">A710 VLGR</a>) wins on the Hormozi equation because it raises <em>Dream Outcome</em> (tighter RH, longer compressor life) and <em>Likelihood</em> (published 30A single-phase capability) without extending Time Delay or Effort. That's why price-conscious customers still upgrade when the math is shown correctly.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> When a customer is wavering between a cheaper unit and a more efficient unit, run the 5-year operating cost math on the spot. Efficiency deltas compound — a 20% IEF advantage over 5 years often outweighs the CapEx delta entirely. This is how <a href="anden-guide.html">Anden A710</a> and <a href="quest-guide.html">Quest 876</a> justify their prices against sub-$6K alternatives.
+                </div>
+            </section>
+
+            <!-- CHAPTER 6 — VFD (NEW) -->
+            <section class="chapter" id="ch6">
+                <div class="chapter-label">Chapter 6 · New</div>
+                <h2>Compressor Cycling — The Hidden Cost of Non-VFD Units</h2>
+                <p class="chapter-intro">This chapter is net-new in the GTD dehu guide. If your customer is buying a commercial dehu, they are buying a compressor that runs 18+ hours/day, 365 days/year. How that compressor runs — fixed-speed on/off or VFD-modulated — is the single most consequential reliability and efficiency question in the entire spec sheet. Most competitor sales reps don't explain it. Elliott always does.</p>
+
+                <h3>The Default Mode — Fixed-Speed On/Off</h3>
+                <p>Most dehumidifiers run on one frequency. The compressor is either on at 100% or off at 0%. There is no middle. When the RH sensor says "you're 1% below setpoint," the contactor opens and the compressor stops. When the sensor says "you're 1% above setpoint," the contactor closes and the compressor starts at full power.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — What Fixed-Speed Actually Does (Verbatim)</div>
+                    <p><em>"So the VFD on these units, it's on — the compressor is on a VFD. So what that means is when you approach the set point... on a Quest unit or an Andan, typically what it does is... except for the Andan 710, that one does — they call it a different technology, VLGR, but I think it's VFD coupled with a different technology. But all other DHUs, they run on one frequency, meaning they're either on or they're off."</em></p>
+                    <p style="margin-top:12px;"><em>"You set up your set points for your humidity. And when they hit the set point, they completely stop. And then once you drift out of the set point, they turn on at 100% again."</em></p>
+                </div>
+
+                <h3>Why Fixed-Speed Cycling Is Expensive</h3>
+                <p>Every start is a stress event for the compressor. There are three distinct costs stacked on top of each other:</p>
+                <ol style="padding-left:28px; font-size:14.5px; line-height:1.85; color:var(--text-secondary); margin-bottom:20px;">
+                    <li style="margin-bottom:8px;"><strong>Inrush current.</strong> A compressor at startup pulls 4–7× its running current for the first half-second. On a utility bill, that shows up as demand charges on commercial rate schedules.</li>
+                    <li style="margin-bottom:8px;"><strong>Mechanical stress.</strong> Each start is a pressure-equalization event. Oil films reset. Bearings experience un-lubricated rotation for milliseconds. Compounded over thousands of cycles a year, this is why compound wear shortens compressor life in high-cycle duty &mdash; fixed-speed units in continuous flower-room service fail earlier than VFD-modulated units running the same load.</li>
+                    <li style="margin-bottom:8px;"><strong>Contactor and capacitor wear.</strong> The electrical contactor that engages the compressor has a finite cycle count. Most commercial contactors are rated for 100K–300K operations. A unit cycling 12 times per hour is burning through that life in 12–24 months.</li>
+                </ol>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — Voltage Spikes and Compressor Wear (Verbatim)</div>
+                    <p><em>"Every time they cycle, right, it's more wear and tear on the compressor. And that voltage spike that you get when they cycle, that affects your electric bill as well."</em></p>
+                </div>
+
+                <h3>VFD — The Cruise Control Analogy</h3>
+                <p>A Variable Frequency Drive (VFD) sits between the power supply and the compressor motor. Instead of feeding the motor 60 Hz AC constantly (which makes the compressor run at 100% all the time), the VFD generates a variable-frequency output — 60 Hz at peak demand, 45 Hz at mid-load, 30 Hz at low-load. Compressor speed is proportional to drive frequency. So the compressor scales smoothly from, say, 30% to 100% capacity instead of being stuck at 0% or 100%.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — The VFD Pitch (Verbatim — use this on calls)</div>
+                    <p><em>"The VFD drives, as they approach the set point, they actually dial back the speed of the compressor. It's kinda like almost like shifting gears or cruise control. When it gets close, it just humps, and it can cut the cycling down by like 40%, which is gonna save you on the electric bill and on the wear and tear on the compressor."</em></p>
+                </div>
+
+                <h3>The 40% Cycling-Reduction Math</h3>
+                <p>Elliott's 40% cycling reduction number comes from real-world deployment observations. Here's why that delta is plausible:</p>
+                <ul class="bullets">
+                    <li><strong>Fixed-speed dehu at 60% duty cycle:</strong> cycles ~6–10 times per hour. Each cycle = one compressor start, one shutdown, one contactor operation.</li>
+                    <li><strong>VFD-modulated dehu at the same 60% load:</strong> runs continuously at ~60% compressor speed. Number of starts per hour drops to ~1–2 (mostly at schedule boundaries, e.g., lights-on/lights-off transitions).</li>
+                    <li><strong>Net:</strong> Cycling count falls from ~6–10/hr to ~1–2/hr. That's 70–80% fewer cycles at instantaneous load. Elliott's conservative "40% reduction" figure blends across lighter and heavier load conditions — a defensible average number.</li>
+                </ul>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The kWh Savings Stream — Three Components</div>
+                    <p><strong>1. Inrush elimination.</strong> Modulated startups draw 1.0–1.5× running current instead of 4–7×. Demand-charge reduction on commercial rate schedules.</p>
+                    <p><strong>2. Partial-load efficiency.</strong> Compressor efficiency curves are non-linear — a compressor at 60% speed often uses less than 60% of peak power. Modulation exploits that curve.</p>
+                    <p><strong>3. Thermal equilibrium.</strong> A dehu that runs continuously at partial load holds room temperature and RH tighter. Tighter control means less overshoot, less AC fighting dehu, less wasted cooling.</p>
+                    <p style="margin-top:10px;"><strong>Real-world net:</strong> 10–25% kWh savings vs equivalent-capacity fixed-speed, depending on duty cycle and tariff structure. Higher duty cycle = higher savings.</p>
+                </div>
+
+                <h3>VFD Availability Across Brands — Honest Audit</h3>
+                <p>This is the accuracy section. There are a lot of VFD claims in the market. Here is what is verifiable:</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Brand / Unit</th><th>Modulation Type</th><th>Source / Honesty Note</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Anden A710V1, A710V3</strong></td>
+                            <td>VLGR (VFD compressor + low-grain refrigerant mgmt)</td>
+                            <td>Patented by Anden. VFD on compressor <em>plus</em> refrigerant management for late-flower 50% RH conditions. Flagship VFD play in GTD's lineup.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quest 100, Quest 335</strong></td>
+                            <td>Variable-speed EC motor on <em>fan</em> (not compressor)</td>
+                            <td>This is fan-speed modulation, not compressor modulation. It saves ~10–15% on fan power and lets the unit run quieter at partial load. <strong>It is NOT the same as VFD on the compressor.</strong> Do not conflate.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quest 225, 335, 506, 746, 876</strong> (compressor)</td>
+                            <td>Fixed-speed compressor</td>
+                            <td>Standard on/off cycling. Elliott's quote applies directly — these units fall in the "they run on one frequency, meaning they're either on or they're off" category.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Other Anden fixed-speed (A70, A100, A100F, A130, A210V1, A320V1, A320V3)</strong></td>
+                            <td>Fixed-speed compressor</td>
+                            <td>Cultivation-specialist engineering (filter, drain, VPD) but fixed-speed compressor. VFD/VLGR is exclusive to the <a href="anden-guide.html">A710 family</a>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leizig LG195, LG228, LG335, LG508, LG880</strong></td>
+                            <td>NOT DOCUMENTED as VFD in Catalog 202601</td>
+                            <td>Catalog Technical Parameters rows for LG228/335/508/880 do not specify VFD or variable-speed compressor. Do NOT claim VFD on Leizig to customers. Elliott has referenced 277V VFD variants in calls but the catalog does not document this — route customers who need that verified through Elliott.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Honesty Guardrail — Fan VFD vs Compressor VFD</div>
+                    <p>Marketing collateral sometimes conflates variable-speed fan motors with "VFD technology." They are not the same. Fan-speed modulation is a minor power-savings feature. <strong>Compressor VFD is a major reliability and efficiency differentiator.</strong> When Elliott talks about VFD in call transcripts, he is always talking about compressor modulation — the thing that reduces cycling 40% and extends compressor life. Hold that distinction in every conversation.</p>
+                </div>
+
+                <h3>When to Pitch VFD — The Qualifying Customer Profile</h3>
+                <p>Not every customer needs a VFD-grade unit. For small home grows or staggered 4-room facilities with modest duty cycles, a fixed-speed commercial unit is a completely defensible choice. VFD becomes decisive when:</p>
+                <ul class="bullets">
+                    <li><strong>High duty cycle operations</strong> — late-flower rooms pulling 18–24 hrs/day of dehu runtime. The more hours/day the unit runs, the more cycling reduction matters.</li>
+                    <li><strong>Compressor-longevity-conscious customers</strong> — buyers who understand premature compressor replacement is a real failure mode. The VLGR / VFD conversation is what reframes it: a meaningful up-front delta to avoid a future compressor replacement.</li>
+                    <li><strong>Late-flower specialists</strong> — operations running at 50% RH / 70°F or lower. This is where VLGR (Anden A710) specifically shines because the low-grain refrigerant management stops the coil from icing and throwing the unit into defrost cycles.</li>
+                    <li><strong>Tight-RH phenotype work</strong> — customers running ±2% RH tolerance rooms for specific cultivars or R&amp;D. Fixed-speed cycling leaks ±5–10% RH swings. VFD holds the setpoint tighter.</li>
+                    <li><strong>Single-phase 208–240V shops wanting 700+ PPD</strong> — the Anden A710V1 is the only 710-PPD dehu that runs on a 30A single-phase breaker, thanks to VLGR. Quest 876 (the comparable Quest) requires 45A per Quest's IOM. That breaker-class delta is the VLGR pitch in one sentence.</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip — The One-Line VFD Pitch</div>
+                    <p>For late-flower, high-duty-cycle customers: <em>"Fixed-speed compressors are either on at 100% or off at 0%. Every cycle is a voltage spike and a wear event. The A710's VLGR modulates compressor speed like cruise control — we're looking at 40% fewer cycles, which compounds into lower electric bills AND a compressor that lasts closer to 10 years than 5. On a unit you're running 18 hours a day, 365 days a year, that math is not close."</em></p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> VFD is the single cleanest premium-product reframe you have in dehumidification. The CapEx delta between a fixed-speed unit and a VFD/VLGR unit is real, and customers feel it. The right response is never "it's worth it" — it's always Elliott's gears/cruise-control analogy plus the three-stream ROI math. Customers who understand the mechanics buy up. Customers who don't, don't — and that's fine, because they are often the right customers for Leizig (see <a href="#ch11">Ch 11</a>).
+                </div>
+            </section>
+
+            <!-- CHAPTER 7 -->
+            <section class="chapter" id="ch7">
+                <div class="chapter-label">Chapter 7</div>
+                <h2>VPD and Humidity Control Architecture</h2>
+                <p class="chapter-intro">The question "what dehumidifier do I buy" is really "what humidity control architecture do I build." Four architectures dominate commercial cultivation. Elliott qualifies every customer into one of them before recommending equipment.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Scope Note &mdash; Other NA Dehu Brands</div>
+                    <p>Other dehumidifier brands exist in the North American market &mdash; <strong>Seibu</strong> and <strong>Whynter</strong> are two examples, with <strong>TrolMaster</strong> often appearing as the environmental-controller paired with them. They fit varying residential and light-commercial use cases but fall outside GTD's core commercial lineup of Anden, Quest, and Leizig. This guide covers the three GTD stocks; if a customer specifically asks about Seibu or Whynter, surface the limitation honestly and loop in Elliott if it's a commercial spec.</p>
+                </div>
+
+                <h3>The Four Architectures</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Architecture</th><th>Upfront CapEx</th><th>RH Control Band</th><th>Scalability</th><th>Energy Efficiency</th><th>Best Use Case</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Standalone Dehu + Conventional AC</strong></td>
+                            <td>$$$</td>
+                            <td>±10% RH typical</td>
+                            <td>Incremental — add dehus per room</td>
+                            <td>Baseline (IEF ~2.0–2.8 L/kWh)</td>
+                            <td>Most small-to-mid commercial ops. Flexible, incremental, fixable one unit at a time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Integrated HVACD (ducted grow-specific)</strong></td>
+                            <td>$$$$$</td>
+                            <td>±2.5% RH achievable</td>
+                            <td>480V 3-phase engineered-system</td>
+                            <td>~14% better than standalone</td>
+                            <td>Large multi-room ops where RH stability drives cultivar selection and yield premiums.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Ventilation-based (HVAC exchange)</strong></td>
+                            <td>$$</td>
+                            <td>Climate-dependent</td>
+                            <td>Limited — outdoor-dependent</td>
+                            <td>Variable — great in dry climates, useless in humid</td>
+                            <td>Small grows in Colorado/Arizona/high-desert. Not viable in Southeast US humidity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Desiccant + Refrigerant Hybrid</strong></td>
+                            <td>$$$$$</td>
+                            <td>Very low RH capable (&lt;30%)</td>
+                            <td>Moderate — requires regeneration cycle</td>
+                            <td>Lower than refrigerant alone</td>
+                            <td>Extract, drying, post-harvest curing rooms where you need &lt;40% RH.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott's Positioning Approach</div>
+                    <p>Elliott's approach is to frame the architecture choice as low-CapEx vs high-efficiency. The pattern across calls: lead with the lowest upfront cost for operators who aren't making money yet, then outfit subsequent rooms with higher CapEx but better efficiency over time.</p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is honest consultative selling. A customer running their first harvest doesn't need Architecture 2. They need Architecture 1 with the ability to upgrade. VFD-modulated units (A710) slot naturally into Architecture 1 and carry forward into Architecture 2 when the customer scales. [Reconstructed paraphrase of Elliott's architecture-pivot reasoning; stitched from multiple call moments, not a single quote.]</p>
+                </div>
+
+                <h3>The Mutually-Exclusive Problem</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Explaining "Mutually Exclusive" Control</div>
+                    <p><strong>You:</strong> <em>"Here's why a standard AC and a couple dehumidifiers create problems: Your AC is tuned to cool the room to 78°F. Once it gets there, it shuts off. But your dehumidifier needs to run longer to pull that moisture out. When the dehu is pulling water, it generates heat. Your AC kicks back on to fight that heat. They're fighting each other. You get humidity swings of 10–15% instead of staying stable at 50%."</em></p>
+                </div>
+
+                <p>This is where VFD-modulated dehus help most. A fixed-speed dehu dumps 100% of its condenser heat into the room in bursts. An AC kicks on in bursts to chase. A VFD-modulated dehu smoothly delivers, say, 60% of its condenser heat continuously — which the AC can match with a steady part-load instead of frantic cycling. Net: tighter temp AND tighter RH, smaller average equipment draw.</p>
+
+                <h3>The Lights-Off Problem</h3>
+                <p>Two things happen at lights-off:</p>
+                <ol style="padding-left:28px; font-size:14.5px; line-height:1.85; color:var(--text-secondary); margin-bottom:20px;">
+                    <li style="margin-bottom:8px;"><strong>Temperature drops.</strong> Lights are ~60–80% of the sensible heat load in a lit grow room. Kill the lights and the room cools 5–10°F in an hour without intervention.</li>
+                    <li style="margin-bottom:8px;"><strong>RH spikes.</strong> Plants keep transpiring for the first 30–60 minutes even in dark. Cooler air holds less moisture. RH can swing from 55% at lights-on to 75% at lights-off within an hour.</li>
+                </ol>
+
+                <p>The lights-off spike is when botrytis sets in. Dehu sizing and control logic must be designed around lights-off peaks, not lights-on averages. VFD-modulated units help here because they ramp up smoothly to meet the lights-off demand instead of slamming on at 100% and overshooting.</p>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Architecture is the single biggest CapEx driver on a commercial dehu sale. A customer comparing unit prices across architectures is comparing apples to oranges. Your job is to first agree on architecture, then compare units within that architecture. The Leizig-vs-Quest price conversation (<a href="#ch11">Ch 11</a>) only makes sense once architecture is settled.
+                </div>
+            </section>
+
+            <!-- CHAPTER 8 -->
+            <section class="chapter" id="ch8">
+                <div class="chapter-label">Chapter 8</div>
+                <h2>Voltage — Why Highest Available Wins (Elliott's Rule)</h2>
+                <p class="chapter-intro">Voltage is the cheapest upgrade in commercial cultivation and the most underutilized. Every conversation about dehu CapEx should include a voltage conversation, and Elliott leads with it on every commercial call.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott's Voltage Advice</div>
+                    <p>Elliott always advises: <em>"Try to get the highest voltage you can — if you can get 480V, you save a ton on your electric expenditure every month. If you can't get to 480, at least get to 277."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Higher voltage = lower current for the same power = smaller wire gauge + lower voltage drop + lower resistive losses. On a commercial facility, this is the single most consequential electrical decision.</p>
+                </div>
+
+                <h3>The Physics — I²R Losses</h3>
+                <p>Power = Voltage × Current. For the same power draw, doubling voltage halves current. And resistive loss in wiring scales as <strong>I² × R</strong> — so cutting current in half reduces line losses by a factor of 4. Extend that across hundreds of feet of facility wiring and multiple compressor starts per hour, and voltage selection starts writing real checks against your utility bill.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Voltage Class Quick Reference</div>
+                    <table style="margin-top:8px;">
+                        <thead>
+                            <tr><th>Voltage / Phase</th><th>Typical Branch Circuit Cap</th><th>Commercial Use Case</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>120V / 1-Ph</td><td>~2 kW</td><td>Small home grows; Leizig LG195 only runs here in the Leizig lineup</td></tr>
+                            <tr><td>208V / 1-Ph</td><td>~7 kW</td><td>Light commercial; Quest 225, Anden A320, Leizig LG228</td></tr>
+                            <tr><td>240V / 1-Ph</td><td>~10 kW</td><td>Commercial single-phase; dominant class in small-to-mid cultivation</td></tr>
+                            <tr><td>277V / 1-Ph</td><td>~15 kW</td><td>Commercial single-phase from building step-down; good middle ground</td></tr>
+                            <tr><td>480V / 3-Ph</td><td>~100+ kW per branch</td><td>Large commercial / industrial; <a href="leizig-guide.html">Leizig LG880</a> and Quest 746 (480V 3-phase) live here. Quest 876 runs 230V 1-phase on a 45A breaker — voltage-class mismatch</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Voltage + Compressor Reliability</h3>
+                <p>Compressor inrush current at startup on a 120V circuit is 4–7× running current. At 480V 3-phase, the same compressor's startup current is dramatically lower in absolute amperes — which means less stress on wiring, contactors, and breakers every single cycle. Pair that with VFD modulation (<a href="#ch6">Ch 6</a>) and the compressor almost never sees a true hard start.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip — When the Electrician Has Already Finalized</div>
+                    <p>If the customer's electrician has already stubbed out the room with 208V single-phase, you're not re-running conduit. Meet them where they are. But before that moment, Elliott's rule applies: <strong>"Always push for 480V 3-phase at design time, fall back to 277V single-phase, tolerate 240V single-phase."</strong> The conversation window closes when the electrical is energized.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Voltage selection intersects with dehu selection. A customer committing to 480V 3-phase opens the door to <a href="leizig-guide.html">Leizig LG880</a> ($10,331) and Quest 746 ($12,999.95) — Quest 876 is 230V 1-phase, not 480V 3-phase. A customer stuck on 240V 1-phase is in <a href="anden-guide.html">Anden A710V1</a> territory, where VLGR's 30A single-phase capability is the unique pitch. Qualify voltage first.
+                </div>
+            </section>
+
+            <!-- CHAPTER 9 -->
+            <section class="chapter" id="ch9">
+                <div class="chapter-label">Chapter 9</div>
+                <h2>When Dehus Fail — Real-World Debugging</h2>
+                <p class="chapter-intro">Every service call has a pattern. Understanding the top failure modes lets you spot them in qualifying questions and recommend equipment that avoids them. It also separates GTD from vendors who ship boxes and disappear.</p>
+
+                <h3>The Top Five Failure Modes</h3>
+
+                <h4>1. Compressor Failure (High-Cycle Wear on Fixed-Speed)</h4>
+                <p>By far the most expensive failure. A commercial dehu compressor replacement runs into four figures in parts plus labor [industry estimate &mdash; verify per technician]. Root cause is almost always cycling fatigue — thousands of on/off cycles per year stress bearings, wear valves, and eventually fail the compressor. This is the direct failure mode VFD/VLGR eliminates. Compound wear shortens compressor life in high-cycle duty; VFD-modulated units generally extend that life window.</p>
+
+                <h4>2. Coil Icing and Defrost Lockout</h4>
+                <p>At low-grain conditions (late flower, 50% RH / 70°F), the evaporator coil surface temperature drops below freezing. Water vapor still condenses — but then freezes on the coil instead of draining. The unit enters defrost mode, reverses refrigerant flow to melt the ice, and capacity drops to zero during the defrost cycle. Happens repeatedly on units not designed for low-grain handling.</p>
+                <p>This is specifically what Anden's VLGR low-grain refrigerant management addresses. It is the "LGR" half of V-L-G-R. The A710 can hold dehumidification at 50% RH / 70°F where competitor units ice up and stall.</p>
+
+                <h4>3. Drain Clogs and Overflow</h4>
+                <p>Algae and biofilm colonize drain pans and condensate lines in warm humid environments. Clog → overflow → water on the floor or electrical shutdown. Mitigation: drain pan treatment tablets, annual line flush, proper P-trap (or positive-pressure drain design, which Anden uses on small dehus and the A210V1 — no trap required, a genuine install win).</p>
+
+                <h4>4. Filter Fouling and Airflow Degradation</h4>
+                <p>MERV 8 in a grow room loads up in 30 days. MERV 11 (Anden, Leizig) loads up in 60–90 days. Either way, unchanged filters cut CFM by 20–40% within 2–3 months, which cuts dehu capacity proportionally. First rule of dehu operation: log filter change dates. Most service calls for "my dehu isn't pulling capacity" are actually filter calls.</p>
+
+                <h4>5. RH Sensor Drift</h4>
+                <p>Capacitive RH sensors drift 1–2% per year. A unit set to 55% RH reads 53% in year 3, meaning actual room RH is 57%. Over 3–4 years, the sensor drift alone can push a room out of the safe VPD band. Best practice: cross-check with a handheld hygrometer annually, recalibrate or replace the sensor module as needed.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Bioaerosol and Worker Health</div>
+                    <p>Workers exposed to mold spores and mycotoxins develop respiratory issues, chronic sinusitis, and allergic reactions. Over months, some workers develop occupational asthma. Legal liability is real if you knowingly operate a moldy facility. This is downstream of dehu failure but the employer's problem, not the equipment vendor's.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Customers who have experienced any of the top five failures are your warmest qualified leads. Ask in discovery: "What dehu issues have you had in the past?" Answers in the "compressor died" or "unit can't hold 50% RH in late flower" categories are exactly where VFD/VLGR units pay for themselves. Match the failure to the product feature that prevents it.
+                </div>
+            </section>
+
+            <!-- CHAPTER 10 -->
+            <section class="chapter" id="ch10">
+                <div class="chapter-label">Chapter 10</div>
+                <h2>Brand Service Realities (Post-Madison)</h2>
+                <p class="chapter-intro">The dehumidifier market consolidated in 2017 and again in 2025. Customers who bought Quest or Anden five years ago are having a different service experience today than they did then. Honest framing of this reality is GTD's opportunity — and it is where Leizig enters the conversation as an alternative.</p>
+
+                <h3>The Madison Air Consolidation Timeline</h3>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Corporate Timeline</div>
+                    <p><strong>1977:</strong> Therma-Stor LLC founded in Madison, WI. Quest Climate emerges as Therma-Stor's cultivation-focused line.</p>
+                    <p><strong>Nov 2017:</strong> Madison Industries acquires Therma-Stor (Quest).</p>
+                    <p><strong>May 6, 2025:</strong> Madison Air (Madison Industries' IAQ platform subsidiary) acquires Research Products Corporation (RPC) — <a href="anden-guide.html">Anden</a>'s direct parent. Precision matters: "Madison Air acquired RPC" is correct; "Madison Industries acquired RPC" is shorthand that misstates the subsidiary chain.</p>
+                    <p><strong>Today (April 2026):</strong> <a href="anden-guide.html">Anden</a> sits under Madison Air &rarr; RPC; <a href="quest-guide.html">Quest</a> sits under Therma-Stor LLC (acquired by Madison Industries Nov 2017). Both subsidiaries roll up to Madison Industries. Anden and Quest are sister brands at the Madison Industries grandparent level, not through Therma-Stor. Different product positioning, shared corporate ownership, overlapping distribution.</p>
+                </div>
+
+                <h3>What Elliott Is Hearing From Customers</h3>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — On Quest/Anden Service</div>
+                    <p><em>"Quest and Anden are both under Thermostor now... service has kinda dropped off... hard to get ahold of them, harder to get things serviced."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is not a reason to avoid Anden or Quest. The products are still top-tier. It IS a reason for GTD to position ourselves as the service advocate. When a customer files a warranty claim, GTD coordinates. We don't hand them an 800 number and disappear.</p>
+                </div>
+
+                <h3>Enter Leizig — The Service-Hungry Alternative</h3>
+                <p>Leizig is a Chinese-Australian industrial thermal-management OEM. They've been engineering enclosure climate control since 1990 (35-year corporate history; 18 years operating out of their Guangzhou industrial park). They are actively trying to grow US cultivation market share, and the posture shows up in tech support.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — Why Leizig Is Different on Service (Verbatim)</div>
+                    <p><em>"Because they're trying to get more market share and they know that Quest and Anden are kinda dropping the ball on that end of the business right now, they're very giving on the tech support... for larger orders, they can send people out to do on-site repairs if needed, you know, in the first year, and maybe even a maintenance or something, you know, free on the house."</em></p>
+                </div>
+
+                <p>That is a concrete, manufacturer-backed service advantage for commercial deployments. For single-unit LG195 or LG228 orders, you're still working through GTD + Leizig's distributor support — same as Quest/Anden. But for <em>larger orders</em>, Leizig's factory-direct channel opens up in a way Quest and Anden can't match post-consolidation.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — On GTD's China Channel (Verbatim)</div>
+                    <p><em>"I speak pretty much daily with the folks in China just to get updates on different deals and different technical information."</em></p>
+                </div>
+
+                <h3>GTD as Service Advocate</h3>
+                <p>The consolidation has created an opening for distributors to actively advocate for customers during warranty events. GTD's position:</p>
+                <ul class="bullets">
+                    <li><strong>Quest/Anden warranty claims</strong> — GTD coordinates with Therma-Stor LLC (Madison WI, 1-800-533-7533). We don't disappear after the sale.</li>
+                    <li><strong>Leizig warranty claims</strong> — GTD's direct Guangzhou channel means escalation happens in hours, not weeks. For larger commercial orders, factory-direct tech visits are legitimately on the table.</li>
+                    <li><strong>All brands</strong> — GTD owns the relationship. The customer never has to figure out whether to call the manufacturer or the distributor first.</li>
+                </ul>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Customers who bought Quest or Anden 3+ years ago and are experiencing service degradation are prime candidates for a Leizig conversation on their next purchase. The reframe is not "ditch Quest" — it's "consider the alternative that's hungry for your business." That's a different conversation shape and it lands.
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Belfort's Three Tens on Dehu CapEx</div>
+                    <p>Belfort's Three Tens maps directly onto a $8k-$40k dehu decision: (1) <strong>Product certainty</strong> &mdash; the customer must be a 10/10 confident the unit (Anden/Quest/Leizig) will do what you promised at their operating conditions. (2) <strong>Rep certainty</strong> &mdash; they have to trust you personally, which you earn by admitting the honest limits of each brand (Leizig no-VFD-documented; Quest year 2&ndash;5 labor gap; Anden premium pricing). (3) <strong>Company certainty</strong> &mdash; GTD as the service-advocate is the third ten. Miss any one and the CapEx conversation stalls even when the math works.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 11 — LEIZIG PUSH (NEW) -->
+            <section class="chapter" id="ch11">
+                <div class="chapter-label">Chapter 11 · New</div>
+                <h2>When to Push Leizig</h2>
+                <p class="chapter-intro">This chapter is net-new in the GTD dehu guide. Leizig is not a Quest replacement. Leizig is not a "better" unit than Anden. Leizig is the <em>right</em> unit when price is the primary lever and the customer is open to Chinese-manufactured commercial-grade. Sell it that way and you'll close deals that would otherwise walk. Sell it wrong and customers will feel upsold or downsold — neither helps.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Loop Elliott In — Contact</div>
+                    <p><strong>Elliott Maragh — Sales Director, Commercial CapEx</strong></p>
+                    <p><strong>Phone / Text:</strong> 619-514-3793 &nbsp;&nbsp;<strong>Email:</strong> Elliott@GreenThumbDepot.com</p>
+                    <p style="margin-top:10px;"><strong>When to loop Elliott in:</strong></p>
+                    <ul class="bullets">
+                        <li>Any LG508+ commercial quote</li>
+                        <li>Any price-match inquiry against another drop-shipper or distributor</li>
+                        <li>Any customer citing a "VFD Leizig unit" claim (catalog does not document VFD &mdash; verify with Elliott first)</li>
+                        <li>Any dehu CapEx question at the $8k+ price range</li>
+                        <li>Any LG195 Intertek ETL scope question</li>
+                    </ul>
+                    <p style="margin-top:10px;"><strong>For detailed SKU coverage, see the brand guides:</strong> <a href="anden-guide.html">Anden guide</a> &middot; <a href="quest-guide.html">Quest guide</a> &middot; <a href="leizig-guide.html">Leizig guide</a></p>
+                </div>
+
+                <h3>The Three-Leg Leizig Pitch</h3>
+                <p>Leizig's positioning has three legitimate legs. Each one is supported by either the manufacturer catalog, the warranty document, or Elliott's direct channel experience. Memorize all three so you never lead with just price.</p>
+
+                <h4>Leg 1 — Price</h4>
+                <p>Leizig is priced below Quest at comparable capacity classes by a margin that typically cannot be closed through distributor haggling. GTD buys direct from China and passes the channel savings through instead of layering distributor margin on top.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Price Deltas — Leizig vs Quest (Verified 2026-04-21)</div>
+                    <p><strong>Medium commercial (~230 PPD):</strong> Leizig LG228 at <strong>$3,143.33</strong> vs Quest 225 at <strong>$3,799.95</strong> = <strong>$656.62 savings (17% lower)</strong></p>
+                    <p><strong>Large commercial (~330 PPD):</strong> Leizig LG335 at <strong>$3,531.00</strong> vs Quest 335 at <strong>$5,799.95</strong> = <strong>$2,268.95 savings (39% lower)</strong></p>
+                    <p><strong>Large commercial (~500 PPD):</strong> Leizig LG508 at <strong>$5,885.00</strong> vs Quest 506 208/230V R454B (current SKU, PN 4046300) at <strong>$8,829.95</strong> — note: legacy R410A Quest 506 (/quest-506/) is discontinued; confirm customer is comparing to the current R454B variant = <strong>$2,944.95 savings (33% lower)</strong></p>
+                    <p><strong>Flagship (~880 PPD):</strong> Leizig LG880 at <strong>$10,331.00</strong> vs Quest 876 at <strong>$14,599.95</strong> = <strong>$4,268.95 savings (29% lower)</strong></p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">Quest MSRPs per Quest guide pricing (greenthumbdepot.com, 2026-04-21). Leizig MSRPs per Leizig Catalog 202601 / greenthumbdepot.com. Capacity-class comparisons are at nominal AHAM-ish ratings; always size to the customer's actual room conditions, not the headline PPD number.</p>
+                </div>
+
+                <h4>Leg 2 — Service Hunger</h4>
+                <p>Quest and Anden are large consolidated brands (Madison Air). Leizig is an independent Chinese manufacturer actively growing US market share. The two postures produce different service experiences. Covered at length in <a href="#ch10">Ch 10</a> — re-read Elliott's "dropping the ball / on-site repairs" quote.</p>
+
+                <h4>Leg 3 — Engineering Heritage</h4>
+                <p>Leizig is not a white-label OEM. They engineer and build at their own Guangzhou industrial park under a documented safety and quality framework.</p>
+
+                <ul class="bullets">
+                    <li><strong>DIN 31001 Safety Compliance</strong> — European industrial-safety framework (general principles for minimizing risk in technical products). Appears on every LG-series catalog page. Uncommon on horticultural-dehumidifier spec sheets — reflects Leizig's industrial-cabinet heritage.</li>
+                    <li><strong>Intertek ETL Listing (ATM 240613029GZU-001)</strong> — LG228, LG335, LG508, LG880 tested to UL 60335-1 / UL 60335-2-40 and CSA C22.2 #60335-1 / #60335-2-40. Issued 8 Nov 2024. LG195 ETL scope is ambiguous — see honesty guardrails below.</li>
+                    <li><strong>R32 Refrigerant Platform</strong> — All 5 LG-series units run R32 (GWP ~675). Leizig skipped the R454B intermediate that Quest/Anden are transitioning through and went directly to R32, aligning with Asia-Pacific and European regulatory direction.</li>
+                    <li><strong>Galvanized-steel housings, RAL 7035 / RAL 1033</strong> — Industrial-grade finishes; stainless-steel housing available as a factory option.</li>
+                </ul>
+
+                <h3>Elliott's Pivot Language — Use on Calls</h3>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — The Price-Primary Pivot (Verbatim)</div>
+                    <p><em>"Usually we cannot get cheaper. I mean, I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can get some sources that maybe are able to get that. And then I'll also check with China and see if they can get me a special deal for you."</em></p>
+                    <p style="margin-top:12px;"><em>"There is another brand we work with a lot, Leizig — solid units, not a no-name brand."</em></p>
+                    <p style="margin-top:12px;"><em>"The brand is called Leizig, l e I z I g. You may have heard of it. They've been around in China for, like, thirty years, and they've done a lot of very technical climate control for tech companies like Tesla and whatnot."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Caveat for accuracy: Elliott's "thirty years in China" is close — Leizig's corporate heritage is 35 years, with 18 years operating out of the Guangzhou industrial park. The Tesla reference is direct from Elliott's call; we haven't independently verified the scope of that work, so frame it as Leizig's claim rather than ours.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says — GTD Passes the Deals Through (Verbatim)</div>
+                    <p><em>"They give us very good deals because we place a lot of [orders], and we definitely basically take the deals that we get and we pass them right on to the customer."</em></p>
+                </div>
+
+                <h3>The Decision Tree — Hold Quest/Anden vs Pivot to Leizig</h3>
+                <p>Don't mechanically pivot every price-sensitive customer to Leizig. There are cases where Quest or Anden is the right answer even when the customer flinches at price. Use this decision tree:</p>
+
+                <h4>Hold Quest when...</h4>
+                <ul class="bullets">
+                    <li>Customer specifically needs <strong>published 75/50 derating numbers</strong> for HVAC design submittals. Quest publishes these explicitly; Leizig's performance-curve-chart format is accurate but less familiar to MEP engineers doing formal submittals.</li>
+                    <li>Customer has <strong>US domestic brand recognition</strong> as a hard requirement (institutional customers, government contracts).</li>
+                    <li>Customer values <strong>US-based service</strong> and has the budget headroom to pay the premium.</li>
+                </ul>
+
+                <h4>Hold Anden when...</h4>
+                <ul class="bullets">
+                    <li>Customer needs <strong>710 PPD on a 30A single-phase breaker</strong>. Only the Anden A710V1 does this. No Leizig or Quest unit matches.</li>
+                    <li>Customer values <strong>cultivation-specialist engineering</strong> — VPD stickers on every unit, MERV 11 stock, positive-pressure drain on small dehus, purpose-built for 24/7 grow duty.</li>
+                    <li>Customer wants the <strong>5-year full-parts warranty including refrigeration system</strong>. Stronger than Quest's 1-year-full + 4-year extended on sealed-system.</li>
+                    <li>Customer is buying a <strong>flagship VLGR for late-flower high-duty-cycle work</strong>. A710's VFD + low-grain refrigerant handling has no direct match in the Leizig lineup.</li>
+                </ul>
+
+                <h4>Pivot to Leizig when...</h4>
+                <ul class="bullets">
+                    <li><strong>Price is the primary lever.</strong> The customer has said "I need this cheaper" or "I'm comparing quotes." Don't wait for the third price objection — bring up Leizig on the first.</li>
+                    <li><strong>Customer is open to Chinese-manufactured commercial-grade.</strong> Not every customer is. Read the room. Some cultivators (especially institutional) will not go non-domestic at any price. Others will enthusiastically.</li>
+                    <li><strong>Budget-constrained commercial deployment.</strong> A new facility scaling 4–6 rooms where every equipment line is being negotiated.</li>
+                    <li><strong>Large order.</strong> Leizig's factory-direct on-site repair offer (per Elliott) only activates for larger orders — so for larger orders the service-hunger advantage kicks in.</li>
+                    <li><strong>Customer already has Quest/Anden and is frustrated with service.</strong> This is a pre-qualified Leizig lead.</li>
+                </ul>
+
+                <h3>Honesty Guardrails — What Leizig Is Not</h3>
+                <p>Source honesty cuts both ways. Don't oversell Leizig. Here is what Leizig does <em>not</em> have:</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Leizig Honesty Guardrails</div>
+                    <p><strong>No published MCA / MOP per SKU.</strong> Quest and Anden publish minimum circuit ampacity and maximum overcurrent protection explicitly. Leizig does not — electricians sizing circuits have to calculate from current draw + NEC factors. Flag this with the customer's electrician before quoting.</p>
+                    <p><strong>No VFD claim verified in Catalog 202601.</strong> Elliott has referenced 277V VFD models in calls, but Technical Parameters rows for LG228/335/508/880 do not call out VFD or variable-speed compressor. <em>Do NOT repeat a VFD claim on Leizig as a manufacturer fact.</em> If a customer asks, honest answer: "The catalog doesn't document VFD on Leizig. If that's a hard requirement, we point you to the Anden A710V1."</p>
+                    <p><strong>LG195 ETL scope is ambiguous.</strong> The Intertek listing (ATM 240613029GZU-001) covers LG228/335/508/880. LG195's ETL scope is not explicitly listed on the same certificate. If a customer needs ETL for a permit, verify LG195 specifically with Elliott before quoting.</p>
+                    <p><strong>Capacity label conflict.</strong> GTD website lists LG228 as "228 Pints/Day" and LG335 as "335 Pints/Day". Leizig Catalog 202601 Technical Parameters rows say <strong>230 PPD and 330 PPD</strong> respectively. Use manufacturer values in sizing math; the "228"/"335" labels are SKU names only.</p>
+                    <p><strong>Warranty parity with Quest.</strong> Leizig: 1-year full coverage + 4-year extended on sealed system. Quest: 1-year full + 4-year extended on sealed system. Anden: 5-year full parts including refrigeration. Don't claim Leizig is "better warranty than Quest" — they're comparable, and Anden beats both on refrigeration-system coverage.</p>
+                </div>
+
+                <h3>The Elliott Positioning Line</h3>
+                <p>The cleanest one-line Leizig pitch: <em>"Leizig is the right fit when price is the primary lever and you still want engineering you can trust."</em></p>
+                <p>It is not "Leizig is better than Quest." It is not "Leizig is the budget option." It is: right fit for a specific customer shape. Lead with that framing and the three legs (price, service, engineering) and the close follows naturally.</p>
+
+                <h3>Cialdini's 7 Principles of Influence — Applied Cross-Brand</h3>
+                <div class="callout callout-data">
+                    <div class="callout-title">Cialdini Cross-Brand Dehu Playbook</div>
+                    <ul class="bullets">
+                        <li><strong>Authority:</strong> Intertek ETL listing (ATM 240613029GZU-001), DIN 31001 industrial safety, AHAM DH-1 standard, Quest R454B spec sheet PN 4044540, Anden Form 6541 spec sheets. Cite the document number — it shifts the customer from "do I trust your sales pitch" to "here is documented third-party validation."</li>
+                        <li><strong>Social Proof:</strong> GrowGen and Elevated Equipment Supply stock <a href="leizig-guide.html">Leizig</a>. <a href="anden-guide.html">Anden</a> ships on every cultivation-specialist MSO pallet. Name the distributors the customer already knows.</li>
+                        <li><strong>Scarcity:</strong> Q4 capex timing windows, batch inventory windows for Leizig (container-ship cadence from Guangzhou), end-of-quarter Quest pricing. Real scarcity only — never manufactured scarcity.</li>
+                        <li><strong>Reciprocity:</strong> Free sizing math, free MCA/MOP calcs when Leizig catalog doesn't publish them, free room-by-room staggered-harvest architecture review. Give value before asking for the order.</li>
+                        <li><strong>Commitment:</strong> Get the customer to commit to sizing methodology (1 L/sq ft/day × 25% haircut × room count) <em>before</em> brand discussion. Once they've agreed to the math, brand selection is downstream.</li>
+                        <li><strong>Liking:</strong> "We're cultivators too, not HVAC sheet metal." GTD sells to growers because we understand grow rooms. Distinguish from HVAC distributors who sell dehus as a line-item add-on.</li>
+                        <li><strong>Unity:</strong> GTD carries all three brands (<a href="quest-guide.html">Quest</a>, <a href="anden-guide.html">Anden</a>, <a href="leizig-guide.html">Leizig</a>) because we optimize for YOUR facility, not our margin. A single-brand shop has to push whatever they carry. We don't.</li>
+                    </ul>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> The moment a commercial customer starts price-comparing Quest quotes across distributors, you have a decision: either chase a quote you probably can't beat (Elliott confirms — Quest is hard to under-cut), or pivot to Leizig where GTD has genuine channel pricing advantage. Pivoting isn't losing the sale — it's redirecting it to where GTD wins. Use Elliott's pivot verbatim, bring the three legs, respect the decision tree, and hold the honesty guardrails. That's how Leizig gets sold without putting Quest or Anden down.
+                </div>
+            </section>
+
+            <!-- CHAPTER 12 -->
+            <section class="chapter" id="ch12">
+                <div class="chapter-label">Chapter 12</div>
+                <h2>Sizing Calculator + Room-by-Room Math</h2>
+                <p class="chapter-intro">Every commercial quote should include sizing math the customer can verify. This chapter is a practical calculator and a reference for the numbers Elliott uses on every call.</p>
+
+                <h3>Quick Sizing Calculator</h3>
+                <table>
+                    <thead>
+                        <tr><th>Flower Sq Ft</th><th>Theoretical L/day</th><th>Realistic L/day (×0.75)</th><th>Realistic Pints/day</th><th>Typical Dehu Selection</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>250</td><td>250</td><td>188</td><td>397</td><td>Anden A320 or Leizig LG228</td></tr>
+                        <tr><td>500</td><td>500</td><td>375</td><td>792</td><td>Leizig LG508 or 2× Anden A320</td></tr>
+                        <tr><td>1,000</td><td>1,000</td><td>750</td><td>1,584</td><td>2× A710 / LG880 or 3× LG508</td></tr>
+                        <tr><td>2,000</td><td>2,000</td><td>1,500</td><td>3,169</td><td>4× A710 / LG880 staggered</td></tr>
+                        <tr><td>5,000</td><td>5,000</td><td>3,750</td><td>7,922</td><td>Multi-room staggered + HVACD discussion</td></tr>
+                        <tr><td>10,000+</td><td>10,000+</td><td>7,500+</td><td>15,844+</td><td>Large commercial — N+1 redundancy sizing required; 10+ <a href="anden-guide.html">A710V1</a> or 8+ <a href="leizig-guide.html">LG880</a> depending on voltage infrastructure</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--text-light); margin-top:-8px;">Assumes 1 L/sq ft/day evapotranspiration at peak flower. Adjust for coco (higher peak), living soil (lower peak, higher continuous). Real-world haircut of 25% applied. For 10,000+ sq ft commercial rooms, size for N+1 redundancy — if one unit fails mid-flower, you need peer capacity to carry the load.</p>
+
+                <h3>Growing Media & Moisture Profile Quick Reference</h3>
+                <table>
+                    <thead>
+                        <tr><th>Media</th><th>Moisture Release Pattern</th><th>Dehu Sizing Implication</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Coco in Pots</strong></td><td>Peak bursts 2–3 hrs post-feed</td><td>Size to peak, not average. VFD modulation smooths response.</td></tr>
+                        <tr><td><strong>Rockwool Slabs</strong></td><td>Steady programmed cycles</td><td>Size to average + 15% headroom. Fixed-speed acceptable.</td></tr>
+                        <tr><td><strong>Living Soil in Beds</strong></td><td>Slow continuous release + soil evap</td><td>Size to continuous; dehu runs 22+ hrs/day.</td></tr>
+                        <tr><td><strong>Hybrid (Coco + Perlite)</strong></td><td>Variable by irrigation schedule</td><td>Ask for schedule; back-calculate.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Four-Room Staggered Harvest Math (Elliott's Favorite)</h3>
+                <p>A 4,000 sq ft facility split into 4× 1,000 sq ft flower rooms, staggered so one room is harvested every 2 weeks. At any moment, you have one room in week 1, one in week 3, one in week 5, one in week 7 of flower. Peak transpiration for each room occurs mid-flower (weeks 4–6). Because the rooms are offset, peak load is spread across the 2-month cycle.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip — Staggering Saves CapEx</div>
+                    <p><strong>Non-staggered (1 big harvest day):</strong> All 4 rooms peak together. Need ~4× 1,584 PPD = 6,336 PPD peak capacity. That's 8× Anden A710V1 or 6× Leizig LG880.</p>
+                    <p><strong>Staggered (harvest every 2 weeks):</strong> Only 2 rooms at peak simultaneously. Need ~2× 1,584 PPD = 3,168 PPD peak capacity. That's 4× A710V1 or 3× LG880.</p>
+                    <p style="margin-top:10px;"><strong>CapEx delta:</strong> Staggering halves dehu CapEx. Same facility, same canopy, same yield. Elliott's four-room staggered harvest rule is the single most under-appreciated cost-saver in commercial cultivation design.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Show the customer the math. When they see 8 units vs 4 units, they see the CapEx delta. That's the reframe that lets you sell premium VFD-modulated units (A710) instead of fixed-speed units — because staggering frees up enough budget to buy quality.
+                </div>
+            </section>
+
+            <!-- CHAPTER 13 -->
+            <section class="chapter" id="ch13">
+                <div class="chapter-label">Chapter 13</div>
+                <h2>Competitor Comparison Template</h2>
+                <p class="chapter-intro">Use this template on every commercial quote. It forces apples-to-apples comparisons and surfaces the fields where cheaper quotes are hiding derating or warranty gaps.</p>
+
+                <h3>The Template (Fill One Column Per Quote)</h3>
+                <table>
+                    <thead>
+                        <tr><th>Specification</th><th>Option A (Quest)</th><th>Option B (Anden)</th><th>Option C (Leizig)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Model / SKU</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>PPD @ AHAM 80/60</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>PPD @ 75/50 (real-world)</strong></td><td>____</td><td>____</td><td>Check performance curve chart</td></tr>
+                        <tr><td><strong>IEF (L/kWh)</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>Compressor Modulation</strong></td><td>Fixed-speed (100 / 335 = fan EC only)</td><td>Fixed-speed (VLGR on A710 only)</td><td>Not documented in Catalog 202601; Elliott has cited 277V VFD variants on newer units — route to Elliott to verify specific SKU revision</td></tr>
+                        <tr><td><strong>Refrigerant</strong></td><td>R410A / R454B transition</td><td>R410A / R454B transition</td><td>R32</td></tr>
+                        <tr><td><strong>Voltage / Phase</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>Breaker (MCA/MOP)</strong></td><td>Published</td><td>Published</td><td>Not published — calculate</td></tr>
+                        <tr><td><strong>Heat Rejection (BTU/h)</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>Warranty — Parts</strong></td><td>1 yr full</td><td>5 yr all parts incl refrigeration</td><td>1 yr full</td></tr>
+                        <tr><td><strong>Warranty — Sealed System</strong></td><td>+4 yr extended on sealed system</td><td>Included in 5 yr full</td><td>+4 yr extended on sealed system</td></tr>
+                        <tr><td><strong>Controller / Integration</strong></td><td>TrolMaster compatible</td><td>TrolMaster compatible; VPD sticker on every unit</td><td>RS485 MODBUS standard</td></tr>
+                        <tr><td><strong>Filter</strong></td><td>Varies by SKU</td><td>MERV 11 standard</td><td>MERV 11/13</td></tr>
+                        <tr><td><strong>MSRP</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>5-Year Operating Cost*</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                        <tr><td><strong>5-Year TCO</strong></td><td>____</td><td>____</td><td>____</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--text-light); margin-top:-8px;">* Operating cost = (L/day ÷ IEF) × 365 × 5 × $/kWh. Use the customer's actual utility rate. This is where VFD/VLGR units earn their CapEx premium.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip — The Fields Cheaper Quotes Skip</div>
+                    <p>When a competitor's quote is 30% cheaper and you can't figure out why — check these fields first: <strong>(1) derating at 75/50</strong> (are they quoting AHAM only?), <strong>(2) warranty term and coverage</strong> (sealed-system-only vs all-parts), <strong>(3) installation support</strong> (some competitors exclude install completely). The 30% delta usually lives in 1–2 of those three gaps.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Customers comparing raw prices lose track of operating cost and reliability. The template forces 5-year TCO into the conversation, which is where premium (VFD/VLGR) units and value (Leizig) units each compete honestly on their own merits.
+                </div>
+            </section>
+
+            <!-- CHAPTER 14 -->
+            <section class="chapter" id="ch14">
+                <div class="chapter-label">Chapter 14</div>
+                <h2>Objection Handling for Commercial Dehu Sales</h2>
+                <p class="chapter-intro">Six objections come up on almost every commercial dehu call. Each gets a structured response: acknowledge, reframe, answer.</p>
+
+                <h3>1. "Why not just buy Quest?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — The 3A Reframe with Leizig Pivot</div>
+                    <p><strong>Acknowledge:</strong> <em>"Quest is a great brand. Madison, Wisconsin, been shipping commercial-grade dehus since 1977 — real track record. I understand why it's the first name on your list."</em></p>
+                    <p style="margin-top:10px;"><strong>Associate:</strong> <em>"A lot of customers we work with started with Quest, and some stay with Quest — especially if they need domestic brand recognition or US-based service as a hard requirement."</em></p>
+                    <p style="margin-top:10px;"><strong>Ask:</strong> <em>"Can I ask what's driving you toward Quest specifically? Is it price, feature set, or just the name you know? Because depending on the answer, we might have better options — Anden if you want cultivation-specialist engineering with a 5-year warranty, or Leizig if price is the primary lever."</em></p>
+                </div>
+
+                <h3>2. "Does the A710 really run on 30A?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — VLGR Technical Explanation</div>
+                    <p><strong>Answer first:</strong> <em>"Yes. The A710V1 is 710 PPD on a 30-amp single-phase breaker. Anden's the only manufacturer pulling that off at the 700-pint class."</em></p>
+                    <p style="margin-top:10px;"><strong>The why:</strong> <em>"It's called VLGR — Variable-Speed, Low Grain Refrigerant Technology. It's patented. The variable-speed compressor modulates draw like cruise control instead of slamming on at full power. Combined with refrigerant management tuned for low-grain late-flower conditions, the unit pulls peak PPD without the peak amps a fixed-speed 876 would draw. Quest's equivalent-capacity 876 is 45A per their IOM — so the breaker-class delta is real."</em></p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">[Manufacturer claim — verify per facility.]</p>
+                </div>
+
+                <h3>3. "I've never heard of Leizig. What about Chinese brand concerns?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — Leizig 3A Reframe</div>
+                    <p><strong>Acknowledge:</strong> <em>"Totally fair. Brand familiarity matters, and Leizig is newer to US cultivation than Quest. Not going to pretend otherwise."</em></p>
+                    <p style="margin-top:10px;"><strong>Associate:</strong> <em>"Here's what they are: 35-year corporate heritage, 18 years operating out of their own Guangzhou industrial park. DIN 31001 European industrial safety framework on every unit. Intertek ETL-listed to the same UL 60335 standards Quest and Anden are listed to. R32 refrigerant platform — newer than R410A. They engineer climate control for industrial cabinet applications, which is where cultivation-grade dehus come from."</em></p>
+                    <p style="margin-top:10px;"><strong>Ask:</strong> <em>"What's the specific concern — warranty coverage, service response, component reliability? Because on warranty they match Quest's structure, and on service Elliott has direct Guangzhou relationships — for larger orders we can get on-site tech response that Quest/Anden can't match post-consolidation."</em></p>
+                </div>
+
+                <h3>4. "I don't understand VFD. What's the big deal?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — Elliott's Shifting-Gears Verbatim</div>
+                    <p><strong>Use Elliott's analogy directly:</strong> <em>"Most dehus run on one frequency — the compressor is either on at 100% or off at 0%. VFD drives, as they approach the set point, actually dial back the speed of the compressor. It's kinda like almost like shifting gears or cruise control. When it gets close, it just humps, and it can cut the cycling down by like 40%, which is gonna save you on the electric bill and on the wear and tear on the compressor."</em></p>
+                    <p style="margin-top:10px;"><strong>The why this matters:</strong> Every compressor start is a voltage spike and a mechanical stress event. 40% fewer cycles means 40% less wear on the most expensive part of the unit. On a dehu running 18 hours a day, that's the difference between year-4 compressor replacement and year-8 compressor replacement.</p>
+                </div>
+
+                <h3>5. "What's covered in year 3 of the warranty?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — Brand-Specific Honest Framing</div>
+                    <p><strong>Quest:</strong> <em>"Year 1 is full coverage — any failure, you're covered. Years 2–5 are sealed-system coverage only — that's the compressor and refrigeration circuit. Fan motors, capacitors, sensors, control boards in year 3+ are not covered."</em></p>
+                    <p style="margin-top:6px;"><strong>Quest year 2&ndash;5 fine print:</strong> Customer pays labor and freight on covered year 2&ndash;5 claims. Quest doesn't reimburse service-tech visits in the extended window &mdash; only the replacement part itself is covered. Surface this before the customer finds it in the warranty doc.</p>
+                    <p style="margin-top:10px;"><strong>Anden:</strong> <em>"Full 5 years on all parts including the refrigeration system. No step-down at year 2. This is stronger coverage than Quest or Leizig."</em></p>
+                    <p style="margin-top:10px;"><strong>Leizig:</strong> <em>"Year 1 full coverage, years 2–5 sealed-system coverage. Structurally comparable to Quest. And for larger orders, Elliott can coordinate with the factory for maintenance visits in year 1 that aren't standard on the US competitors."</em></p>
+                </div>
+
+                <h3>6. "Can you beat my quote?"</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Response — Elliott's Pivot Script (Verbatim)</div>
+                    <p><strong>Use Elliott's language:</strong> <em>"Usually we cannot get cheaper. I mean, I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can get some sources that maybe are able to get that. And then I'll also check with China and see if they can get me a special deal for you."</em></p>
+                    <p style="margin-top:10px;"><strong>Bridge to Leizig:</strong> <em>"There is another brand we work with a lot, Leizig — solid units, not a no-name brand. They've been around in China for, like, thirty years, and they've done a lot of very technical climate control for tech companies like Tesla and whatnot. They're trying to get more market share and they know that Quest and Anden are kinda dropping the ball on that end of the business right now — they're very giving on the tech support. For larger orders, they can send people out to do on-site repairs if needed, you know, in the first year, and maybe even a maintenance or something, you know, free on the house."</em></p>
+                    <p style="margin-top:10px;"><strong>The close:</strong> <em>"So here's the question — do you want me to chase the Quest quote, which I might not be able to beat? Or should I pull Leizig pricing, which I know will be meaningfully lower? Your call."</em></p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Framework &mdash; Voss Tactical Empathy for Stuck Objections</div>
+                    <p>When an objection is circling — customer keeps coming back to the same concern — escalate from 3A reframe to Voss-style tactical empathy. Three tools:</p>
+                    <p style="margin-top:10px;"><strong>Labels:</strong> <em>"It sounds like brand familiarity is the sticking point, and the Guangzhou origin is making it harder to pull the trigger."</em> Naming the emotion defuses it. Customer hears themselves understood.</p>
+                    <p style="margin-top:10px;"><strong>Calibrated Questions:</strong> <em>"How would we know if <a href="leizig-guide.html">Leizig</a>'s 1+4 warranty structure is actually working for a customer like you?"</em> Forces the customer to define success criteria out loud — which then becomes the commitment device for the close.</p>
+                    <p style="margin-top:10px;"><strong>"No" as Safety:</strong> <em>"Would it be crazy to put <a href="leizig-guide.html">Leizig</a> in a non-critical room — a veg room or dry room — as a test before committing company-wide?"</em> The "no" framing lowers the stakes and reframes the decision from all-or-nothing to a pilot. Customer says "no, that's not crazy" and you have a test order on the table.</p>
+                </div>
+
+                <div class="sales-bridge">
+                    <strong>Why this matters for sales:</strong> Objections are not rejections — they're qualifying information. Every one of the six above is a buying signal from a customer who is close to deciding. Your job is to match the objection to the right product (<a href="quest-guide.html">Quest</a>, <a href="anden-guide.html">Anden</a>, or <a href="leizig-guide.html">Leizig</a>), use Elliott's verbatim language where it exists, and hold the honesty guardrails that keep you trusted on the next deal.
+                </div>
+            </section>
+
+            <!-- GLOSSARY -->
+            <section class="chapter" id="glossary">
+                <div class="chapter-label">Glossary</div>
+                <h2>Glossary of Terms</h2>
+                <p class="chapter-intro">Reference vocabulary for commercial dehumidifier conversations. Bookmark this chapter.</p>
+
+                <ul class="bullets">
+                    <li><strong>AHAM DH-1</strong> — Industry test standard measuring dehumidifier capacity at 80°F / 60% RH. Standard nameplate PPD ratings are AHAM values. Real grow-room capacity is lower.</li>
+                    <li><strong>Bioaerosol</strong> — Airborne mold spores and mycotoxins. Worker health and legal liability concern in moldy facilities.</li>
+                    <li><strong>Botrytis / Powdery Mildew zone</strong> — 63–75°F combined with &gt;60% RH. Primary crop-loss failure mode.</li>
+                    <li><strong>COP (Coefficient of Performance)</strong> — Energy out / energy in for a refrigeration cycle. Sometimes published instead of IEF.</li>
+                    <li><strong>DIN 31001</strong> — European industrial-safety framework for minimizing risk in technical products. Appears on Leizig spec pages; uncommon on horticultural dehus.</li>
+                    <li><strong>Evapotranspiration</strong> — Water released by plants + soil in a grow room. Benchmark: 1 L/sq ft/day at peak flower.</li>
+                    <li><strong>HVACD</strong> — Integrated HVAC + Dehumidification system. Architecture Option 2. ~14% more efficient than standalone approach at much higher CapEx.</li>
+                    <li><strong>IEF (Integrated Energy Factor)</strong> — Liters of water removed per kWh of electricity. Commercial range: 2.0–3.5 L/kWh.</li>
+                    <li><strong>L/kWh</strong> — Same as IEF. Liters per kilowatt-hour.</li>
+                    <li><strong>Latent load</strong> — The heat required to condense water vapor (970 BTU/lb). The "dehumidification" part of the cooling load.</li>
+                    <li><strong>Lights-off</strong> — Photoperiod dark cycle. Primary failure-mode window for RH spikes.</li>
+                    <li><strong>MCA (Minimum Circuit Ampacity)</strong> — Minimum wire/breaker rating for an electrical load. Quest and Anden publish MCA per SKU; Leizig does not.</li>
+                    <li><strong>MOP (Maximum Overcurrent Protection)</strong> — Maximum breaker size permitted. Quest and Anden publish MOP per SKU; Leizig does not.</li>
+                    <li><strong>MERV 8 / 11 / 13</strong> — Air filter ratings. Higher number = finer particle capture. Anden and Leizig ship MERV 11 standard.</li>
+                    <li><strong>Nameplate PPD</strong> — The PPD number printed on the unit label. Usually AHAM 80/60. Derate 25–40% for grow-room conditions.</li>
+                    <li><strong>PPD (Pints Per Day)</strong> — Standard capacity unit for US dehumidifiers.</li>
+                    <li><strong>R32</strong> — Refrigerant with GWP ~675. Used by Leizig. Direct replacement for R410A in Asia-Pacific and European regulatory direction.</li>
+                    <li><strong>R410A</strong> — Legacy refrigerant, GWP ~2088. Used by Quest and Anden on some current SKUs. Phasing out in North America.</li>
+                    <li><strong>R454B</strong> — Intermediate refrigerant, GWP ~466. Quest and Anden are transitioning to R454B on newer SKUs.</li>
+                    <li><strong>RH (Relative Humidity)</strong> — Moisture content in air as % of maximum that air temperature could hold. Temperature-dependent.</li>
+                    <li><strong>Sensible load</strong> — Heat that changes air temperature without changing moisture content. The "cooling" part of the HVAC load.</li>
+                    <li><strong>Sealed system</strong> — Compressor, evaporator, condenser, and refrigerant lines. Usually covered under extended warranty even when other components drop to year-1-only coverage.</li>
+                    <li><strong>Short-cycling</strong> — Compressor cycling on/off rapidly. Causes premature compressor, capacitor, and contactor failure.</li>
+                    <li><strong>Staggered harvest</strong> — Running multiple flower rooms on offset schedules so peak load spreads across time. Halves peak dehu requirement vs single-harvest.</li>
+                    <li><strong>Therma-Stor LLC</strong> — Madison, WI manufacturer of Quest dehumidifiers. Acquired by Madison Industries in Nov 2017.</li>
+                    <li><strong>VFD (Variable Frequency Drive)</strong> — Electronic device that modulates AC motor speed by varying the drive frequency. On dehumidifiers, typically describes compressor modulation — dials speed up and down as the unit approaches setpoint instead of hard on/off cycling. See <a href="#ch6">Ch 6</a>.</li>
+                    <li><strong>VLGR (Variable-Speed Low Grain Refrigerant Technology)</strong> — Anden's patented combination of compressor VFD + refrigerant management tuned for low-grain late-flower conditions. Exclusive to the A710 family.</li>
+                    <li><strong>VPD (Vapor Pressure Deficit)</strong> — Difference between moisture the air could hold and what it's holding, expressed as pressure (kPa). Plant-relevant moisture metric.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Sidebar navigation
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.chapter');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Scroll to update active section
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update progress circle
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progress').textContent = Math.round(scrolled) + '%';
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to top button
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

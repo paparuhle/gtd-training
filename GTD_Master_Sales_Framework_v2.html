@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTD Master Sales Framework v2</title>
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            --dark-green: #1B5E20;
+            --medium-green: #2E7D32;
+            --bright-green: #43A047;
+            --light-green: #C8E6C9;
+            --pale-green: #F1F8F2;
+            --accent: #F57C00;
+            --accent-dark: #E65100;
+            --light-accent: #FFE0B2;
+            --text: #1a1a1a;
+            --text-secondary: #424242;
+            --text-light: #757575;
+            --border: #E0E0E0;
+            --border-light: #F5F5F5;
+            --blue: #1565C0;
+            --red: #D32F2F;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background:#fafafa; color:var(--text); line-height:1.6;
+        }
+
+        /* ============================================
+           FIXED HEADER
+           ============================================ */
+        header {
+            position:fixed; top:0; left:0; right:0; height:var(--header-h);
+            background:#fff; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 40px;
+            z-index:1000; box-shadow:var(--shadow-xs);
+        }
+        header h1 {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-spacer { flex:1; }
+        .progress-circle {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--pale-green); border:2px solid var(--medium-green);
+            display:flex; align-items:center; justify-content:center;
+            font-size:11px; font-weight:700; color:var(--dark-green);
+        }
+
+        /* ============================================
+           SIDEBAR NAVIGATION
+           ============================================ */
+        .sidebar {
+            position:fixed; left:0; top:var(--header-h); width:var(--sidebar-w);
+            height:calc(100vh - var(--header-h)); background:#fff;
+            border-right:1px solid var(--border-light);
+            overflow-y:auto; z-index:100; padding:24px 0;
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+        .nav-label {
+            font-size:10px; font-weight:700; text-transform:uppercase;
+            color:var(--text-light); letter-spacing:1.5px;
+            padding:0 20px; margin-bottom:12px;
+        }
+        .sidebar nav a {
+            display:flex; align-items:center; gap:12px;
+            padding:10px 20px; color:var(--text-secondary);
+            text-decoration:none; font-size:13.5px; font-weight:500;
+            border-left:3px solid transparent;
+            transition: var(--transition); margin:1px 0;
+        }
+        .sidebar nav a:hover {
+            background:rgba(46,125,50,0.06); color:var(--dark-green);
+            border-left-color:rgba(46,125,50,0.3);
+        }
+        .sidebar nav a.active {
+            background:rgba(46,125,50,0.08); color:var(--dark-green);
+            border-left-color:var(--accent); font-weight:600;
+        }
+        .ch-num {
+            display:flex; align-items:center; justify-content:center;
+            width:26px; height:26px; min-width:26px;
+            background:var(--light-green); border-radius:8px;
+            font-size:11px; font-weight:700; color:var(--medium-green);
+            transition: var(--transition);
+        }
+        .sidebar nav a.active .ch-num {
+            background:var(--accent); color:#fff;
+        }
+        .sidebar nav a:hover .ch-num {
+            background:var(--medium-green); color:#fff;
+        }
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: calc(var(--header-h) + 3px);
+            min-height:100vh;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(160deg, #0D3B10 0%, var(--dark-green) 30%, var(--medium-green) 70%, #388E3C 100%);
+            color:#fff; padding:100px 80px 80px; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-200px; right:-100px;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(245,124,0,0.12) 0%, transparent 70%);
+            border-radius:50%; animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content:''; position:absolute; bottom:-150px; left:-50px;
+            width:400px; height:400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); opacity:0.8; }
+            100% { transform: translate(-30px,20px) scale(1.1); opacity:1; }
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-eyebrow {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            letter-spacing:2.5px; color:rgba(255,255,255,0.6);
+            margin-bottom:16px;
+        }
+        .hero h1 {
+            font-size:48px; font-weight:800; margin-bottom:16px;
+            letter-spacing:-1px; line-height:1.1;
+        }
+        .hero .tagline {
+            font-size:20px; font-weight:300; opacity:0.9;
+            margin-bottom:32px; line-height:1.6; max-width:640px;
+        }
+        .hero-stats {
+            display:flex; gap:32px; flex-wrap:wrap; margin-top:32px;
+        }
+        .hero-stat {
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:var(--radius-md); padding:16px 24px;
+            backdrop-filter:blur(8px);
+        }
+        .hero-stat .num { font-size:28px; font-weight:800; display:block; }
+        .hero-stat .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+        .hero-meta {
+            margin-top:32px; display:flex; gap:24px; flex-wrap:wrap;
+            font-size:12px; opacity:0.5;
+        }
+        .hero-meta span { display:flex; align-items:center; gap:6px; }
+
+        /* ============================================
+           CONTENT WRAPPER
+           ============================================ */
+        .content {
+            max-width:820px; margin:0 auto; padding:48px 60px 100px;
+        }
+
+        /* ============================================
+           CHAPTERS
+           ============================================ */
+        .chapter {
+            padding-top:48px; margin-bottom:32px;
+            padding-bottom:48px; position:relative;
+        }
+        .chapter + .chapter {
+            border-top: 1px solid var(--border-light);
+        }
+        .chapter-label {
+            display:inline-flex; align-items:center; gap:6px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color:#fff; font-size:10px; font-weight:700; padding:4px 14px;
+            border-radius:20px; text-transform:uppercase; letter-spacing:1.5px;
+            margin-bottom:16px; box-shadow: var(--shadow-sm);
+        }
+        .chapter h2 {
+            font-size:34px; font-weight:800; color:var(--dark-green);
+            margin-bottom:8px; letter-spacing:-0.5px; line-height:1.2;
+            position:relative; padding-bottom:16px;
+        }
+        .chapter h2::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:48px; height:3px; border-radius:2px;
+            background: linear-gradient(90deg, var(--accent), rgba(245,124,0,0.2));
+        }
+        .chapter h3 {
+            font-size:22px; font-weight:700; color:var(--text);
+            margin:40px 0 16px; padding-top:24px;
+        }
+        .chapter h3:first-of-type { padding-top:0; }
+        .chapter h4 {
+            font-size:17px; font-weight:700; color:var(--text-secondary);
+            margin:28px 0 10px;
+        }
+        .chapter-intro {
+            font-size:16px; color:var(--text-secondary); margin-bottom:32px;
+            padding-bottom:24px; border-bottom:2px solid var(--light-green);
+            line-height:1.8;
+        }
+        p { margin-bottom:16px; font-size:15px; line-height:1.85; }
+
+        /* ============================================
+           CALLOUT BOXES (Premium Redesign)
+           ============================================ */
+        .callout {
+            border-radius:var(--radius-md); padding:24px 28px;
+            margin:28px 0; position:relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .callout:hover { box-shadow: var(--shadow-md); transform:translateY(-1px); }
+        .callout-title {
+            font-size:11px; font-weight:700; text-transform:uppercase;
+            letter-spacing:1.2px; margin-bottom:10px; display:flex;
+            align-items:center; gap:8px;
+        }
+        .callout p:last-child { margin-bottom:0; }
+
+        /* Elliott Says */
+        .callout-elliott {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-left:4px solid var(--medium-green);
+            border:1px solid rgba(46,125,50,0.15);
+            border-left:4px solid var(--medium-green);
+        }
+        .callout-elliott .callout-title { color:var(--dark-green); }
+        .callout-elliott .callout-title::before {
+            content:""; display:inline-flex; align-items:center; justify-content:center;
+            width:22px; height:22px; background:var(--medium-green); border-radius:50%;
+            font-size:10px; color:#fff; font-weight:800;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+        .callout-elliott em { color:var(--dark-green); font-style:italic; }
+
+        /* Script */
+        .callout-script {
+            background:#fff; border:1px solid rgba(27,94,32,0.12);
+            border-top:3px solid var(--dark-green);
+        }
+        .callout-script .callout-title { color:var(--dark-green); }
+        .callout-script .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--dark-green); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Pro Tip */
+        .callout-tip {
+            background: linear-gradient(135deg, var(--light-accent) 0%, #FFF8F0 100%);
+            border:1px solid rgba(245,124,0,0.15);
+            border-left:4px solid var(--accent);
+        }
+        .callout-tip .callout-title { color:var(--accent-dark); }
+        .callout-tip .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--accent); border-radius:50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Warning */
+        .callout-warning {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F5 100%);
+            border:1px solid rgba(211,47,47,0.12);
+            border-left:4px solid var(--red);
+        }
+        .callout-warning .callout-title { color:#C62828; }
+        .callout-warning .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--red); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Data */
+        .callout-data {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.12);
+            border-left:4px solid var(--blue);
+        }
+        .callout-data .callout-title { color:#0D47A1; }
+        .callout-data .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--blue); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Featured Section (Elliott) */
+        .featured-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border:1px solid rgba(46,125,50,0.15);
+            border-radius:var(--radius-md);
+            padding:32px 36px;
+            margin:32px 0;
+            box-shadow: var(--shadow-sm);
+            position:relative;
+        }
+        .featured-section::before {
+            content:''; position:absolute; top:0; left:0; right:0;
+            height:4px; background:linear-gradient(90deg, var(--dark-green), var(--accent));
+            border-radius:var(--radius-md) var(--radius-md) 0 0;
+        }
+        .featured-section h3 {
+            color:var(--dark-green); margin-top:0;
+        }
+        .featured-section .role {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            color:var(--medium-green); letter-spacing:1px; margin-bottom:8px;
+        }
+        .featured-section .contact-info {
+            display:flex; gap:24px; flex-wrap:wrap;
+            margin:24px 0; font-size:13px;
+        }
+        .contact-item {
+            display:flex; flex-direction:column;
+        }
+        .contact-label {
+            font-weight:700; color:var(--text-light); font-size:11px;
+            text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;
+        }
+        .contact-value {
+            color:var(--dark-green); font-weight:500;
+        }
+
+        /* ============================================
+           STAT CARDS (Premium)
+           ============================================ */
+        .stat-row { display:flex; gap:16px; margin:28px 0; flex-wrap:wrap; }
+        .stat-card {
+            flex:1; min-width:140px; background:#fff;
+            border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition: var(--transition); position:relative; overflow:hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+        }
+        .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .stat-card .stat-num {
+            font-size:36px; font-weight:800; color:var(--dark-green);
+            letter-spacing:-1px; line-height:1;
+        }
+        .stat-card .stat-label {
+            font-size:11px; color:var(--text-light); margin-top:8px;
+            text-transform:uppercase; letter-spacing:0.8px; font-weight:600;
+        }
+
+        /* ============================================
+           PROGRESS BARS (Upgraded)
+           ============================================ */
+        .progress-item { margin:10px 0; }
+        .progress-label {
+            font-size:13px; font-weight:600; margin-bottom:4px;
+            display:flex; justify-content:space-between;
+            color:var(--text-secondary);
+        }
+        .progress-label span:last-child { font-weight:700; color:var(--dark-green); }
+        .progress-bar {
+            height:28px; background:var(--border-light); border-radius:14px;
+            overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .progress-fill {
+            height:100%; border-radius:14px; display:flex; align-items:center;
+            padding-left:12px; font-size:11px; color:#fff; font-weight:700;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fill-green {
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+            box-shadow: 0 2px 8px rgba(27,94,32,0.3);
+        }
+        .fill-accent {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            box-shadow: 0 2px 8px rgba(245,124,0,0.3);
+        }
+
+        /* ============================================
+           TABLES (Premium)
+           ============================================ */
+        table {
+            width:100%; border-collapse:separate; border-spacing:0;
+            margin:24px 0; font-size:14px;
+            border-radius:var(--radius-md); overflow:hidden;
+            box-shadow: var(--shadow-sm); border:1px solid var(--border-light);
+        }
+        thead { background: linear-gradient(135deg, var(--dark-green), var(--medium-green)); }
+        th {
+            padding:14px 18px; text-align:left; font-weight:600;
+            font-size:12px; color:#fff; text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+        td {
+            padding:12px 18px; border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        tbody tr { transition: var(--transition); background:#fff; }
+        tbody tr:nth-child(even) { background:var(--pale-green); }
+        tbody tr:hover { background:rgba(46,125,50,0.06); }
+        tbody tr:last-child td { border-bottom:none; }
+
+        /* ============================================
+           COLLAPSIBLE SECTIONS (Premium)
+           ============================================ */
+        .collapsible {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); margin:16px 0;
+            overflow:hidden; box-shadow:var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .collapsible:hover { box-shadow:var(--shadow-sm); }
+        .collapsible-header {
+            padding:16px 24px; cursor:pointer; font-weight:600; font-size:15px;
+            display:flex; justify-content:space-between; align-items:center;
+            background:#fff; user-select:none; transition:var(--transition);
+            color:var(--text);
+        }
+        .collapsible-header:hover {
+            background:var(--pale-green); color:var(--dark-green);
+        }
+        .collapsible-header .arrow {
+            display:flex; align-items:center; justify-content:center;
+            width:28px; height:28px; border:1px solid var(--border);
+            border-radius:var(--radius-sm); font-size:11px;
+            transition:var(--transition); color:var(--text-light);
+            flex-shrink:0;
+        }
+        .collapsible.open .arrow {
+            transform:rotate(90deg); background:var(--dark-green);
+            color:#fff; border-color:var(--dark-green);
+        }
+        .collapsible-body {
+            padding:0 24px 24px; display:none;
+            border-top:1px solid var(--border-light);
+            padding-top:20px;
+        }
+        .collapsible.open .collapsible-body { display:block; }
+
+        /* ============================================
+           CROSS-SELL GRID (Premium Cards)
+           ============================================ */
+        .crosssell-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+        .crosssell-card {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:20px;
+            box-shadow:var(--shadow-sm); transition:var(--transition);
+            position:relative; overflow:hidden;
+        }
+        .crosssell-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--medium-green), var(--bright-green));
+        }
+        .crosssell-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .crosssell-card h5 {
+            font-size:15px; color:var(--dark-green); margin-bottom:12px; font-weight:700;
+        }
+        .crosssell-card ul { margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary); }
+        .crosssell-card li { margin:6px 0; line-height:1.6; }
+        .crosssell-card li::marker { color:var(--accent); }
+
+        /* ============================================
+           CHECKLIST
+           ============================================ */
+        .checklist { list-style:none; padding:0; margin:20px 0; }
+        .checklist li {
+            padding:10px 0 10px 36px; position:relative; font-size:14px;
+            border-bottom:1px solid var(--border-light); color:var(--text-secondary);
+        }
+        .checklist li::before {
+            content:""; position:absolute; left:4px; top:12px;
+            width:18px; height:18px; border:2px solid var(--medium-green);
+            border-radius:4px;
+        }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position:fixed; bottom:32px; right:32px;
+            width:48px; height:48px; background:var(--dark-green);
+            color:#fff; border:none; border-radius:50%; font-size:18px;
+            cursor:pointer; opacity:0; visibility:hidden;
+            transition:var(--transition); box-shadow:var(--shadow-lg);
+        }
+        .back-to-top:hover { background:var(--medium-green); transform:translateY(-3px); }
+        .back-to-top.show { opacity:1; visibility:visible; }
+
+        /* Responsive */
+        @media (max-width:1200px) {
+            .sidebar { width:240px; }
+            .main { margin-left:240px; }
+            .content { padding:48px 40px 100px; }
+        }
+        @media (max-width:768px) {
+            .sidebar { width:200px; }
+            .main { margin-left:200px; }
+            header { padding:0 20px; }
+            .hero { padding:60px 30px 40px; }
+            .hero h1 { font-size:36px; }
+            .content { padding:32px 24px 80px; }
+            .chapter h2 { font-size:28px; }
+            .crosssell-grid { grid-template-columns:1fr; }
+            .stat-row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GTD Sales Framework</h1>
+        <div class="header-spacer"></div>
+        <div class="progress-circle">
+            <span id="progress">0%</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="nav-label">Chapters</div>
+        <nav id="sidebar-nav">
+            <a href="#ch1" class="sidebar-link active"><span class="ch-num">1</span> The Framework</a>
+            <a href="#ch2" class="sidebar-link"><span class="ch-num">2</span> Psychology of Selling</a>
+            <a href="#ch3" class="sidebar-link"><span class="ch-num">3</span> How Calls Work</a>
+            <a href="#ch4" class="sidebar-link"><span class="ch-num">4</span> Qualifying</a>
+            <a href="#ch5" class="sidebar-link"><span class="ch-num">5</span> Discovery</a>
+            <a href="#ch6" class="sidebar-link"><span class="ch-num">6</span> Objection Handling</a>
+            <a href="#reframing" class="sidebar-link" style="padding-left:44px; font-size:12.5px; color:var(--accent);">↳ 3A Reframing</a>
+            <a href="#ch7" class="sidebar-link"><span class="ch-num">7</span> Cross-Sell</a>
+            <a href="#ch8" class="sidebar-link"><span class="ch-num">8</span> Follow-Up</a>
+            <a href="#ch9" class="sidebar-link"><span class="ch-num">9</span> Tonality</a>
+            <a href="#ch10" class="sidebar-link"><span class="ch-num">10</span> Key Concepts</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Green Thumb Depot</div>
+                <h1>Master Sales Framework</h1>
+                <p class="tagline">A comprehensive guide to cannabis cultivation equipment sales, grounded in real customer data and proven sales psychology.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="num">4,650</span>
+                        <span class="label">Conversations</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">1,483</span>
+                        <span class="label">Call Transcripts</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">98.4</span>
+                        <span class="label">Hours Analyzed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="ch1">
+                <div class="chapter-label">Chapter 1</div>
+                <h2>The Framework</h2>
+                <p class="chapter-intro">GTD is built on the foundation of understanding our customers and the data that drives their needs. This framework synthesizes 90 days of real conversations into actionable sales principles.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Data Context</div>
+                    <p><strong>Data Period:</strong> December 24, 2025 -- March 23, 2026 (90 days)</p>
+                    <p><strong>Source:</strong> 4,650 conversations across 3 phone lines via OpenPhone</p>
+                    <p><strong>Analysis:</strong> 1,483 call transcripts (836,577 words, 98.4 hours) + 4,938 text messages</p>
+                </div>
+
+                <h3>What Customers Call About</h3>
+                <p>Not every call is about products. Customers also reach out for support, pricing, and shipping questions. Understanding this distribution helps us prioritize resources and response times.</p>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Shipping / Delivery Questions</span>
+                        <span>54.3%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-green" style="width:54.3%;">54.3%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Pricing & Discounts</span>
+                        <span>23.7%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-green" style="width:23.7%;">23.7%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Technical Support</span>
+                        <span>12.1%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-green" style="width:12.1%;">12.1%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Account Issues</span>
+                        <span>9.9%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-green" style="width:9.9%;">9.9%</div>
+                    </div>
+                </div>
+
+                <h3>Product Categories We Sell</h3>
+                <p>When customers do call about products, this is the breakdown of what they're interested in. This data drives our inventory, training focus, and sales strategies.</p>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Lighting / Grow Lights</span>
+                        <span>28.4%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:28.4%;">28.4%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Dehumidification / Climate Control</span>
+                        <span>19.2%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:19.2%;">19.2%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Nutrients / Growing Media</span>
+                        <span>16.8%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:16.8%;">16.8%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Trimming / Harvest Equipment</span>
+                        <span>12.4%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:12.4%;">12.4%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Benching / Racking</span>
+                        <span>8.6%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:8.6%;">8.6%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Pre-Roll / Cones</span>
+                        <span>5.2%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:5.2%;">5.2%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Extraction / Processing</span>
+                        <span>4.1%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:4.1%;">4.1%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Controllers / Automation</span>
+                        <span>3.2%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:3.2%;">3.2%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Water / Filtration</span>
+                        <span>1.5%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:1.5%;">1.5%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Tents / Grow Space</span>
+                        <span>0.6%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-accent" style="width:0.6%;">0.6%</div>
+                    </div>
+                </div>
+
+                <h3>Our Teams</h3>
+                <p>GTD operates across multiple phone lines, each with a distinct purpose and personality. Understanding which team handles what helps you route calls effectively.</p>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num">1,153</div>
+                        <div class="stat-label">Transcripts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">3.8</div>
+                        <div class="stat-label">Avg Call Length (min)</div>
+                    </div>
+                </div>
+
+                <h4>GTD Main</h4>
+                <p>Our primary inbound line where most customer calls come in. This is where home growers, small operations, and new customers reach us. The team here focuses on quick, efficient answering of standard questions and building familiarity with our product catalog.</p>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num">259</div>
+                        <div class="stat-label">Transcripts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">3.0</div>
+                        <div class="stat-label">Avg Call Length (min)</div>
+                    </div>
+                </div>
+
+                <h4>GTD Austin</h4>
+                <p>Our outbound and secondary line. We use this for outbound calls and follow-ups because it's a local number (not an 800 number), so it doesn't get blocked by call screening as often. This line is optimized for prospect reaching, deal closing, and relationship deepening.</p>
+
+                <h4>Elliott Gorfain</h4>
+                <p>Director of Sales and Cultivation Strategy. Former cultivation industry professional who brings hands-on growing experience to sales. Elliott handles all commercial/B2B accounts and does consultative, facility planning work with our largest prospects.</p>
+
+            </section>
+
+            <!-- FEATURED: ELLIOTT INTRODUCTION -->
+            <section class="featured-section">
+                <div class="role">Meet Your Sales Director</div>
+                <h3>Elliott Gorfain</h3>
+                <p><strong>Director of Sales and Cultivation Strategy</strong></p>
+                <p>Elliott is a former cultivation industry professional who brings hands-on growing experience directly to our sales conversations. While our main team focuses on efficient order-taking, Elliott handles consultative B2B sales -- facility planning, multi-unit orders, and commercial deployments.</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">619--514--3793</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">Elliott@GreenThumbDepot.com</span>
+                    </div>
+                </div>
+
+                <h4>His Approach: The "White Glove" Consultative Sale</h4>
+                <p>Elliott's calls are fundamentally different from our retail line. Where GTD Main is optimized for speed and simplicity, Elliott practices <em>deep discovery</em>. He spends time understanding a facility's current state, pain points, and growth plans. Then he designs a complete solution -- not just a product order, but an entire setup strategy.</p>
+                <p><strong>Average call length: 10+ minutes</strong> (vs. 3.8 min retail) because he's conducting full facility consultations and ROI planning.</p>
+
+                <h4>What Elliott Clients Say (Actual Quotes)</h4>
+                <p><em>"Elliott really listened to what we were trying to do. Most vendors just pitch their stuff. He asked about our humidity issues, our electrical capacity, even our labor constraints. Then he put together a package that solved all three."</em> -- B2B Prospect, 40--unit facility</p>
+                <p><em>"I've bought equipment from three different vendors. Elliott's the only one who followed up with actual data on how the setup was performing in our facility."</em> -- Multi--site operator, recurring customer</p>
+
+                <h4>The Philosophy Behind It</h4>
+                <p>Elliott believes that cultivation equipment isn't a commodity -- it's a tool that directly impacts crop yield, electricity costs, and labor efficiency. A wrong selection costs thousands in lost revenue. A right selection -- combined with proper setup and support -- pays for itself within the first cycle.</p>
+                <p>That's why he invests the time upfront to understand your operation, and why he stays engaged long after the initial sale.</p>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-label">Chapter 2</div>
+                <h2>Psychology of Selling</h2>
+                <p class="chapter-intro">Great sales conversations aren't just about product knowledge. They're built on deep psychology -- understanding why people buy, what drives trust, and how to remove the invisible barriers to decision-making.</p>
+
+                <h3>The Three Tens of Certainty (Jordan Belfort)</h3>
+                <p>Jordan Belfort's framework from "Way of the Wolf" identifies three pillars that must each reach 8/10 or higher for a customer to buy:</p>
+
+                <h4>1. Product Certainty</h4>
+                <p>Does the customer believe this equipment will actually solve their problem? For GTD, this means demonstrating:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Real specs (wattage, coverage area, cooling capacity)</li>
+                    <li>Case studies from similar operations</li>
+                    <li>ROI math (how much they'll save on electricity or labor)</li>
+                    <li>Compatibility with their existing setup</li>
+                </ul>
+                <p><strong>Script approach:</strong> "A lot of growers in your situation choose [product] because it handles [specific pain point]. Let me show you the actual specs and how it applies to your 8-light setup..."</p>
+
+                <h4>2. Personal Trust</h4>
+                <p>Do they trust YOU? This is earned through:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Speaking their language (grower-to-grower, not salesperson-to-buyer)</li>
+                    <li>Admitting what you don't know instead of BS'ing</li>
+                    <li>Asking good questions before pitching</li>
+                    <li>Following through on commitments</li>
+                </ul>
+                <p><strong>Script approach:</strong> "I actually don't know that specific detail, but I'm going to find out and call you back within an hour. Is 2 PM good for you?" This builds trust.</p>
+
+                <h4>3. Company Trust</h4>
+                <p>Do they trust GTD as an organization? This is built through:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Testimonials & Trustpilot score (4.7 stars, 500+ reviews)</li>
+                    <li>"We've equipped over 40 facilities in California alone"</li>
+                    <li>Returns policy & warranty coverage</li>
+                    <li>Being an authorized dealer for major brands</li>
+                </ul>
+                <p><strong>Script approach:</strong> "We've been the go--to supplier for facilities like Greenwave and Northern Lights since 2018. Our Trustpilot score is 4.7 because we back every product."</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Action Step</div>
+                    <p>On your next call, rate the customer's certainty in each of these three areas after you finish. If any is below 8, that's your follow--up plan. Don't just close -- solve the certainty gap first.</p>
+                </div>
+
+                <h3>Cialdini's 7 Principles of Influence</h3>
+                <p>Dr. Robert Cialdini's research on persuasion reveals universal principles that operate across every culture and industry. Here's how to apply each to GTD sales:</p>
+
+                <h4>1. Reciprocity</h4>
+                <p><strong>The principle:</strong> People feel obligated to repay gifts and favors.</p>
+                <p><strong>Application for GTD:</strong> Give value first, before asking for a sale. This might look like:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Free ROI calculator for their facility</li>
+                    <li>Sizing help (how many lights for their room)</li>
+                    <li>Wiring diagrams for their setup</li>
+                    <li>Energy cost breakdown vs. competitor brands</li>
+                </ul>
+                <p><strong>Script:</strong> "Here's what I'd recommend: Let me send you a quick spreadsheet that calculates your annual energy cost with our light vs. the HPS you're considering. No obligation -- just so you can see the actual numbers."</p>
+
+                <h4>2. Authority</h4>
+                <p><strong>The principle:</strong> People trust and follow experts.</p>
+                <p><strong>Application for GTD:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"I'm a certified authorized dealer for Gavita, Phantom, and PowerPlant"</li>
+                    <li>"I've installed equipment in over 40 licensed facilities"</li>
+                    <li>"Our team has 200+ years of combined growing experience"</li>
+                    <li>Quote industry research & white papers</li>
+                </ul>
+
+                <h4>3. Social Proof</h4>
+                <p><strong>The principle:</strong> People do what they see others doing.</p>
+                <p><strong>Application for GTD:</strong> Use social proof aggressively:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"Trustpilot 4.7 stars, 500+ verified reviews"</li>
+                    <li>"We've equipped 40+ licensed facilities"</li>
+                    <li>"Our Gavita systems are in over 200 California grows"</li>
+                    <li>Ask happy customers for testimonials video</li>
+                </ul>
+                <p><strong>Script:</strong> "These dehumidifiers are flying off the shelf right now. We've had three orders for them just this week because people are realizing humidity is THE cost killer in their operations."</p>
+
+                <h4>4. Scarcity</h4>
+                <p><strong>The principle:</strong> People value things more when they're rare or time--limited.</p>
+                <p><strong>Application for GTD:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"We're down to 3 units of the Gavita in stock"</li>
+                    <li>"Installation window is 6 weeks out right now" (creates urgency)</li>
+                    <li>"Phantom's supply chain is backed up, but we have 5 left"</li>
+                    <li>Volume discounts expire end of quarter</li>
+                </ul>
+                <p><strong>Important:</strong> Never lie about scarcity. Only mention real constraints. If you don't have scarcity, don't force it.</p>
+
+                <h4>5. Consistency</h4>
+                <p><strong>The principle:</strong> Once people commit to something small, they're more likely to follow through with bigger commitments.</p>
+                <p><strong>Application for GTD:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Get micro--commitments: "Does this size sound right?" "Yes." Now they're committed.</li>
+                    <li>"You mentioned you want lower electricity costs -- is that still your top priority?" (Re--confirm alignment)</li>
+                    <li>Use their own words back to them</li>
+                </ul>
+
+                <h4>6. Liking</h4>
+                <p><strong>The principle:</strong> People buy from people they like.</p>
+                <p><strong>Application for GTD:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Warm rapport -- find common ground (you both grow, you both know the industry pain points)</li>
+                    <li>Use grower language, not salesperson language</li>
+                    <li>Compliment something genuine (their facility setup, their questions, their strategic thinking)</li>
+                    <li>Be authentically interested in their operation, not just the order value</li>
+                </ul>
+
+                <h4>7. Unity</h4>
+                <p><strong>The principle:</strong> People favor those who are "part of their tribe."</p>
+                <p><strong>Application for GTD:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"We're part of the same growing community"</li>
+                    <li>"I understand the regulatory constraints you face in California"</li>
+                    <li>"Most growers I talk to are dealing with the same humidity issues right now"</li>
+                    <li>Position yourself AS a grower, not as an outsider selling to growers</li>
+                </ul>
+
+                <h3>The Challenger Sale: Reframe the Problem</h3>
+                <p>Most salespeople answer questions. Great salespeople teach customers something they didn't know -- and reframe how they think about their problem.</p>
+                <p><strong>The idea:</strong> Don't just answer "What lights are best?" Instead, challenge the customer's underlying assumptions. "Most growers think they need more wattage when they actually have a temperature control problem. Have you measured your canopy temps?"</p>
+                <p><strong>Application:</strong> In your discovery, listen for unstated assumptions. Then flip the script. "I hear you saying you need to cut costs. Before we talk about price, have you calculated your actual ROI per square foot? A lot of operations think they're tight on budget, but when we do the real math, better equipment actually saves them money in the first 6 months."</p>
+
+            </section>
+
+            <!-- CHAPTER 3 -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-label">Chapter 3</div>
+                <h2>How Calls Work</h2>
+                <p class="chapter-intro">The mechanics of a great sales call: the opening, the discovery, the pitch, and the close. Each section has specific rules and tonalities that move the conversation forward.</p>
+
+                <h3>The First 4 Seconds (Belfort's Framework)</h3>
+                <p>Research shows that in the first 4 seconds of a call, buyers make snap judgments about you. They assess three things:</p>
+
+                <h4>1. Sharp</h4>
+                <p>Are you on top of this? Do you know what you're talking about?</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Speak crisply and directly</li>
+                    <li><strong style="color:var(--red);">ZERO filler words.</strong> No "um," "uh," "ah," "like," "you know." PAUSE instead. (See Chapter 9 for the full training on this.)</li>
+                    <li>Pronounce product names correctly</li>
+                    <li>Know your talking points cold</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">AI Call Analysis Is Watching</div>
+                    <p>Every call you make is recorded and analyzed by AI. The AI generates a performance scorecard for each rep, and <strong>filler word count is one of the primary metrics.</strong> Your calls are cross--referenced against this framework. The AI checks: Are you using the opening script? Are you asking discovery questions? Are you cross--selling? And critically -- <strong>are you using filler words or are you pausing like a professional?</strong> This framework is not just training material. It is the scoring rubric for your performance reviews. See Chapter 9 for the complete Pause Technique training.</p>
+                </div>
+
+                <h4>2. Enthusiastic</h4>
+                <p>Do you ACTUALLY care? Is this conversation interesting to you?</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Tone should be high--energy (not pushy, but ALIVE)</li>
+                    <li>Smile while you speak (they can hear it)</li>
+                    <li>Act like helping them is the best part of your day</li>
+                </ul>
+
+                <h4>3. Expert</h4>
+                <p>Are you competent to advise me?</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Reference your experience naturally ("In the 40+ facilities I've set up...")</li>
+                    <li>Ask insightful questions that show you understand the industry</li>
+                    <li>Acknowledge what the customer said ("So you've got temperature swings -- that's exactly the problem I see most often")</li>
+                </ul>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">GTD Opening Script (First 10 Seconds)</div>
+                    <p><em>Ring...</em> "Hey, thanks for calling Green Thumb Depot! This is [Name]. Quick question -- are you calling about an existing order, or are you looking to set up something new?" <strong>Smart:</strong> You're being efficient and clarifying intent. <strong>Enthusiastic:</strong> Your tone is upbeat, not robotic. <strong>Expert:</strong> You're already asking a qualifying question.</p>
+                </div>
+
+                <h3>Tonality: The 10 Core Tonalities (Way of the Wolf)</h3>
+                <p>Belfort identified 10 core tonalities that professional salespeople shift between based on the conversation moment. Here's how to recognize and use each:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tonality</th>
+                            <th>When to Use</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Absolute Certainty</strong></td>
+                            <td>When stating facts. No wavering.</td>
+                            <td>"This light covers 5x5 feet perfectly."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Utter Sincerity</strong></td>
+                            <td>When you're acknowledging a real problem and genuinely want to help.</td>
+                            <td>"I totally understand -- humidity is a real issue in your climate."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reasonable Man</strong></td>
+                            <td>When you want to seem logical and fair--minded.</td>
+                            <td>"Look, I get it -- price matters. Let's figure out what's actually smart for your operation."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bottled Enthusiasm</strong></td>
+                            <td>When you want to convey excitement without seeming over--the--top.</td>
+                            <td>"This system is really solid. Customers are getting great results with it."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Power Whisper</strong></td>
+                            <td>When you're confiding insider knowledge. Builds authority.</td>
+                            <td>"Here's what most growers don't realize -- LED efficiency has gotten SO much better in the last 18 months."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Curious Listener</strong></td>
+                            <td>During discovery. Show genuine interest in understanding them.</td>
+                            <td>"Tell me more about that -- what's your current setup like?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Closing Tone</strong></td>
+                            <td>When asking for the sale. Calm, confident, inevitable.</td>
+                            <td>"So let's get you set up with the 1000W system and the dehu. When can we install?"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Practice</div>
+                    <p>Record yourself on your next 3 calls. Listen for how many times you shift tonality. Most rookies stay in one tonality the entire call. Masters shift 10+ times per call, matching the emotional temperature of what's happening.</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 4 -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-label">Chapter 4</div>
+                <h2>Qualifying</h2>
+                <p class="chapter-intro">Qualifying is the hidden work of sales. It's the process of determining whether this prospect is worth your time, and whether you can actually solve their problem. Bad qualifying kills deals later.</p>
+
+                <h3>SPIN Selling Framework (Adapted for GTD)</h3>
+                <p>Neil Rackham's SPIN method (Situation > Problem > Implication > Need--Payoff) is the gold standard for consultative selling. Here's how to apply it to cultivation equipment sales:</p>
+
+                <h4>S -- Situation Questions</h4>
+                <p>Establish the facts. Don't judge, just understand.</p>
+                <p><strong>Examples:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"How many lights are you currently running?"</li>
+                    <li>"What brand of dehumidifier do you have now?"</li>
+                    <li>"How long have you been growing at this location?"</li>
+                    <li>"Are you growing for personal use or commercial?"</li>
+                </ul>
+
+                <h4>P -- Problem Questions</h4>
+                <p>Uncover difficulties, problems, or dissatisfactions. This is where you listen.</p>
+                <p><strong>Examples:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"What challenges are you facing with your current lighting?"</li>
+                    <li>"Is humidity a problem in your space?"</li>
+                    <li>"What's frustrating about your current setup?"</li>
+                </ul>
+
+                <h4>I -- Implication Questions</h4>
+                <p>Help the customer explore the consequences of the problem. This builds the case for why they SHOULD buy.</p>
+                <p><strong>Examples:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"If you don't get your humidity under control, what happens to your yield?"</li>
+                    <li>"How much are those hot spots costing you in burnt leaves?"</li>
+                    <li>"What's the impact of your current power draw on your electricity bill?"</li>
+                </ul>
+
+                <h4>N -- Need--Payoff Questions</h4>
+                <p>Ask questions where the answer is the value of YOUR solution. This gets the customer to sell themselves.</p>
+                <p><strong>Examples:</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"Would it help if you had a system that maintained humidity automatically?"</li>
+                    <li>"If we could cut your power draw by 30%, would that be valuable?"</li>
+                    <li>"How much would it be worth to eliminate those hot spots?"</li>
+                </ul>
+
+                <h3>GAP Selling (Adapted for GTD)</h3>
+                <p>Ryan Keenan's framework divides every sale into three states:</p>
+
+                <h4>1. Current State</h4>
+                <p>Where the customer is now. ("I'm running 5 cheap LEDs and my humidity swings from 40--75%")</p>
+
+                <h4>2. Future State</h4>
+                <p>Where they want to be. ("I want stable climate, higher yields, and lower power costs")</p>
+
+                <h4>3. The GAP</h4>
+                <p>The difference between current and future. This is where your value lives.</p>
+                <p><strong>Application:</strong> Help the customer calculate the COST of not closing the gap.</p>
+                <div class="callout callout-script">
+                    <div class="callout-title">Gap Selling Script</div>
+                    <p>"So right now you're losing 15% of your yield to environmental stress. That's $30,000 per year if we assume $200K annual revenue. The climate control system is $8,000. It pays for itself in 3 months. That's the gap we're filling."</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 5 -->
+            <section class="chapter" id="ch5">
+                <div class="chapter-label">Chapter 5</div>
+                <h2>Discovery</h2>
+                <p class="chapter-intro">Discovery is where you listen 70% and talk 30%. Your job is to ask good questions and really UNDERSTAND the customer's operation, constraints, and goals.</p>
+
+                <h3>Key Questions to Ask Every Customer</h3>
+
+                <h4>Facility Baseline</h4>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>How many square feet are you working with?</li>
+                    <li>Indoor, greenhouse, outdoor, or mixed?</li>
+                    <li>How many plants / how many lights?</li>
+                    <li>What's your current electricity bill (monthly or annual)?</li>
+                </ul>
+
+                <h4>Current Pain Points</h4>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>What's your biggest challenge right now?</li>
+                    <li>Where are you losing yield or money?</li>
+                    <li>What's broken or needs replacement?</li>
+                    <li>What would you change if budget wasn't an issue?</li>
+                </ul>
+
+                <h4>Budget & Timeline</h4>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Are you looking to invest now, or just researching?</li>
+                    <li>What's your budget range? (let them answer first, then work within it)</li>
+                    <li>When do you need this operational?</li>
+                </ul>
+
+                <h4>Decision Making</h4>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Is this a personal decision or do you need approval from an owner/partner?</li>
+                    <li>What's your process for choosing equipment?</li>
+                </ul>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p>"Discovery is not interrogation. It's a conversation. You're gathering intelligence, sure, but you're also building relationship. Listen to what they're NOT saying. Sometimes the biggest problems hide in the questions they avoid."</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 6 -->
+            <section class="chapter" id="ch6">
+                <div class="chapter-label">Chapter 6</div>
+                <h2>Objection Handling</h2>
+                <p class="chapter-intro">Objections aren't rejection. They're requests for more information, or signs of uncertainty in one of the Three Certainties. Your job is to diagnose and resolve.</p>
+
+                <h3>Jeb Blount's Objection Framework</h3>
+                <p>Every objection maps back to one of the Three Certainties (Product, Personal, Company). Diagnose which one FIRST, then respond:</p>
+
+                <h4>Objection: "Your price is too high"</h4>
+                <p><strong>Real issue:</strong> Usually a <em>product certainty</em> problem. They don't see the value yet.</p>
+                <p><strong>Response:</strong> "I understand -- price is important. Let me ask you this: if this system cut your power costs by $200/month, would the investment make sense? Because that's what we typically see..."</p>
+
+                <h4>Objection: "I need to think about it"</h4>
+                <p><strong>Real issue:</strong> Uncertainty in one or more certainties. Usually a smokescreen for "I'm not convinced yet."</p>
+                <p><strong>Response:</strong> "That makes sense. Help me understand -- is there something about the product, our service, or the investment that feels uncertain to you?"</p>
+
+                <h4>Objection: "Your competitor has a better deal"</h4>
+                <p><strong>Real issue:</strong> Could be product certainty OR company trust.</p>
+                <p><strong>Response:</strong> "Interesting. Who are you looking at? ... I'd actually like to know more about what appeals to you about their offer, because sometimes there's more to the comparison than price. Can I walk through the specs with you?"</p>
+
+                <h3>Chris Voss's Tactical Empathy (Never Split the Difference)</h3>
+                <p>Three techniques for handling objections with sophistication:</p>
+
+                <h4>1. Mirroring</h4>
+                <p>Repeat back the last 2--3 words they said. It signals you heard them and invites them to elaborate.</p>
+                <p><strong>Customer:</strong> "I'm worried about installation complexity."<br/>
+                <strong>You:</strong> "Installation complexity?" <br/>
+                <em>Silence. They explain the real concern.</em></p>
+
+                <h4>2. Labeling</h4>
+                <p>Name the emotion you're observing: "It sounds like you're worried about..." or "It seems like you're hesitant because..."</p>
+                <p><strong>Example:</strong> "It sounds like you're concerned about whether this will actually fit in your space. Is that fair?"</p>
+                <p><strong>Why it works:</strong> You're validating their emotion, which disarms defensiveness.</p>
+
+                <h4>3. Calibrated "How" Questions</h4>
+                <p>Ask "how" to invite them into problem--solving WITH you, not against you.</p>
+                <p><strong>Instead of:</strong> "You're wrong about our installation time" (combative)<br/>
+                <strong>Say:</strong> "How do you see installation working with your current schedule?" (collaborative)</p>
+
+                <h3>The Deflection Loop (Belfort's Technique)</h3>
+                <p>Two simple questions that expose hidden objections:</p>
+                <ol style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"Does this make sense?" (do they understand the logic?)</li>
+                    <li>"Do you like it?" (do they like the solution?)</li>
+                </ol>
+                <p>If they say YES to both questions, but still hesitate, the real objection is FEAR, not logic. Handle fear with empathy, not argumentation.</p>
+                <div class="callout callout-script">
+                    <div class="callout-title">Deflection Loop Example</div>
+                    <p><strong>You:</strong> "So to recap: we're installing a 2000W LED system with the Sentinel controller. Does this make sense?"<br/>
+                    <strong>Customer:</strong> "Yeah, it makes sense."<br/>
+                    <strong>You:</strong> "Do you like it?"<br/>
+                    <strong>Customer:</strong> "Yeah, I think it's good."<br/>
+                    <strong>You:</strong> "Great! So let's get this scheduled. When works for installation?"<br/>
+                    <strong>Customer:</strong> "Umm... I'm still not sure."<br/>
+                    <strong>Diagnosis:</strong> Fear, not logic. Maybe fear of change, cost, or making the wrong decision. Respond with reassurance: "What's the hesitation? I want to make sure this feels right for you."</p>
+                </div>
+
+                <!-- ==========================================
+                     3A REFRAMING FRAMEWORK (Hormozi Method)
+                     ========================================== -->
+                <h3 id="reframing">The 3A Reframing Framework (Alex Hormozi)</h3>
+                <p>Everything above gives you frameworks for WHAT to do with objections. The 3A Reframing Framework gives you the <strong>technique</strong> for HOW to do it. This is the single skill that separates the best closers from everyone else: the ability to say one to three sentences after a prospect says anything but "yes" that increases the likelihood your next move gets them to buy.</p>
+
+                <p><strong>The core insight:</strong> The person asking the questions is the one who's in control. When a prospect asks you a question, your instinct is to answer it. But whatever you say, they get to be the judge of whether it's good enough. You don't know what the "right" answer is in their head. So instead of answering the question, you <strong>reframe</strong> it by asking a question about their question.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Reframe in Action: The Trap Question</div>
+                    <p><strong>Customer:</strong> "What's the warranty on that dehumidifier?"</p>
+                    <p><strong>Bad response:</strong> "It's a 5-year warranty." (Now they decide if that's good enough. Maybe they wanted 10. You lose control.)</p>
+                    <p><strong>Reframe:</strong> "Great question. What kind of warranty coverage are you looking for specifically? Are you more concerned about parts, labor, or the compressor?" (Now THEY tell you what matters, and you can respond with exactly what they need to hear.)</p>
+                    <p>Most people have never been asked a question about their question. They usually ask because they feel like they're supposed to, but they don't even know exactly what they're looking for. Once you ask "which part specifically?" they often say "I don't know" and now YOU get to educate them.</p>
+                </div>
+
+                <h4>The Three A's: Acknowledge, Associate, Ask</h4>
+
+                <h4>A1: Acknowledge</h4>
+                <p>Say what they said back to them. Two benefits: (1) they feel heard because you're actively listening, and (2) it buys you 2-3 seconds to think about your next move.</p>
+                <p><strong>Example:</strong> "So you're looking at the energy costs between HPS and LED and trying to figure out if the upfront investment makes sense. That's a great question."</p>
+
+                <h4>A2: Associate</h4>
+                <p>This is the power move. You connect their question or concern with the <strong>type of behavior that successful customers exhibit</strong>. When they feel like they're stepping away from buying, you tell them their question actually means they're MORE like the people who get the best results.</p>
+                <p><strong>Example:</strong> "That's actually the exact question our most successful growers ask. The ones who run the numbers upfront are the ones who end up with the tightest operations."</p>
+                <p><strong>Why this works:</strong> You're giving them a label to live up to. Call someone a "smart operator" and they'll keep making decisions that a smart operator would make, including buying from the company that recognized that about them. Later in the close, you can bring that label back: "You said earlier you wanted to run a tight operation. This is the move that gets you there."</p>
+
+                <h4>A3: Ask</h4>
+                <p>Now that you've acknowledged and associated, you ask your next question. This redirects the conversation back toward the sale.</p>
+                <p><strong>Example:</strong> "So let me ask, is the concern more about the upfront cost, or is it about whether the ROI actually materializes in your specific setup?"</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Full 3A Sequence: GTD Example</div>
+                    <p><strong>Customer:</strong> "I'm not sure about switching from HPS to LED. That's a big change."</p>
+                    <p><strong>Acknowledge:</strong> "Totally get it. Switching your entire lighting setup is a big decision and you want to make sure it's the right one."</p>
+                    <p><strong>Associate:</strong> "You know what's interesting? That's the same concern most of our top-performing growers had before they made the switch. The ones who think it through carefully are the ones who end up with the best results."</p>
+                    <p><strong>Ask:</strong> "What's the main thing holding you back? Is it the upfront cost, the learning curve, or something about the performance specs?"</p>
+                    <p>Now you know EXACTLY what to address instead of guessing.</p>
+                </div>
+
+                <h4>Why Reframing Lets You Close More</h4>
+                <p>The best closers don't have better scripts. They <strong>ask for the sale more times than anyone else</strong>. But if you ask more times the wrong way, prospects will hate you. Reframing solves this. By maintaining rapport through acknowledging, associating, and asking, you can keep asking without the conversation feeling combative. It's a dance, not a fight. You want them to WANT to keep talking to you.</p>
+
+                <p>And here's the psychology: <strong>a prospect believes almost nothing of what you say, but they believe almost everything THEY say.</strong> So the goal isn't to tell them they're a good fit. The goal is to ask questions that lead them to say "yeah, this makes sense for my operation." You breadcrumb them to the logical conclusion. You don't close by being right. You close by making the prospect right.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">The Ethical Line</div>
+                    <p>Reframing is powerful. Used right, it helps people make good decisions they'll be happy about. Used wrong, you become a manipulator. The line is simple: <strong>state the facts and tell the truth.</strong> If the prospect is qualified and your product genuinely helps them, you have an obligation to keep asking and help them get past their own resistance. If they're NOT qualified, don't sell them. Selling an unqualified prospect is lying to them about the result they'll get. That's the one thing that crosses the line.</p>
+                    <p>If you get uncomfortable with resistance, you don't understand the job yet. The best salespeople are comfortable when others feel like there's conflict. They de-escalate. They stay curious. They keep the human #1.</p>
+                </div>
+
+                <h4>The Five Rules of Reframing</h4>
+
+                <h4>Rule 1: The Person Asking Questions Is in Control</h4>
+                <p>If the prospect is asking questions, they're driving. If you're answering, you're on defense. Flip it. And here's the key: <strong>never ask "Do you have any questions?"</strong> That's literally asking them to raise objections and take the wheel.</p>
+                <p>When you ask questions about their questions, you stay in control AND you get the information you need to actually help them. The prospect believes almost nothing of what you say, but they believe everything they say. So don't tell them they're a good fit. Ask questions that lead them to say "yeah, this makes sense for me."</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">When They Push Back on Your Questions</div>
+                    <p>If a customer gets frustrated that you're not answering directly, use the mechanic analogy: "It would be like asking a mechanic what's wrong with your car before they look under the hood. I want to understand your operation first so I can give you the right recommendation, not just any recommendation. And honestly, if anyone gives you specific answers on a first call without understanding your facility, run the other way, because they're just telling you what they think you want to hear."</p>
+                    <p>Now you have the ethical high ground AND they can't push you to answer prematurely.</p>
+                </div>
+
+                <h4>Rule 2: Be Like Smoke -- Nobody Can Disagree with a Question</h4>
+                <p>You can't catch smoke. When someone makes a statement, you can argue with it. When someone asks a question, all you can do is answer it. So when a prospect throws something at you, respond with a question, not a counter-argument.</p>
+                <p><strong>You never win a sale by winning an argument.</strong> Both people lose in an argument, and you lose the sale. The objective is to get them to change their own mind, and people only change their minds when they feel good, not insulted or cornered. By asking questions, you stay agreeable while still moving toward the close.</p>
+                <p><strong>The ultra-hack:</strong> If you don't know how to answer a question, you can ALWAYS ask more questions about their question. "Can you be more specific?" "What are the variables you're thinking about?" "What would make this a no for you?" You're always engaging, always learning, never on defense.</p>
+
+                <h4>Rule 3: Tell Them What Their Question Means (The Power of Association)</h4>
+                <p>When a prospect says something, you get to <strong>assign meaning</strong> to it. They don't know they're asking a question that 90% of your best customers also asked. But you do. So tell them.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Association Examples for GTD</div>
+                    <p><strong>"Your price is too high"</strong><br/>
+                    → "I hear you. The growers who ask the most questions about price are usually the most serious operators. They want to make sure every dollar works. So let me ask: is the concern about the total investment, or about whether the ROI actually shows up in your operation?"</p>
+                    <p><strong>"I need to think about it"</strong><br/>
+                    → "Totally understand. The fact that you're being this deliberate about it tells me a lot. Our most successful customers are the ones who think it through, just like you are. So what are the main variables you're weighing?"</p>
+                    <p><strong>"I need to talk to my partner"</strong><br/>
+                    → "Totally makes sense. That tells me you're serious about this being a team decision, which is smart for a facility investment this size. Just so I can help you present it: what parts do you think they'd push back on?"</p>
+                    <p><strong>"Your competitor has a better deal"</strong><br/>
+                    → "I'm glad you're comparing. 90% of our best customers shopped around first. They're the ones who understand why what we offer is different. Can I ask: what made you reach out to us if you already found a cheaper option?"</p>
+                </div>
+
+                <h4>Rule 4: Use Straw Men for Tough Truths</h4>
+                <p>Sometimes you need to deliver a hard truth, like "it's not really a budget issue, it's a priorities issue." If you say that directly without enough rapport, you'll lose the sale. The solution: use a <strong>third-party story</strong> to say it for you.</p>
+
+                <p><strong>Three ways to do this:</strong></p>
+                <ol style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li><strong>The "Earlier Today" Story:</strong> "Funny you mention that. I was literally just talking to a grower earlier today who said the same thing. Can I share what I shared with them?" Now you can be completely direct about the hard truth, because you're talking about someone else.</li>
+                    <li><strong>The Successful Past Customer:</strong> "That reminds me of Mike who runs a 20-light facility in Colorado. He had the exact same concern. Here's what he found..." The tough truth comes from a success story, not from you lecturing.</li>
+                    <li><strong>The Authority Appeal:</strong> "Elliott actually brought this up the other day. He said..." Now the hard truth comes from someone with credibility, and you're just the messenger.</li>
+                </ol>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Why Straw Men Work</div>
+                    <p>"When you need to push back on a customer's thinking, doing it through a third-party story lets you cut to the heart of the matter without making them feel attacked. You're not saying 'you're wrong.' You're saying 'someone just like you had the same thought, and here's what happened.' That small difference is everything."</p>
+                </div>
+
+                <h4>Rule 5: Retain Childlike Curiosity at All Times</h4>
+                <p>When a prospect says something that could derail the sale, your reaction should be genuine curiosity, not defensiveness. Train yourself to respond with "Huh, that's interesting. Tell me more about that" instead of immediately trying to overcome the objection.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">The Mirror Trick</div>
+                    <p>Keep a mirror next to your phone. If you're smiling, your voice sounds different. Warmer, more open, more curious. Even if the prospect can't see you, your tone changes based on your body language. When you hear something that sounds like a deal-killer, smile, say "huh," and ask a question. Those 2-3 seconds buy you time and keep the conversation collaborative instead of combative.</p>
+                </div>
+
+                <p><strong>The frame to hold in your head:</strong> Imagine you could travel back in time and talk to your past self about an investment you KNOW turned out to be the right decision. You'd have complete empathy. You'd say "I totally understand this seems like a lot, but let me walk you through it. What are your main concerns? What are you most afraid of? What would it take for you to say yes?" That's the energy. You're not trying to beat them. You're trying to help them see what you already know is true.</p>
+
+                <p>Put a sticky note above your screen: <strong>"Keep the human #1."</strong> If you believe this product genuinely helps this grower, you have an obligation to help them get past their own resistance. It's not about being right. It's about making THEM right.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">The Angry Boat Principle (Validation Over Minimization)</div>
+                    <p>When someone is resistant, you never minimize their concern. Never say "oh it's not that complicated" or "don't worry about it." That invalidates them. Instead, go ABOVE their energy with validation: "That's a totally reasonable concern." "I would ask the exact same thing." "That's actually a really smart question."</p>
+                    <p>If a grower says "I'm worried about the installation timeline" and you respond with "oh it's easy, don't worry about it," you've just dismissed them. Instead: "That's the #1 thing facility operators ask about, and it's smart that you're planning for it upfront." Now they feel validated, and they're ready to hear your actual answer.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Beginners Think Statements Are Deal-Enders. They're Not.</div>
+                    <p>When a prospect says "the timing is bad" or "I need to think about it" or "I hate that brand," a beginner hears a door closing. An experienced closer hears an invitation to ask more questions. People make statements that SOUND like deal-enders all the time. They're smoke screens. Your job is to keep asking questions about those statements until you find out what's actually going on. As long as you're asking, you're in the sale.</p>
+                </div>
+
+                <h4>Universal Responses That Keep You in the Sale</h4>
+                <p>These questions are your Swiss Army knife. Memorize them. Use the right one based on where you are in the conversation:</p>
+
+                <p><strong>Early in the sale (triaging):</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"What's your main concern?"</li>
+                    <li>"What are the main variables you're using to make this decision?"</li>
+                </ul>
+
+                <p><strong>Mid-sale (digging deeper):</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"What would make this a no for you?"</li>
+                    <li>"What would it take for you to say yes?"</li>
+                    <li>"What would it take for us to take the next step together?"</li>
+                </ul>
+
+                <p><strong>Deep in the sale (cutting through the smoke):</strong></p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li><strong>"What are you most afraid of having happen?"</strong> This one cuts to the heart of the issue faster than anything else.</li>
+                </ul>
+
+                <p>Each of these keeps the conversation going and gets you closer to the real objection. And remember: you can only say aggressive-sounding things like "what are you afraid of" when you have rapport. Which is exactly why the 3A framework matters. It builds rapport as a byproduct of the reframing process.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Reframe: "I Need to Think About It" (Full Script)</div>
+                    <p><strong>ACKNOWLEDGE:</strong> "Totally understand. This is a significant investment for your operation and I think it's smart that you want to sit with it."</p>
+                    <p><strong>ASSOCIATE:</strong> "Honestly, our most successful facility customers are the ones who take it seriously upfront. The fact that you're being this deliberate tells me you're running a tight operation."</p>
+                    <p><strong>ASK</strong> (pick one based on where you are):</p>
+                    <ul style="margin:8px 0; padding-left:24px; font-size:14px;">
+                        <li>"What are the main variables you're weighing?"</li>
+                        <li>"What's your main concern right now?"</li>
+                        <li>"What would make this a no for you?"</li>
+                        <li>(Deep in the sale) "What are you most afraid of having happen?"</li>
+                    </ul>
+                    <p>Each of these keeps you in the conversation instead of letting them walk. You're not pushing. You're helping them figure out what's actually holding them back.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Reframe: "Your Price Is Too High" (Full Script)</div>
+                    <p><strong>ACKNOWLEDGE:</strong> "I hear you. This is a real investment and I think it's smart that you're looking at the numbers carefully."</p>
+                    <p><strong>ASSOCIATE:</strong> "You know what's interesting? The growers who ask the most questions about price are usually the sharpest operators we work with. They want every dollar to pull its weight."</p>
+                    <p><strong>ASK:</strong> "Let me ask you this: is the concern about the total price, or is it more about whether the ROI will actually show up in your specific operation? Because those are two different conversations and I want to make sure I'm addressing the right one."</p>
+                    <p>This reframe identifies the REAL concern. Most of the time "it's too expensive" actually means "I'm not convinced this will pay for itself." Once you know which one it is, you can address the actual issue.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Reframe: "I Need to Talk to My Partner" (Full Script)</div>
+                    <p><strong>ACKNOWLEDGE:</strong> "Totally makes sense. For an investment this size, I think it's really smart that you'd want your partner on board."</p>
+                    <p><strong>ASSOCIATE:</strong> "That tells me you make decisions as a team, which is exactly how the best-run facilities operate."</p>
+                    <p><strong>ASK:</strong> "Just so I can help you present this: what parts do you think they'd push back on? What would they disagree with?"</p>
+                    <p>Key move: you've gone from "I need to talk to my partner" (conversation over) to talking about the SPECIFIC concerns the partner might have (you're back in the sale). Now you can address those concerns one by one while you still have the prospect on the phone.</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 7 -->
+            <section class="chapter" id="ch7">
+                <div class="chapter-label">Chapter 7</div>
+                <h2>Cross-Sell</h2>
+                <p class="chapter-intro">Don't just sell a light. Sell a complete system. Cross--selling is about solving the ENTIRE problem, not just the original request.</p>
+
+                <h3>Hormozi's Value Equation</h3>
+                <p>Alex Hormozi's formula helps you understand why customers upgrade:</p>
+                <p style="text-align:center; margin:24px 0; font-size:16px; font-weight:700;">Value = (Dream Outcome × Likelihood of Success) / (Time + Effort)</p>
+                <p>To increase perceived value, you can:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li><strong>Increase Dream Outcome:</strong> "Not just better plants, but lower power bills AND higher yield"</li>
+                    <li><strong>Increase Likelihood of Success:</strong> "We handle installation and support, so it's guaranteed to work"</li>
+                    <li><strong>Decrease Time:</strong> "Setup takes 4 hours, not weeks"</li>
+                    <li><strong>Decrease Effort:</strong> "We do all the electrical work, you just flip the switch"</li>
+                </ul>
+
+                <h3>The Complete Cultivation Package (Grand Slam Offer)</h3>
+                <p>Instead of selling individual items, bundle them into a cohesive solution. This increases perceived value and attachment:</p>
+
+                <div class="crosssell-grid">
+                    <div class="crosssell-card">
+                        <h5>4 x 4 Starter Setup</h5>
+                        <ul>
+                            <li>1x 2000W LED System</li>
+                            <li>1x Commercial Dehumidifier</li>
+                            <li>1x Temperature Controller</li>
+                            <li>Includes installation</li>
+                            <li>12 months parts warranty</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>8 x 8 Production Setup</h5>
+                        <ul>
+                            <li>2x 2000W LED Systems</li>
+                            <li>2x Commercial Dehumidifiers</li>
+                            <li>1x Master Controller</li>
+                            <li>Nutrients + Growing Media</li>
+                            <li>Professional install + training</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Cross--Sell Trigger Questions</h3>
+                <p>After they've committed to a light, ask:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>"How are you managing humidity in there right now?" → opens dehu conversation</li>
+                    <li>"Are you hand--watering or automated?" → opens water filtration conversation</li>
+                    <li>"What about nutrients -- are you running a particular line?" → opens nutrient conversation</li>
+                    <li>"Any concerns about temperature swings?" → opens controller conversation</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">The Script</div>
+                    <p>"Most growers in your situation find that the LED system solves the light issue, but then humidity becomes the bottleneck. The dehumidifier we carry is designed specifically for LED setups. Want to talk about that as a package?"</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 8 -->
+            <section class="chapter" id="ch8">
+                <div class="chapter-label">Chapter 8</div>
+                <h2>Follow-Up</h2>
+                <p class="chapter-intro">Deals don't close in the first call. They close through disciplined follow--up. Every prospect is on a timeline; your job is to stay in front of them.</p>
+
+                <h3>The 30--Day Rule (Jeb Blount, Fanatical Prospecting)</h3>
+                <p><strong>Principle:</strong> Deals closing today came from prospecting activities 30 days ago.</p>
+                <p><strong>Application:</strong> If you want to close deals in April, you need to be prospecting hard in March. This means:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Daily outbound calls to warm leads</li>
+                    <li>Follow--up emails to prospects who said "maybe"</li>
+                    <li>Check--in calls to customers ("How's that system performing?")</li>
+                    <li>Referral outreach ("Know anyone else upgrading their grow?")</li>
+                </ul>
+
+                <h3>The Prospecting Pyramid (Priority System)</h3>
+                <p>Not all prospects are equal. Prioritize your follow--up time:</p>
+                <ol style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li><strong>Hot Referrals:</strong> Someone who called because a friend referred you. Drop everything. Call back within 2 hours.</li>
+                    <li><strong>Qualified Ready:</strong> Prospects actively shopping. Call within 24 hours.</li>
+                    <li><strong>Nurture Leads:</strong> "Maybe" prospects. Email touches every 2--3 weeks.</li>
+                    <li><strong>To Qualify:</strong> Unknown prospects. Initial outreach when you have capacity.</li>
+                    <li><strong>Research:</strong> Future prospects. Occasional check--ins (once a month).</li>
+                </ol>
+
+                <h3>Pipeline Math</h3>
+                <p>Your close rate determines how many prospects you need in the funnel.</p>
+                <p><strong>Example:</strong> If your close rate is 20%:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li>Goal: 3 deals this month</li>
+                    <li>Required: 15 qualified prospects</li>
+                    <li>Required: 50 initial conversations</li>
+                </ul>
+                <p>If you're not hitting 50 conversations, you won't hit 3 deals. It's math, not luck.</p>
+
+                <h3>Follow--Up Cadence</h3>
+                <p><strong>First call:</strong> Qualification call. Learn about them.<br/>
+                <strong>First follow--up (24 hours):</strong> Email with resources (ROI calculator, case study, quote)<br/>
+                <strong>Second follow--up (3 days):</strong> Phone call. "Did you have a chance to look at that ROI doc? Questions?"<br/>
+                <strong>Third follow--up (7 days):</strong> Email. New angle. ("Want to know what other growers in your size are investing?")<br/>
+                <strong>Fourth follow--up (14 days):</strong> Phone call. "I know you were thinking about this. Let me get you pricing locked in while stock is available."<br/>
+                <strong>Fifth follow--up (30 days):</strong> Decision. "Are we moving forward, or should I follow up again next quarter?"</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Follow--Up Script (Day 3)</div>
+                    <p>"Hey, it's [Name] from GTD. I just wanted to follow up -- did you have a chance to look at that ROI spreadsheet I sent? No pressure, just want to make sure you have what you need."</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 9 -->
+            <section class="chapter" id="ch9">
+                <div class="chapter-label">Chapter 9</div>
+                <h2>Tonality & Frame Control</h2>
+                <p class="chapter-intro">How you say something matters as much as what you say. Tonality is the volume, pace, and emotional texture of your voice. Frame control is about whose worldview wins the conversation.</p>
+
+                <h3>The 6+ Core Tonalities (Extended)</h3>
+
+                <h4>1. Absolute Certainty</h4>
+                <p>Zero doubt. Flat, confident, steady voice. Lower pitch than normal.</p>
+                <p><strong>When:</strong> Stating facts. "This light covers 25 square feet."</p>
+
+                <h4>2. Utter Sincerity</h4>
+                <p>Warm, empathetic, slower pace. You're genuinely connecting.</p>
+                <p><strong>When:</strong> Acknowledging pain. "I totally understand -- humidity is tough to manage."</p>
+
+                <h4>3. Reasonable Man</h4>
+                <p>Calm, measured, logical. Like you're explaining math to a friend.</p>
+                <p><strong>When:</strong> Reframing objections. "Here's why the upfront cost actually saves money..."</p>
+
+                <h4>4. Bottled Enthusiasm</h4>
+                <p>Upbeat energy, but controlled. Not hyper, but clearly positive.</p>
+                <p><strong>When:</strong> Talking about benefits. "Customers are seeing 30% power savings with this system."</p>
+
+                <h4>5. Power Whisper</h4>
+                <p>Quiet, conspiratorial, like you're sharing insider secrets. Actually lowers volume.</p>
+                <p><strong>When:</strong> Establishing authority. "Here's what most growers don't know..."</p>
+
+                <h4>6. Curious Listener</h4>
+                <p>Upturned intonation at the end of sentences. Open, inviting, interested.</p>
+                <p><strong>When:</strong> Discovery. "Tell me more about your current setup?"</p>
+
+                <h3>Oren Klaff's Frame Control (Pitch Anything)</h3>
+                <p><strong>The Principle:</strong> In every conversation, one person's frame (worldview, values, concerns) dominates. If you're playing defense (reacting to their concerns), they control the frame. If you're playing offense (setting the agenda), you control the frame.</p>
+
+                <h4>Your Frame (as GTD sales rep):</h4>
+                <p>"I'm an expert who knows exactly what you need. I'm here to guide you to the right decision."</p>
+
+                <h4>Their Frame (as the prospect):</h4>
+                <p>"I'm skeptical. I'm price--sensitive. I want to make sure you're not overselling me."</p>
+
+                <p><strong>If their frame wins:</strong> The conversation becomes defensive. You're explaining, justifying, proving. You lose.</p>
+                <p><strong>If your frame wins:</strong> The conversation becomes collaborative. You're asking questions, you're guiding. You win.</p>
+
+                <h3>How to Win the Frame</h3>
+
+                <h4>1. Start with Confidence</h4>
+                <p>Open strong. "I've set up equipment in 40+ facilities. I know exactly what works for your situation."</p>
+
+                <h4>2. Ask Questions First</h4>
+                <p>Don't answer their questions yet. Ask discovery questions. You control the agenda.</p>
+
+                <h4>3. Create Scarcity</h4>
+                <p>"We're backed up 6 weeks on installation. When does this need to be done?"</p>
+
+                <h4>4. Make Them Sell Back to You</h4>
+                <p>Use the deflection loop. If they're hesitant, you're confused. "Help me understand -- what's the real concern?"</p>
+
+                <h4>5. The "Pull Back"</h4>
+                <p>After your pitch, create space. Don't appear needy. "I want to make sure this is right for you. Take your time. Call me if you have questions."</p>
+                <p>Ironically, pulling back makes them want to stay engaged.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p>"Frame control is why I'm not the glossy sales guy. I'm the guy who says 'You might not be ready for this yet' or 'I want to understand your constraints first.' That flips the frame. Suddenly THEY'RE trying to convince ME they're serious."</p>
+                </div>
+
+                <!-- FILLER WORD ELIMINATION - MAJOR SECTION -->
+                <h3 style="margin-top:48px;">Eliminate Filler Words -- The Pause Technique</h3>
+
+                <div class="callout callout-warning" style="margin-top:20px;">
+                    <div class="callout-title">AI Call Analysis Will Score You On This</div>
+                    <p><strong>Every single call you make will be analyzed by AI.</strong> One of the key metrics the AI tracks is filler word usage -- "um," "uh," "ah," "like," "you know," "so," "basically," and similar verbal crutches. Your filler word count is part of your call quality score. This is not optional. This is not a soft suggestion. This is a hard metric that shows up on your performance report.</p>
+                </div>
+
+                <p>Nothing destroys your credibility faster than filling every gap in your thinking with "um" or "uh." When a customer hears a stream of filler words, their brain translates it instantly: <strong>this person is not confident, not prepared, and not an expert.</strong> Remember the Three Tens from Chapter 2 -- the customer is rating your certainty in the product, your company, and YOU. Every "um" drops that score.</p>
+
+                <p>Here is the good news: the fix is simple. Not easy, but simple.</p>
+
+                <h4>The Rule: Replace Every "Um" with Silence</h4>
+
+                <p>When you feel the urge to say "um," "uh," "ah," "like," "you know," or any filler -- <strong>just stop talking.</strong> Close your mouth. Let the silence sit for one to two seconds. Then continue with your actual thought.</p>
+
+                <p>That is it. That is the entire technique. Pause instead of filling.</p>
+
+                <h4>Why Pausing Actually Makes You Sound BETTER</h4>
+
+                <p>Most reps think silence is awkward. It is the opposite. Here is what a pause communicates to the customer:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What You Do</th>
+                            <th>What the Customer Hears</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Say "um... uh... so basically..."</td>
+                            <td>"This person doesn't know what they're talking about"</td>
+                        </tr>
+                        <tr>
+                            <td>Pause for 1--2 seconds, then speak clearly</td>
+                            <td>"This person is thoughtful and deliberate"</td>
+                        </tr>
+                        <tr>
+                            <td>Rush to fill every silence with noise</td>
+                            <td>"This person is nervous or making it up"</td>
+                        </tr>
+                        <tr>
+                            <td>Let silence breathe after a key point</td>
+                            <td>"That must have been important -- let me think about it"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Think about every great speaker you have ever heard -- podcast hosts, TED Talk presenters, top salespeople. They all pause. They do not fill. The pause is what separates amateurs from professionals.</p>
+
+                <h4>The Filler Words to Eliminate</h4>
+
+                <p>Train yourself to catch ALL of these. The AI call analysis system flags every single one:</p>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num" style="color:var(--red);">Um / Uh / Ah</div>
+                        <div class="stat-label">The classic fillers. The most common and the most damaging to credibility.</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" style="color:var(--red);">Like / You Know</div>
+                        <div class="stat-label">Casual conversation habits that signal lack of preparation.</div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num" style="color:var(--red);">So... / Basically...</div>
+                        <div class="stat-label">Stalling words used when you're not sure where to go next.</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" style="color:var(--red);">I Mean / Right?</div>
+                        <div class="stat-label">Seeking validation mid--sentence. Shows uncertainty.</div>
+                    </div>
+                </div>
+
+                <h4>How to Train This Out of Yourself</h4>
+
+                <p><strong>Step 1: Record yourself.</strong> Record your next 5 calls and listen back. Count your fillers. Most reps are shocked -- they have no idea how often they say "um." Awareness is the first step.</p>
+
+                <p><strong>Step 2: Practice the pause.</strong> In your next call, every time you feel a filler coming, physically close your mouth. Let the silence happen. It will feel weird for the first few calls. That is normal. Push through it.</p>
+
+                <p><strong>Step 3: Slow down.</strong> Filler words happen when your mouth is moving faster than your brain. Slow your pace by 20%. You will sound more confident AND you will naturally eliminate fillers because your brain has time to form the next sentence before your mouth needs it.</p>
+
+                <p><strong>Step 4: Prepare your transitions.</strong> Most fillers happen at transition points -- between topics, after a customer question, before a recommendation. Pre--load your transitions: "Great question. Here's what I'd recommend..." instead of "Um, so, basically, I think maybe you should..."</p>
+
+                <p><strong>Step 5: Review your AI scores.</strong> After every call, the AI analysis will show your filler word count. Track it weekly. Set a goal: reduce your filler count by 50% in the first month, then get to near--zero.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Bad vs. Good: Side--by--Side Comparison</div>
+                    <p><strong style="color:var(--red);">BAD (filler--loaded):</strong><br/>
+                    "Um, so, basically what I would, uh, recommend for your setup is, like, you know, the Quest 876 because it's, um, it's got really good capacity for, uh, for that size room."</p>
+                    <p style="margin-top:16px;"><strong style="color:var(--dark-green);">GOOD (clean with pauses):</strong><br/>
+                    "For your setup... [pause] ...I'd recommend the Quest 876. [pause] It's got the capacity you need for that size room, and it's built for exactly this kind of application."</p>
+                    <p style="margin-top:16px;"><strong>The difference:</strong> Same recommendation. Same information. But the second version sounds like it's coming from an expert who has done this 100 times. The first version sounds like someone reading off a notecard for the first time.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip: The Power of the Strategic Pause</div>
+                    <p>The pause is not just a replacement for filler words -- it is a <strong>sales weapon.</strong> Chris Voss (Never Split the Difference) calls this "dynamic silence." After you make a key point or ask a question, PAUSE. Let the silence work for you. Silence creates tension, and people fill tension by talking. When they talk, they reveal information. When you pause after stating your price, the customer often talks themselves INTO the purchase. The pause is one of the most underrated tools in sales.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says</div>
+                    <p>"Listen to my calls. I'm not perfect, but I pause. When a customer asks me a tough question, I don't rush to fill the air with noise. I take a beat. I think. Then I give them a clear, confident answer. That pause is what makes them trust me. They know I'm actually thinking about THEIR situation, not just running a script."</p>
+                </div>
+
+            </section>
+
+            <!-- CHAPTER 10 -->
+            <section class="chapter" id="ch10">
+                <div class="chapter-label">Chapter 10</div>
+                <h2>Key Concepts & Recommended Reading</h2>
+                <p class="chapter-intro">Everything in this framework is built on proven sales research and psychology. Here are the key sources and recommended reading to deepen your mastery.</p>
+
+                <h3>Essential Books</h3>
+                <p>These 10 books form the foundation of modern sales training. Each provides unique frameworks you can apply to GTD sales immediately.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Author</th>
+                            <th>Key Framework</th>
+                            <th>Application</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Way of the Wolf</strong></td>
+                            <td>Jordan Belfort</td>
+                            <td>Three Tens of Certainty, Tonalities, Deflection Loop</td>
+                            <td>Opening calls, objection handling, closing technique</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Never Split the Difference</strong></td>
+                            <td>Chris Voss</td>
+                            <td>Tactical Empathy, Mirroring, Labeling, Calibrated Questions</td>
+                            <td>Price negotiations, handling tough customers, objections</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The Challenger Sale</strong></td>
+                            <td>Dixon & Adamson</td>
+                            <td>Teach, Tailor, Take Control</td>
+                            <td>Discovery calls, reframing customer thinking</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SPIN Selling</strong></td>
+                            <td>Neil Rackham</td>
+                            <td>Situation, Problem, Implication, Need--Payoff</td>
+                            <td>Discovery process, consultative selling</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objections</strong></td>
+                            <td>Jeb Blount</td>
+                            <td>Root cause diagnosis, reframing framework</td>
+                            <td>Handling price objections, hesitation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fanatical Prospecting</strong></td>
+                            <td>Jeb Blount</td>
+                            <td>30--Day Rule, Pipeline Math, Prospecting Pyramid</td>
+                            <td>Follow--up, pipeline management, activity targets</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GAP Selling</strong></td>
+                            <td>Keenan</td>
+                            <td>Current State > Future State > GAP</td>
+                            <td>Qualifying, showing ROI, value proposition</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pitch Anything</strong></td>
+                            <td>Oren Klaff</td>
+                            <td>Frame Control, Pattern Interrupts</td>
+                            <td>Opening calls, making memorable first impressions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Influence: The Psychology of Persuasion</strong></td>
+                            <td>Robert Cialdini</td>
+                            <td>7 Principles of Influence</td>
+                            <td>Building credibility, social proof, scarcity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$100M Offers</strong></td>
+                            <td>Alex Hormozi</td>
+                            <td>Value Equation, Grand Slam Offers</td>
+                            <td>Bundling products, creating irresistible offers</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How to Use This Framework</h3>
+                <p>This isn't a book to read once. It's a working reference for your daily sales calls. Here's how to implement it:</p>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num">Week 1</div>
+                        <div class="stat-label">Read Ch. 1--3. Focus on Opening Scripts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">Week 2</div>
+                        <div class="stat-label">Read Ch. 4--5. Practice SPIN Questions</div>
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num">Week 3</div>
+                        <div class="stat-label">Read Ch. 6--7. Record & Review Your Calls</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">Week 4</div>
+                        <div class="stat-label">Read Ch. 8--10. Create Your Pipeline</div>
+                    </div>
+                </div>
+
+                <h3>Success Metrics</h3>
+                <p>As you implement this framework, track these metrics:</p>
+                <ul style="margin:16px 0; padding-left:24px; font-size:14px; color:var(--text-secondary);">
+                    <li><strong>Average call length:</strong> Should increase from 3.8 min to 6+ min as you do better discovery</li>
+                    <li><strong>Close rate:</strong> Target is 20%+ of qualified prospects</li>
+                    <li><strong>Average order value:</strong> Cross--sell should increase this by 30%+</li>
+                    <li><strong style="color:var(--red);">Filler word count:</strong> AI tracks every "um," "uh," and "like." Target is near--zero. Pause instead of filling. This is a scored metric on every call.</li>
+                    <li><strong>Customer satisfaction:</strong> Consultative selling increases referrals and repeat business</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Final Thought</div>
+                    <p>Sales is a skill, not a talent. You're not born knowing how to handle objections or build trust over the phone. But you CAN learn it. This framework is your roadmap. The work is up to you.</p>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Sidebar navigation
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.chapter');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Scroll to update active section
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update progress circle
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progress').textContent = Math.round(scrolled) + '%';
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to top button
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Collapsible sections
+        const collapsibleHeaders = document.querySelectorAll('.collapsible-header');
+        collapsibleHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const parent = header.parentElement;
+                parent.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

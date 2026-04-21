@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leizig Brand Guide — Green Thumb Depot</title>
+    <style>
+        :root {
+            --dark-green: #1B5E20;
+            --medium-green: #2E7D32;
+            --bright-green: #43A047;
+            --light-green: #C8E6C9;
+            --pale-green: #F1F8F2;
+            --accent: #F57C00;
+            --accent-dark: #E65100;
+            --light-accent: #FFE0B2;
+            --text: #1a1a1a;
+            --text-secondary: #424242;
+            --text-light: #757575;
+            --border: #E0E0E0;
+            --border-light: #F5F5F5;
+            --blue: #1565C0;
+            --red: #D32F2F;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background:#fafafa; color:var(--text); line-height:1.6;
+        }
+        header {
+            position:fixed; top:0; left:0; right:0; height:var(--header-h);
+            background:#fff; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 40px;
+            z-index:1000; box-shadow:var(--shadow-xs);
+        }
+        header .header-title {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-spacer { flex:1; }
+        .progress-circle {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--pale-green); border:2px solid var(--medium-green);
+            display:flex; align-items:center; justify-content:center;
+            font-size:11px; font-weight:700; color:var(--dark-green);
+        }
+        .sidebar {
+            position:fixed; left:0; top:var(--header-h); width:var(--sidebar-w);
+            height:calc(100vh - var(--header-h)); background:#fff;
+            border-right:1px solid var(--border-light);
+            overflow-y:auto; z-index:100; padding:24px 0;
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+        .nav-label {
+            font-size:10px; font-weight:700; text-transform:uppercase;
+            color:var(--text-light); letter-spacing:1.5px;
+            padding:0 20px; margin-bottom:12px;
+        }
+        .sidebar nav a {
+            display:flex; align-items:center; gap:12px;
+            padding:10px 20px; color:var(--text-secondary);
+            text-decoration:none; font-size:13.5px; font-weight:500;
+            border-left:3px solid transparent;
+            transition: var(--transition); margin:1px 0;
+        }
+        .sidebar nav a:hover {
+            background:rgba(46,125,50,0.06); color:var(--dark-green);
+            border-left-color:rgba(46,125,50,0.3);
+        }
+        .sidebar nav a.active {
+            background:rgba(46,125,50,0.08); color:var(--dark-green);
+            border-left-color:var(--accent); font-weight:600;
+        }
+        .ch-num {
+            display:flex; align-items:center; justify-content:center;
+            width:26px; height:26px; min-width:26px;
+            background:var(--light-green); border-radius:8px;
+            font-size:11px; font-weight:700; color:var(--medium-green);
+            transition: var(--transition);
+        }
+        .sidebar nav a.active .ch-num {
+            background:var(--accent); color:#fff;
+        }
+        .sidebar nav a:hover .ch-num {
+            background:var(--medium-green); color:#fff;
+        }
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: calc(var(--header-h) + 3px);
+            min-height:100vh;
+        }
+        .hero {
+            background: linear-gradient(160deg, #0D3B10 0%, var(--dark-green) 30%, var(--medium-green) 70%, #388E3C 100%);
+            color:#fff; padding:100px 80px 80px; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-200px; right:-100px;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(245,124,0,0.12) 0%, transparent 70%);
+            border-radius:50%; animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content:''; position:absolute; bottom:-150px; left:-50px;
+            width:400px; height:400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); opacity:0.8; }
+            100% { transform: translate(-30px,20px) scale(1.1); opacity:1; }
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-eyebrow {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            letter-spacing:2.5px; color:rgba(255,255,255,0.6);
+            margin-bottom:16px;
+        }
+        .hero h1 {
+            font-size:48px; font-weight:800; margin-bottom:16px;
+            letter-spacing:-1px; line-height:1.1;
+        }
+        .hero .tagline {
+            font-size:20px; font-weight:300; opacity:0.9;
+            margin-bottom:32px; line-height:1.6; max-width:640px;
+        }
+        .hero-stats {
+            display:flex; gap:32px; flex-wrap:wrap; margin-top:32px;
+        }
+        .hero-stat {
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:var(--radius-md); padding:16px 24px;
+            backdrop-filter:blur(8px);
+        }
+        .hero-stat .num { font-size:28px; font-weight:800; display:block; }
+        .hero-stat .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+        .content {
+            max-width:820px; margin:0 auto; padding:48px 60px 100px;
+        }
+        .chapter {
+            padding-top:48px; margin-bottom:32px;
+            padding-bottom:48px; position:relative;
+        }
+        .chapter + .chapter { border-top: 1px solid var(--border-light); }
+        .chapter-label {
+            display:inline-flex; align-items:center; gap:6px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color:#fff; font-size:10px; font-weight:700; padding:4px 14px;
+            border-radius:20px; text-transform:uppercase; letter-spacing:1.5px;
+            margin-bottom:16px; box-shadow: var(--shadow-sm);
+        }
+        .chapter h2 {
+            font-size:34px; font-weight:800; color:var(--dark-green);
+            margin-bottom:8px; letter-spacing:-0.5px; line-height:1.2;
+            position:relative; padding-bottom:16px;
+        }
+        .chapter h2::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:48px; height:3px; border-radius:2px;
+            background: linear-gradient(90deg, var(--accent), rgba(245,124,0,0.2));
+        }
+        .chapter h3 {
+            font-size:22px; font-weight:700; color:var(--text);
+            margin:40px 0 16px; padding-top:24px;
+        }
+        .chapter h3:first-of-type { padding-top:0; }
+        .chapter h4 {
+            font-size:17px; font-weight:700; color:var(--text-secondary);
+            margin:28px 0 10px;
+        }
+        .chapter-intro {
+            font-size:16px; color:var(--text-secondary); margin-bottom:32px;
+            padding-bottom:24px; border-bottom:2px solid var(--light-green);
+            line-height:1.8;
+        }
+        p { margin-bottom:16px; font-size:15px; line-height:1.85; }
+        .callout {
+            border-radius:var(--radius-md); padding:24px 28px;
+            margin:28px 0; position:relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .callout:hover { box-shadow: var(--shadow-md); transform:translateY(-1px); }
+        .callout-title {
+            font-size:11px; font-weight:700; text-transform:uppercase;
+            letter-spacing:1.2px; margin-bottom:10px; display:flex;
+            align-items:center; gap:8px;
+        }
+        .callout p:last-child { margin-bottom:0; }
+        .callout-elliott {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-left:4px solid var(--medium-green);
+            border:1px solid rgba(46,125,50,0.15);
+            border-left:4px solid var(--medium-green);
+        }
+        .callout-elliott .callout-title { color:var(--dark-green); }
+        .callout-elliott em { color:var(--dark-green); font-style:italic; }
+        .callout-script {
+            background:#fff; border:1px solid rgba(27,94,32,0.12);
+            border-top:3px solid var(--dark-green);
+        }
+        .callout-script .callout-title { color:var(--dark-green); }
+        .callout-tip {
+            background: linear-gradient(135deg, var(--light-accent) 0%, #FFF8F0 100%);
+            border:1px solid rgba(245,124,0,0.15);
+            border-left:4px solid var(--accent);
+        }
+        .callout-tip .callout-title { color:var(--accent-dark); }
+        .callout-warning {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F5 100%);
+            border:1px solid rgba(211,47,47,0.12);
+            border-left:4px solid var(--red);
+        }
+        .callout-warning .callout-title { color:#C62828; }
+        .callout-data {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.12);
+            border-left:4px solid var(--blue);
+        }
+        .callout-data .callout-title { color:#0D47A1; }
+        .stat-row { display:flex; gap:16px; margin:28px 0; flex-wrap:wrap; }
+        .stat-card {
+            flex:1; min-width:140px; background:#fff;
+            border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition: var(--transition); position:relative; overflow:hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+        }
+        .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .stat-card .stat-num {
+            font-size:36px; font-weight:800; color:var(--dark-green);
+            letter-spacing:-1px; line-height:1;
+        }
+        .stat-card .stat-label {
+            font-size:11px; color:var(--text-light); margin-top:8px;
+            text-transform:uppercase; letter-spacing:0.8px; font-weight:600;
+        }
+        table {
+            width:100%; border-collapse:separate; border-spacing:0;
+            margin:24px 0; font-size:14px;
+            border-radius:var(--radius-md); overflow:hidden;
+            box-shadow: var(--shadow-sm); border:1px solid var(--border-light);
+        }
+        thead { background: linear-gradient(135deg, var(--dark-green), var(--medium-green)); }
+        th {
+            padding:14px 18px; text-align:left; font-weight:600;
+            font-size:12px; color:#fff; text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+        td {
+            padding:12px 18px; border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        tbody tr { transition: var(--transition); background:#fff; }
+        tbody tr:nth-child(even) { background:var(--pale-green); }
+        tbody tr:hover { background:rgba(46,125,50,0.06); }
+        tbody tr:last-child td { border-bottom:none; }
+        .collapsible {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); margin:16px 0;
+            overflow:hidden; box-shadow:var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .collapsible:hover { box-shadow:var(--shadow-sm); }
+        .collapsible-header {
+            padding:16px 24px; cursor:pointer; font-weight:600; font-size:15px;
+            display:flex; justify-content:space-between; align-items:center;
+            background:#fff; user-select:none; transition:var(--transition);
+            color:var(--text);
+        }
+        .collapsible-header:hover {
+            background:var(--pale-green); color:var(--dark-green);
+        }
+        .collapsible-header .arrow {
+            display:flex; align-items:center; justify-content:center;
+            width:28px; height:28px; border:1px solid var(--border);
+            border-radius:var(--radius-sm); font-size:11px;
+            transition:var(--transition); color:var(--text-light);
+            flex-shrink:0;
+        }
+        .collapsible.open .arrow {
+            transform:rotate(90deg); background:var(--dark-green);
+            color:#fff; border-color:var(--dark-green);
+        }
+        .collapsible-body {
+            padding:0 24px 24px; display:none;
+            border-top:1px solid var(--border-light);
+            padding-top:20px;
+        }
+        .collapsible.open .collapsible-body { display:block; }
+        .checklist { list-style:none; padding:0; margin:20px 0; }
+        .checklist li {
+            padding:10px 0 10px 36px; position:relative; font-size:14px;
+            border-bottom:1px solid var(--border-light); color:var(--text-secondary);
+        }
+        .checklist li::before {
+            content:""; position:absolute; left:4px; top:12px;
+            width:18px; height:18px; border:2px solid var(--medium-green);
+            border-radius:4px;
+        }
+        .back-to-top {
+            position:fixed; bottom:32px; right:32px;
+            width:48px; height:48px; background:var(--dark-green);
+            color:#fff; border:none; border-radius:50%; font-size:18px;
+            cursor:pointer; opacity:0; visibility:hidden;
+            transition:var(--transition); box-shadow:var(--shadow-lg);
+        }
+        .back-to-top:hover { background:var(--medium-green); transform:translateY(-3px); }
+        .back-to-top.show { opacity:1; visibility:visible; }
+        .verified-banner {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.2);
+            border-left:4px solid var(--blue);
+            border-radius:var(--radius-md);
+            padding:14px 22px; margin:24px 0 0;
+            font-size:13px; color:#0D47A1; font-weight:500;
+        }
+        .verified-banner strong { color:#0D47A1; }
+        ul.bullets { margin:12px 0 16px; padding-left:24px; font-size:14.5px; color:var(--text-secondary); line-height:1.75; }
+        ul.bullets li { margin:6px 0; }
+        ul.bullets li::marker { color:var(--accent); }
+        .crosssell-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+        .crosssell-card {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:20px;
+            box-shadow:var(--shadow-sm); transition:var(--transition);
+            position:relative; overflow:hidden;
+        }
+        .crosssell-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--medium-green), var(--bright-green));
+        }
+        .crosssell-card h5 {
+            font-size:15px; color:var(--dark-green); margin-bottom:12px; font-weight:700;
+        }
+        .crosssell-card ul { margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary); }
+        .crosssell-card li { margin:6px 0; line-height:1.6; }
+        .crosssell-card li::marker { color:var(--accent); }
+        @media (max-width:1200px) {
+            .sidebar { width:240px; }
+            .main { margin-left:240px; }
+            .content { padding:48px 40px 100px; }
+        }
+        @media (max-width:768px) {
+            .sidebar { width:200px; }
+            .main { margin-left:200px; }
+            header { padding:0 20px; }
+            .hero { padding:60px 30px 40px; }
+            .hero h1 { font-size:36px; }
+            .content { padding:32px 24px 80px; }
+            .chapter h2 { font-size:28px; }
+            .crosssell-grid { grid-template-columns:1fr; }
+            .stat-row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">Leizig Brand Guide</div>
+        <div class="header-spacer"></div>
+        <div class="progress-circle">
+            <span id="progress">0%</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="nav-label">Chapters</div>
+        <nav id="sidebar-nav">
+            <a href="#ch1" class="sidebar-link active"><span class="ch-num">1</span> Intro to Leizig</a>
+            <a href="#ch2" class="sidebar-link"><span class="ch-num">2</span> Why Leizig?</a>
+            <a href="#ch3" class="sidebar-link"><span class="ch-num">3</span> The Lineup</a>
+            <a href="#ch4" class="sidebar-link"><span class="ch-num">4</span> LG195 Small</a>
+            <a href="#ch5" class="sidebar-link"><span class="ch-num">5</span> LG228 / LG335</a>
+            <a href="#ch6" class="sidebar-link"><span class="ch-num">6</span> LG508 Large</a>
+            <a href="#ch7" class="sidebar-link"><span class="ch-num">7</span> LG880 Flagship</a>
+            <a href="#ch8" class="sidebar-link"><span class="ch-num">8</span> R32 Platform</a>
+            <a href="#ch9" class="sidebar-link"><span class="ch-num">9</span> DIN / ETL / RS485</a>
+            <a href="#ch10" class="sidebar-link"><span class="ch-num">10</span> Sizing &amp; Install</a>
+            <a href="#ch11" class="sidebar-link"><span class="ch-num">11</span> Selling Leizig</a>
+            <a href="#ch12" class="sidebar-link"><span class="ch-num">12</span> 3A Reframing</a>
+            <a href="#ch13" class="sidebar-link"><span class="ch-num">13</span> FAQ</a>
+            <a href="#ch14" class="sidebar-link"><span class="ch-num">14</span> Quick Reference</a>
+            <a href="#ch15" class="sidebar-link"><span class="ch-num">15</span> Gap Report</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Green Thumb Depot</div>
+                <h1>Leizig Brand Guide</h1>
+                <p class="tagline">GTD's preferred price-competitive climate-control line &mdash; industrial-heritage engineering, R32 platform, direct China supply relationship.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="num">5 SKUs</span>
+                        <span class="label">Carried (195&ndash;880 PPD)</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">R32</span>
+                        <span class="label">Refrigerant Platform</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">DIN 31001</span>
+                        <span class="label">Certified</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">2026-04-21</span>
+                        <span class="label">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="content">
+
+            <div class="verified-banner">
+                <strong>Verified as of 2026-04-21</strong> from leizigclimate.com Catalog 202601, Warranty_leizig2025.pdf, and Intertek ATM 240613029GZU-001. GTD pricing from greenthumbdepot.com. No reseller-derived specs. See the <a href="#ch15" style="color:#0D47A1; text-decoration:underline;">Gap Report</a> (Ch 15) for capacity-label conflicts, documentation gaps, and Elliott sales claims that are not substantiated by the manufacturer.
+            </div>
+
+
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="ch1">
+                <div class="chapter-label">Chapter 1</div>
+                <h2>Introduction to Leizig</h2>
+                <p class="chapter-intro">Leizig is a Chinese-Australian industrial thermal-management OEM that has been engineering enclosure climate control since 1990. The horticultural dehumidifier line GTD carries is a relatively new expansion of a much older business &mdash; and understanding that heritage is the key to selling it with confidence.</p>
+
+                <h3>Who Makes Leizig</h3>
+                <p>The manufacturer of record (per the Intertek ETL Authorization to Mark, 240613029GZU-001, issued 8&nbsp;Nov&nbsp;2024) is <strong>Guangzhou Leizig Electro Mechanical Co., Ltd.</strong> &mdash; located in the Leizig Industrial Park, Baiyun District, Guangzhou, Guangdong Province, China. The corporate umbrella that signs the 2025 warranty document is <strong>Leizig Technologies Group</strong>. The North-American-facing trade name is <strong>Leizig Climate</strong> (leizigclimate.com).</p>
+
+                <p>Leizig's own Catalog&nbsp;202601 ("Development" timeline) states the company was founded in <strong>1990 in Sydney, Australia</strong>. The Guangzhou industrial park and the first 7000W water-to-air heat exchanger launched in <strong>2008</strong>. The horticultural-dehumidifier line we sell today is the product of a <strong>2023 redesign</strong> &mdash; per the catalog timeline, Leizig "unveiled a second-generation dehumidifier: completely redesigned structure, improved energy efficiency, significantly enhanced performance &mdash; delivering up to 880 pints of dehumidification per unit."</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Corporate Timeline &mdash; What the Catalog Actually Says</div>
+                    <p><strong>1990:</strong> Founded in Sydney, Australia. Core business: enclosure climate control for industrial electrical cabinets.</p>
+                    <p><strong>2003:</strong> Launched first ultra-thin cabinet environmental-control unit.</p>
+                    <p><strong>2008:</strong> Leizig Industrial Park established in Guangzhou; 7000W water-to-air heat exchanger launched.</p>
+                    <p><strong>2011:</strong> Fifth-generation pellet refrigeration system.</p>
+                    <p><strong>2022:</strong> Thermal-management expansion into vertical farming, food &amp; beverage, automotive, and battery energy storage.</p>
+                    <p><strong>2023:</strong> Second-generation dehumidifier redesign &mdash; the LG-series we sell today.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Leizig's Heritage</div>
+                    <p><em>"The brand is called Leizig, l e I z I g. You may have heard of it. They've been around in China for, like, thirty years, and they've done a lot of very technical climate control for tech companies like Tesla and whatnot."</em></p>
+                    <p style="font-size:12px;color:#666;margin-top:8px;"><em>Note: Elliott's call transcripts render "Leizig" as "LASIK" due to a speech-to-text error. Quotes corrected inline.</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);"><strong>Source-honest note:</strong> Elliott's directional framing is right &mdash; Leizig is a 30+ year industrial-engineering company &mdash; but the specifics are slightly imprecise. The catalog is explicit: founding was <strong>1990 in Sydney</strong>, with the <strong>Guangzhou industrial park opening in 2008</strong>. That's ~18&nbsp;years of China operations and ~35&nbsp;years of overall corporate history, not "30&nbsp;years in China." Elliott cites tech-sector clients like Tesla; Leizig does not publicly list customer names on leizigclimate.com or in Catalog 202601. Take the Tesla reference as directional (tech-grade engineering heritage), not a citable fact. If a customer asks "do you have proof of the Tesla relationship?" &mdash; the honest answer is "Elliott has relationships with the Leizig team in China and has heard that from them; it's not something Leizig publishes publicly. The published evidence of engineering caliber is their Intertek ETL listing and DIN 31001 compliance, which we'll cover."</p>
+                </div>
+
+                <h3>Industrial Heritage vs. Horticultural Expansion</h3>
+                <p>Leizig's original business &mdash; and still its largest &mdash; is <strong>enclosure climate control</strong>: dehumidifiers, coolers, heat exchangers, and ventilation systems that protect industrial electrical cabinets from heat and moisture failure. If you visit leizig.com/en, the product categories are "Enclosure Cooler," "Heat Exchanger," "Enclosure Ventilation," and "Dehumidifier System" under the umbrella "Enclosure Climate Technologies." This is the <em>original</em> Leizig.</p>
+                <p>The LG-series horticultural dehumidifiers (LG195, LG228, LG335, LG508, LG880) are the newest branch of that tree. They leverage the same industrial-cabinet engineering foundation &mdash; the same galvanized-steel housings, the same DIN 31001 safety framework, the same RS485 MODBUS communication stack &mdash; but scaled up for cultivation-room air volumes. This matters for selling: <strong>Leizig is not a born-in-cannabis startup</strong>. It's a 35-year industrial OEM that decided the cultivation market needed its kind of engineering.</p>
+
+                <h3>Why GTD Carries Leizig</h3>
+                <p>Leizig is <strong>GTD's preferred climate-control line when price is the primary lever</strong>. That phrasing is deliberate and source-honest. Anden is the cultivation specialist with the patented VLGR and the 5-year-all-parts warranty. Quest is the market-dominant brand with the published 75&deg;F/50%RH derating curves. Leizig is the <strong>engineering-legitimate, price-competitive third option</strong> &mdash; and in 2026, it's the brand GTD steers customers to when their budget can't absorb Quest or Anden pricing at the same capacity class.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The GTD-Leizig Relationship</div>
+                    <p><em>"We have a really good relationship with Leizig, and they're trying to get more market share in The US."</em></p>
+                    <p style="margin-top:12px;"><em>"I speak pretty much daily with the folks in China just to get updates on different deals and different technical information and whatnot."</em></p>
+                    <p style="margin-top:12px;"><em>"They give us very good deals because we place a lot of [orders], and we definitely basically take the deals that we get and we pass them right on to the customer."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is the channel advantage &mdash; and it's real. GTD's direct line to Guangzhou means pricing that most distributors can't match. Channel that when a customer says "I can get a Quest cheaper elsewhere" &mdash; Elliott will chase the deal; for Leizig, we're typically already below what competitors can price it at.</p>
+                </div>
+
+                <h3>How This Guide Is Organized</h3>
+                <p>This is the third sibling guide in GTD's climate-control series, joining the Anden and Quest guides. Everything in the <strong>GTD Master Sales Framework v2</strong> &mdash; Three Tens, SPIN, Challenger, Gap Selling, Voss, 3A Reframing, Klaff frame control, Hormozi Value Equation, Blount cadence &mdash; applies here verbatim. This document layers the <em>product-specific</em> knowledge on top: manufacturer specs, R32 platform positioning, DIN&nbsp;31001 and ETL credentials, the price-advantage talk track, and objection reframes built on the Cautions file.</p>
+                <p>If you haven't read the Master Sales Framework yet, read it first. This guide assumes you know what "acknowledge, associate, ask" means, what "calibrated question" means, and what the Three Tens scorecard is.</p>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-label">Chapter 2</div>
+                <h2>Why Leizig? The Price + Service + Engineering Triple</h2>
+                <p class="chapter-intro">Leizig's sales story has three legs, each one legitimate and each one supported by either the catalog, the warranty document, or Elliott's direct channel experience. Understand all three, and you can sell Leizig without ever putting down Quest or Anden.</p>
+
+                <h3>Leg 1 &mdash; Price Advantage</h3>
+                <p>Leizig is priced below Quest and Anden at comparable capacity classes, and it is priced below those competitors by a margin that typically <em>cannot be closed</em> through distributor haggling &mdash; because GTD buys direct from China and passes the channel savings through, instead of layering distributor margin on top.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Real Price Deltas (Published MSRP)</div>
+                    <p><strong>Medium commercial (~230 PPD class):</strong> Leizig LG228 at $3,143.33 vs. Quest 225 at $3,799.95 &mdash; <strong>$656.62 savings (17% lower)</strong>.</p>
+                    <p><strong>Large commercial (~330 PPD class):</strong> Leizig LG335 at $3,531.00 vs. Quest 335 at $5,799.95 &mdash; <strong>$2,268.95 savings (39% lower)</strong>.</p>
+                    <p><strong>Large commercial (~500 PPD class):</strong> Leizig LG508 at $5,885.00 vs. Quest 506 at $8,829.95 &mdash; <strong>$2,944.95 savings (33% lower)</strong>.</p>
+                    <p><strong>Flagship (~880 PPD class):</strong> Leizig LG880 at $10,331.00 vs. Quest 876 at $14,599.95 &mdash; <strong>$4,268.95 savings (29% lower)</strong>.</p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">Quest MSRPs per Quest guide pricing (greenthumbdepot.com, verified 2026-04-21). Leizig MSRPs per Leizig Catalog 202601 / greenthumbdepot.com.</p>
+                    <p style="margin-top:12px;"><strong>Capacity-class caveat:</strong> The comparisons above are at nominal AHAM-ish ratings. Leizig capacity curves are based on Leizig's own test protocol (see catalog Performance Curve Charts), while Quest publishes both 80&deg;F/60%RH and 75&deg;F/50%RH numbers. Always size to the customer's actual room conditions, not to the headline PPD number.</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <!-- Source-verified against elliott_calls_transcripts.txt line 1764-1766; verbatim with disfluencies cleaned. -->
+                    <div class="callout-title">Elliott Says &mdash; The Price-Pass-Through Mechanic</div>
+                    <p><em>"Usually we cannot get cheaper. I mean, I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can get some sources that maybe are able to get that. And then I'll also check with China and see if they can get me a special deal for you."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is the honest price-match script. On Quest/Anden, GTD is often at or below market but can't move much below. On Leizig, Elliott can often find <em>additional</em> room by going direct to the factory &mdash; especially on large orders (LG508+ quantities, multi-room builds). Use this as a tell-back: "My understanding is that on Leizig specifically, Elliott has room to negotiate direct with the factory on larger orders &mdash; that's not typically true with Quest or Anden."</p>
+                </div>
+
+                <h3>Leg 2 &mdash; Service Hunger (The Madison/Thermostor Gap)</h3>
+                <p>In November&nbsp;2017, Madison Industries acquired Therma-Stor (Quest). In May&nbsp;2025, Madison acquired Research Products Corporation (Anden). Both dates per Quest and Anden guide source audits (Quest _catalog.md, Anden _catalog.md). Both brands now sit under the same parent. The engineering is still strong &mdash; but the field experience, per Elliott, is that post-acquisition service has slowed down. Warranty claims are harder to get through. Parts take longer. Tech support is less responsive.</p>
+                <p>Leizig, as an independent Chinese manufacturer actively trying to grow US market share, is in the opposite posture. They are <em>hungry for deals and hungry for happy customers</em>. That's not marketing spin &mdash; it's the commercial reality of a manufacturer competing against entrenched incumbents.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Service-Hunger Pitch (VERBATIM)</div>
+                    <p><em>"Quest and Anden are both under Thermostor now... service has kinda dropped off... hard to get ahold of them, harder to get things serviced."</em></p>
+                    <p style="margin-top:12px;"><em>"Because they're trying to get more market share and they know that Quest and Anden are kinda dropping the ball on that end of the business right now, they're very giving on the tech support... for larger orders, they can send people out to do on-site repairs if needed, you know, in the first year, and maybe even a maintenance or something, you know, free on the house."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is the single most important callout in this guide. <strong>Onsite tech support for larger orders. Free year-one maintenance. Direct Elliott-to-China escalation path.</strong> That is a service tier that very few distributors offer on <em>any</em> brand, let alone at Leizig's price point. When a customer pushes back on "it's a Chinese brand, what if something breaks" &mdash; <em>this</em> is the answer.</p>
+                </div>
+
+                <h3>Leg 3 &mdash; Engineering Legitimacy</h3>
+                <p>The reason Leg 1 and Leg 2 land without collapsing is that Leizig's engineering credentials are real. This is not a white-label OEM buying generic Chinese dehumidifier platforms and slapping a label on them. Leizig engineers and builds at their own Guangzhou industrial park, under their own safety framework, to their own thermal-management heritage.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Leizig's Engineering Credentials (Manufacturer-Published)</div>
+                    <p><strong>DIN 31001 Safety Compliance:</strong> European industrial-safety framework (general principles for minimizing risk in technical products). Appears on every LG-series catalog page under "Safety Parameters." Uncommon on horticultural-dehumidifier spec sheets &mdash; reflects Leizig's industrial-cabinet heritage.</p>
+                    <p><strong>Intertek ETL Listing (ATM 240613029GZU-001):</strong> LG228, LG335, LG508, LG880 tested to UL&nbsp;60335-1 / UL&nbsp;60335-2-40 and CSA C22.2 #60335-1 / #60335-2-40. Issued 8&nbsp;Nov&nbsp;2024. <em>See <a href="#ch15">Ch&nbsp;15</a> re: LG195 scope.</em></p>
+                    <p><strong>R32 Refrigerant Platform:</strong> All 5 LG-series units run R32 (GWP ~675). Leizig skipped the R454B intermediate blend that Quest and Anden are in the middle of transitioning to, and went directly to R32 &mdash; aligning with Asia-Pacific and European regulatory direction. See <a href="#ch8">Ch&nbsp;8</a>.</p>
+                    <p><strong>RS485 MODBUS + Remote Dry Contact (Standard):</strong> Native controller integration on <em>every</em> LG-series unit. TrolMaster, Growlink, Argus, Link4 &mdash; anything that speaks MODBUS plugs in without an adapter. See <a href="#ch9">Ch&nbsp;9</a>.</p>
+                    <p><strong>IP23 Protection:</strong> All units rated for protection against solid objects &gt;12.5mm and water spray up to 60&deg; from vertical. Catalog standard.</p>
+                    <p><strong>Galvanized-steel housings, RAL 7035 / RAL 1033:</strong> Industrial-grade finishes; stainless-steel housing available as a factory option. Custom colors on request &mdash; a tell that Leizig's core customers spec their own facility finish.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Three-Leg Pitch in One Sentence</div>
+                    <p>If a customer asks "why Leizig?" and you have thirty seconds, here it is: <em>"Leizig is a thirty-five-year industrial thermal-management manufacturer &mdash; DIN&nbsp;31001 certified, Intertek ETL listed, running the R32 refrigerant platform that's standard in Europe and Asia. GTD buys direct from their Guangzhou factory, so our pricing lands about thirty percent below Quest and Anden at equivalent capacity. And because Leizig is actively growing US market share, their tech support is more responsive than the Thermostor-owned brands right now &mdash; onsite service for larger orders, free first-year maintenance. Price, service, and engineering &mdash; all three legs are real."</em></p>
+                </div>
+
+                <h3>What Leizig Is Not</h3>
+                <p>Source honesty cuts both ways. Leizig is not a direct substitute for Quest or Anden across every dimension &mdash; and if you sell it that way, you'll get caught. Here's what Leizig does <em>not</em> have, at the time of this writing:</p>
+                <ul class="bullets">
+                    <li><strong>Published MCA / MOP / recommended breaker sizing per SKU</strong> &mdash; Quest and Anden publish these. Leizig does not. Electricians sizing circuits have to calculate from current draw + NEC factors. See <a href="#ch10">Ch&nbsp;10</a>.</li>
+                    <li><strong>Named compressor brand or compressor type</strong> &mdash; the catalog does not say "Copeland scroll" or "Daikin rotary." <em>[Not found in source.]</em></li>
+                    <li><strong>Published 75&deg;F/50%RH derating numbers</strong> in a structured comparison table &mdash; Quest publishes these in their spec sheets explicitly; Leizig publishes a full Performance Curve Chart (9 RH columns, 8 temperature rows) instead. The data is there, just in a different format.</li>
+                    <li><strong>A North-American brand recognition curve that matches Quest</strong> &mdash; most cultivators know the Quest logo. Far fewer know Leizig. That's the primary objection we handle in Ch&nbsp;12.</li>
+                    <li><strong>Variable-frequency-drive (VFD) compressor &mdash; documentation mismatch</strong> &mdash; Elliott positions the newer-generation LG-series compressors as VFD-equipped in multiple sales calls, but <em>Catalog 202601's Technical Parameters rows do not explicitly document VFD</em>. The likely explanation is the catalog hasn't yet caught up with Leizig's 2023 second-generation redesign. <strong>Rep action:</strong> don't default to either "yes VFD" OR "no VFD" &mdash; route VFD questions to Elliott to confirm the specific SKU revision. See <a href="#ch12">Ch&nbsp;12</a>.</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Leizig's Positioning vs. Quest and Anden</div>
+                    <p><strong>Anden still wins on:</strong> VLGR at the 700-PPD single-phase class, 5-year-all-parts-including-refrigeration warranty, AHAM DH-1 rating methodology, domestic (Madison, WI) manufacture. <em>(Anden claims per Anden guide source audit &mdash; Anden _catalog.md.)</em></p>
+                    <p><strong>Quest still wins on:</strong> Published 75&deg;F/50%RH derating curves in explicit table format, M-CoRR multi-coil refrigeration architecture, published MCA/MOP values, strongest NA brand recognition.</p>
+                    <p><strong>Leizig wins on:</strong> Price (typically 20&ndash;35% below comparable Quest/Anden), R32 platform direct (vs. R454B transition), RS485 MODBUS standard on every unit, DIN&nbsp;31001 industrial-safety heritage, GTD's direct-factory service escalation.</p>
+                    <p style="margin-top:10px;">The pitch is not "Leizig is better." The pitch is "Leizig is the right fit when price is the primary lever and you still want engineering you can trust."</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Elliott Pool &mdash; When To Loop Him In Early</div>
+                    <p><strong>Green Thumb Depot &mdash; Leizig Channel Lead.</strong> Phone: <strong>619-514-3793</strong>. Email: <strong>Elliott@GreenThumbDepot.com</strong>.</p>
+                    <p style="margin-top:8px;">Early-loop triggers (don't quote alone): any <strong>LG508 or LG880 commercial quote</strong>, any <strong>price-match inquiry</strong> (factory-direct flex lives here, not at rep desks), any customer citing a <strong>VFD Leizig unit</strong> (the catalog doesn't document VFD &mdash; Elliott verifies), any <strong>LG195 ETL-scope question</strong>. Full escalation list in <a href="#ch14">Ch&nbsp;14</a>.</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 3 -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-label">Chapter 3</div>
+                <h2>Understanding the Lineup</h2>
+                <p class="chapter-intro">Five SKUs, three chassis sizes, four voltage classes, one refrigerant platform. Leizig's lineup is simpler than Anden's or Quest's &mdash; but the capacity-label conflicts and voltage flexibility hide details you need to know before quoting.</p>
+
+                <h3>Master SKU Table &mdash; Manufacturer Values</h3>
+                <p>All five Leizig products GTD carries, specs verified from Catalog 202601. <strong>Where the catalog and GTD listings differ, catalog values are authoritative</strong> &mdash; surface any delta with the customer before quoting.</p>
+                <p><strong>Scope note:</strong> GTD stocks the standard LG195/228/335/508/880 only &mdash; the temperature-controlled LG195C&ndash;LG880C variants are out of scope for this guide.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Factory ID</th>
+                            <th>Capacity (catalog)</th>
+                            <th>Voltage / Phase</th>
+                            <th>Power</th>
+                            <th>CFM</th>
+                            <th>Weight</th>
+                            <th>GTD Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>LG195</strong></td><td>31000020</td><td>195 PPD</td><td>110&ndash;240V / 1PH</td><td>1160W</td><td>600</td><td>176 lb</td><td>$2,836.67</td></tr>
+                        <tr><td><strong>LG228</strong></td><td>31000024</td><td><strong>230 PPD</strong> *</td><td>208&ndash;277V / 1N</td><td>1450W</td><td>850</td><td>210 lb</td><td>$3,143.33</td></tr>
+                        <tr><td><strong>LG335</strong></td><td>31000025</td><td><strong>330 PPD</strong> *</td><td>208&ndash;277V / 1N</td><td>2020W</td><td>950</td><td>217 lb</td><td>$3,531.00</td></tr>
+                        <tr><td><strong>LG508</strong></td><td>31000034</td><td>508 PPD</td><td>208&ndash;277V / 1N</td><td>3100W</td><td>1500</td><td>350 lb</td><td>$5,885.00</td></tr>
+                        <tr><td><strong>LG880</strong></td><td>31000056</td><td>880 PPD</td><td>380&ndash;480V / 3PH</td><td>5560W</td><td>2500</td><td>400 lb</td><td>$10,331.00</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--text-light); margin-top:-8px;">* <strong>Capacity label conflict:</strong> GTD lists LG228 as "228 Pints/Day" and LG335 as "335 Pints/Day." Leizig Catalog 202601 Technical Parameters rows say <strong>230</strong> and <strong>330</strong> respectively. Use the manufacturer values in spec-precision contexts (sizing math, RH calculations). Use GTD's "228"/"335" only when quoting the SKU name as listed. See <a href="#ch15">Ch&nbsp;15</a>.</p>
+
+                <h3>Variant Naming Convention</h3>
+                <p>Leizig's naming is literal: <strong>"LG" + number = pints/day at nominal rating</strong>. No suffix means the standard dehumidifier (no integrated temperature control). Voltage is <em>not</em> encoded in the model name &mdash; LG228 at 208&ndash;277V single-phase and LG880 at 380&ndash;480V three-phase share the "LG" prefix and numeric convention, but you only know the voltage class by reading the spec sheet.</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Convention</th><th>Meaning</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>LG + number</strong></td><td>Standard Dehumidifier; numeric = nominal PPD rating</td><td>LG195 = 195 PPD; LG880 = 880 PPD</td></tr>
+                        <tr><td><strong>"C" suffix</strong> (not GTD-carried)</td><td>Temperature-Controlled Dehumidifier (LG-C1 series) &mdash; simultaneous cooling/heating alongside dehumidification; longer chassis</td><td>LG195C, LG508C</td></tr>
+                        <tr><td><strong>Voltage</strong></td><td>Encoded in the spec sheet only, NOT in the SKU name. Check before quoting.</td><td>LG228 = 208&ndash;277V; LG880 = 480V 3PH</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; The Capacity-Number-Is-Not-Voltage Trap</div>
+                    <p>In Quest and Anden, a "V3" suffix tells you the voltage. In Leizig, nothing does. Two rooms with the same headline capacity requirement can land on two different Leizig SKUs depending on facility electrical &mdash; and if you miss this, you'll quote a 480V 3PH LG880 into a facility with only single-phase service (or vice versa). <strong>Always confirm voltage and phase in discovery before you quote a Leizig SKU.</strong></p>
+                </div>
+
+                <h3>Chassis Sharing &mdash; Three Physical Platforms</h3>
+                <p>The five SKUs are built on three shared chassis. This matters for install planning (mounting footprint is identical within a chassis group) and for service (same filter, same drain, same hardware).</p>
+
+                <div class="stat-row">
+                    <div class="stat-card">
+                        <div class="stat-num">3</div>
+                        <div class="stat-label">Small/Medium (LG195, LG228, LG335) &mdash; 32.9" &times; 24.4" &times; 23.8"</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">2</div>
+                        <div class="stat-label">Large/Flagship (LG508, LG880) &mdash; 44.8" &times; 28.3" &times; 29.1"</div>
+                    </div>
+                </div>
+
+                <p><strong>Small/Medium chassis</strong> (LG195, LG228, LG335): same 32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime; footprint. Same MERV-11/13 filter (21.8&Prime; &times; 21.8&Prime;). Same 3/4&Prime; threaded NPT drain. Differences are in the refrigeration circuit capacity and the voltage class. Weight climbs from 176&nbsp;lb (LG195) to 217&nbsp;lb (LG335) as the compressor grows.</p>
+
+                <p><strong>Large/Flagship chassis</strong> (LG508, LG880): same 44.8&Prime; &times; 28.3&Prime; &times; 29.1&Prime; footprint. Same MERV-11/13 filter (31.8&Prime;). Same drain and duct kit. Primary differences: LG880 is 3-phase and ~50&nbsp;lb heavier (400 vs 350&nbsp;lb) and moves 2500&nbsp;CFM vs 1500&nbsp;CFM on the LG508 &mdash; the larger blower and 3-phase compressor account for the delta.</p>
+
+                <h3>The Four Voltage Classes</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Voltage Class</th><th>SKU(s)</th><th>Typical Facility</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>110&ndash;240V 1PH</td><td>LG195 only</td><td>Residential 120V or light-commercial 240V &mdash; the only Leizig unit that runs on a standard 120V outlet</td></tr>
+                        <tr><td>208&ndash;277V 1N</td><td>LG228, LG335, LG508</td><td>Commercial single-phase &mdash; matches any 208V, 230V, or 277V circuit without transformer</td></tr>
+                        <tr><td>380&ndash;480V 3PH</td><td>LG880 only</td><td>Industrial three-phase &mdash; warehouse cultivation wired for 480V 3&phi; power</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The 208&ndash;277V Flexibility Is a Real Advantage</div>
+                    <p>LG228, LG335, and LG508 accept any voltage in the 208&ndash;277V single-phase range on the same SKU. No transformer, no re-order. A facility with 208V panels can install the exact same unit as a facility with 277V panels, and the current draw auto-adjusts (e.g., LG335 = 8.8&nbsp;A @ 240V, 7.7&nbsp;A @ 277V). That's genuinely useful for multi-site cultivation groups standardizing equipment across locations with different electrical services.</p>
+                </div>
+
+                <h3>Accessories &mdash; What Ships, What You Add</h3>
+                <p>Leizig accessories are cataloged separately. Know these part numbers:</p>
+                <ul class="bullets">
+                    <li><strong>DK3</strong> (ID 31800047) &mdash; Drain Kit for LG195/228/335 chassis (small)</li>
+                    <li><strong>DK4</strong> (ID 31800020) &mdash; Drain Kit for LG508/880 chassis (large)</li>
+                    <li><strong>FT311</strong> (ID 31800043) &mdash; Superior Filtration MERV-11 (small chassis)</li>
+                    <li><strong>FT313</strong> (ID 31800034) &mdash; Superior Filtration MERV-13 (small chassis)</li>
+                    <li><strong>FT411</strong> (ID 31800044) &mdash; Superior Filtration MERV-11 (large chassis)</li>
+                    <li><strong>FT413</strong> (ID 31800035) &mdash; Superior Filtration MERV-13 (large chassis)</li>
+                </ul>
+
+                <h3>What's NOT in GTD's Leizig Lineup</h3>
+                <p>Leizig's manufacturer catalog is larger than the five SKUs GTD carries. For context (and so you don't promise something we don't stock):</p>
+                <ul class="bullets">
+                    <li><strong>LG70, LG100, LG150</strong> &mdash; smaller industrial-cabinet dehumidifiers (75&ndash;150 PPD), original "enclosure climate control" heritage. Not in GTD channel.</li>
+                    <li><strong>LG195C, LG228C, LG335C, LG508C, LG880C</strong> (LG-C1 series) &mdash; temperature-controlled dehumidifiers (simultaneous cooling/heating). Longer chassis. Different use case. Not in GTD channel. If a customer needs integrated climate control, route to Elliott &mdash; it's a different conversation.</li>
+                </ul>
+            </section>
+
+
+            <!-- CHAPTER 4 -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-label">Chapter 4</div>
+                <h2>Small Commercial &mdash; LG195</h2>
+                <p class="chapter-intro">195 PPD at 110&ndash;240V single-phase. The only LG-series SKU that runs on a standard 120V outlet. Broadest voltage flexibility in the lineup, highest operating-temperature-range tolerance, 7.0&nbsp;pints/kWh efficiency &mdash; the best-in-class efficiency number of the entire Leizig line.</p>
+
+                <h3>LG195 &mdash; The Entry Point &mdash; $2,836.67</h3>
+                <p>The LG195 is the lineup's entry tier: 195 pints/day nominal capacity, 32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime; chassis, 176&nbsp;lb. Factory ID 31000020. The positioning target is a small commercial grow, a single multi-room dry/cure operation, or a hobbyist-turned-commercial customer who has outgrown a residential plastic-cabinet dehumidifier but isn't ready for the 277V commercial tier.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">LG195 &mdash; Manufacturer Spec Summary</div>
+                    <p><strong>Capacity:</strong> 195 Pints/Day nominal (Catalog Technical Parameters)</p>
+                    <p><strong>Efficiency:</strong> 7.0 Pints/kWh &mdash; <em>highest in the LG-series</em></p>
+                    <p><strong>Energy Factor:</strong> 3.31 L/kWh</p>
+                    <p><strong>Voltage:</strong> 110&ndash;240VAC / 1PH / 50&ndash;60Hz</p>
+                    <p><strong>Power:</strong> 1160W</p>
+                    <p><strong>Current Draw:</strong> 10.2A @ 120V / 5.1A @ 240V</p>
+                    <p><strong>Heat Load:</strong> 5,150 BTU/H</p>
+                    <p><strong>Airflow:</strong> 600 CFM @ 0.0&Prime; WG</p>
+                    <p><strong>Noise:</strong> 68 dB(A) max</p>
+                    <p><strong>Operating Temperature:</strong> 41&ndash;95&deg;F</p>
+                    <p><strong>Refrigerant:</strong> R32</p>
+                    <p><strong>Drain:</strong> 3/4&Prime; Threaded NPT</p>
+                    <p><strong>Filter:</strong> MERV-11/13, 21.8&Prime; &times; 21.8&Prime;</p>
+                    <p><strong>Dimensions:</strong> 32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime; (W&times;H&times;D) / 176&nbsp;lb</p>
+                    <p><strong>Controls:</strong> RS485 (MODBUS) + remote dry contact input (standard)</p>
+                </div>
+
+                <h3>Why 110&ndash;240V Matters</h3>
+                <p>The LG195 is the <em>only</em> LG-series unit that operates on a 120V circuit. The other four (LG228, LG335, LG508, LG880) all require 208V or higher. That makes the LG195 the go-to SKU for:</p>
+                <ul class="bullets">
+                    <li>Residential or light-commercial cultivators without upgraded panels</li>
+                    <li>Dry rooms and cure rooms where the facility was wired for lighting, not for dedicated dehumidifier circuits</li>
+                    <li>Multi-site cultivators standardizing on a single SKU across mixed-voltage locations &mdash; the same LG195 runs on 120V in site A and 240V in site B</li>
+                    <li>Retrofits where running new 208V service would cost more than the dehumidifier</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Efficiency Angle</div>
+                    <p>At 7.0 P/kWh, the LG195 is the <em>most efficient unit in the LG-series</em>. The larger units range from 6.6 to 6.8 P/kWh. That's partly physics (small refrigeration circuits run at higher relative efficiency than large ones) and partly design intent (the LG195 is pitched as the broad-market, small-facility unit). For a customer running multiple small rooms rather than one large one, multiple LG195s can deliver <em>better</em> total efficiency than a single LG508 doing the same total pints/day &mdash; with the install flexibility bonus of lower per-unit voltage requirements.</p>
+                </div>
+
+                <h3>Operating Temperature Range</h3>
+                <p>The LG195 catalog Technical Parameters row lists operating temperature as <strong>41&ndash;95&deg;F</strong> &mdash; same as the rest of the LG-series. What makes the LG195 interesting is the <em>performance</em> at the cold end of that range. Per the LG195 Performance Curve Chart:</p>
+                <ul class="bullets">
+                    <li>At 50&deg;F / 80%RH: 102 pints/day (52% of nominal)</li>
+                    <li>At 55&deg;F / 80%RH: 128 pints/day (66% of nominal)</li>
+                    <li>At 60&deg;F / 80%RH: 164 pints/day (84% of nominal)</li>
+                    <li>At 80&deg;F / 60%RH: 195 pints/day (<strong>nominal rating point</strong>)</li>
+                    <li>At 85&deg;F / 80%RH: 302 pints/day (155% of nominal)</li>
+                </ul>
+                <p>Channel Elliott's derating teach: the rated capacity is at 80&deg;F/60%RH. Real rooms are often cooler and drier (75&deg;F/50%RH or below in late flower / dry rooms). <strong>Always use the Performance Curve for the customer's actual room condition, not the headline number.</strong></p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; LG195 ETL Certification Scope</div>
+                    <p>The LG195 catalog page displays the ETL badge. However, Intertek Authorization to Mark <strong>240613029GZU-001</strong> &mdash; the only Intertek document Leizig publishes &mdash; explicitly names only <strong>LG228, LG335, LG508, LG880</strong> in its scope of certification (UL 60335-1 / UL 60335-2-40). LG195 is <em>not</em> on that ATM.</p>
+                    <p style="margin-top:8px;"><strong>What to do:</strong> Do not assert "LG195 is ETL-listed" to a customer as an unqualified fact. If ETL scope is a customer-driven requirement (common in insured commercial facilities, institutional buyers, or licensing jurisdictions that require listed equipment), <strong>loop in Elliott to confirm whether a separate Intertek report covers LG195</strong> before quoting. This is source-honest selling &mdash; we don't know yet, so we ask.</p>
+                </div>
+
+                <h3>Best-Fit Customer Profile</h3>
+                <ul class="bullets">
+                    <li>Single-room or two-room cultivator on 120V or 240V service</li>
+                    <li>Dry/cure operation where tight RH matters but commercial-grade airflow is over-spec</li>
+                    <li>Customer shopping Anden A130 ($1,870, per Anden guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21) but wants significantly higher capacity at a moderate price bump</li>
+                    <li>Customer shopping Quest 100 ($2,299.95, per Quest guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21) &mdash; the LG195 delivers nearly 2&times; the capacity at a $536.72 price premium</li>
+                    <li>Multi-site consolidator wanting a single SKU that installs on any NA electrical service 120&ndash;240V</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 5 -->
+            <section class="chapter" id="ch5">
+                <div class="chapter-label">Chapter 5</div>
+                <h2>Medium Commercial &mdash; LG228 and LG335</h2>
+                <p class="chapter-intro">The dual-voltage single-phase workhorses of the lineup. 230 PPD and 330 PPD (manufacturer values &mdash; GTD listings call them "228" and "335"). 208&ndash;277V auto-adjusting. Shared chassis with LG195. Target: single-room commercial cultivation, multi-room medium facilities, 277V-wired new builds.</p>
+
+                <h3>LG228 &mdash; $3,143.33</h3>
+                <p>Per Catalog 202601, the LG228 is rated <strong>230 pints/day</strong> at nominal test conditions. GTD's SKU listing reads "LG228 Dehumidifier, 228 Pints/Day" &mdash; a historical distributor label that does not match the manufacturer catalog. When a customer compares spec sheets, the Leizig catalog says 230; when they read the GTD product page, it says 228. <strong>Both are for the same physical unit. Manufacturer value is authoritative.</strong></p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">LG228 &mdash; Manufacturer Spec Summary</div>
+                    <p><strong>Capacity:</strong> <strong>230 Pints/Day</strong> (Catalog Technical Parameters; GTD lists as "228")</p>
+                    <p><strong>Efficiency:</strong> 6.6 Pints/kWh</p>
+                    <p><strong>Energy Factor:</strong> 3.13 L/kWh</p>
+                    <p><strong>Voltage:</strong> 208&ndash;277VAC / 1N / 50&ndash;60Hz</p>
+                    <p><strong>Power:</strong> 1450W</p>
+                    <p><strong>Current Draw:</strong> 6.3A @ 240V / 5.5A @ 277V</p>
+                    <p><strong>Heat Load:</strong> 6,350 BTU/H</p>
+                    <p><strong>Airflow:</strong> 850 CFM @ 0.0&Prime; WG</p>
+                    <p><strong>Noise:</strong> 70 dB(A) max</p>
+                    <p><strong>Operating Temperature:</strong> 41&ndash;95&deg;F</p>
+                    <p><strong>Refrigerant:</strong> R32</p>
+                    <p><strong>Drain:</strong> 3/4&Prime; Threaded NPT</p>
+                    <p><strong>Filter:</strong> MERV-11/13, 21.8&Prime; &times; 21.8&Prime;</p>
+                    <p><strong>Dimensions:</strong> 32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime; / 210&nbsp;lb</p>
+                    <p><strong>Certification:</strong> ETL (Intertek ATM 240613029GZU-001)</p>
+                    <p><strong>Controls:</strong> RS485 (MODBUS) + remote dry contact</p>
+                </div>
+
+                <h3>LG335 &mdash; $3,531.00</h3>
+                <p>Same chassis as LG228, same voltage range, but with a larger refrigeration circuit and a bigger blower. Per Catalog 202601, the LG335 is rated <strong>330 pints/day</strong>. GTD's listing reads "335." Same resolution: manufacturer catalog is authoritative.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">LG335 &mdash; Manufacturer Spec Summary</div>
+                    <p><strong>Capacity:</strong> <strong>330 Pints/Day</strong> (Catalog Technical Parameters; GTD lists as "335")</p>
+                    <p><strong>Efficiency:</strong> 6.8 Pints/kWh</p>
+                    <p><strong>Energy Factor:</strong> 3.22 L/kWh</p>
+                    <p><strong>Voltage:</strong> 208&ndash;277VAC / 1N / 50&ndash;60Hz</p>
+                    <p><strong>Power:</strong> 2020W</p>
+                    <p><strong>Current Draw:</strong> 8.8A @ 240V / 7.7A @ 277V</p>
+                    <p><strong>Heat Load:</strong> 8,500 BTU/H</p>
+                    <p><strong>Airflow:</strong> 950 CFM @ 0.0&Prime; WG</p>
+                    <p><strong>Noise:</strong> 70 dB(A) max</p>
+                    <p><strong>Operating Temperature:</strong> 41&ndash;95&deg;F</p>
+                    <p><strong>Refrigerant:</strong> R32</p>
+                    <p><strong>Dimensions:</strong> 32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime; / 217&nbsp;lb</p>
+                    <p><strong>Certification:</strong> ETL (Intertek ATM 240613029GZU-001)</p>
+                </div>
+
+                <h3>LG228 vs LG335 &mdash; How to Decide</h3>
+                <p>Both share the identical physical footprint (32.9&Prime; &times; 24.4&Prime; &times; 23.8&Prime;), the same voltage range (208&ndash;277V 1N), the same filter, and the same drain connection. The choice between them is <em>capacity, not format</em>.</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Dimension</th><th>LG228 (230 PPD)</th><th>LG335 (330 PPD)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nominal capacity (catalog)</td><td>230 PPD</td><td>330 PPD</td></tr>
+                        <tr><td>Power</td><td>1450W</td><td>2020W</td></tr>
+                        <tr><td>Current @ 240V</td><td>6.3A</td><td>8.8A</td></tr>
+                        <tr><td>Current @ 277V</td><td>5.5A</td><td>7.7A</td></tr>
+                        <tr><td>Airflow</td><td>850 CFM</td><td>950 CFM</td></tr>
+                        <tr><td>Heat Load</td><td>6,350 BTU/H</td><td>8,500 BTU/H</td></tr>
+                        <tr><td>Weight</td><td>210 lb</td><td>217 lb</td></tr>
+                        <tr><td>Efficiency</td><td>6.6 P/kWh</td><td>6.8 P/kWh</td></tr>
+                        <tr><td>GTD Price</td><td>$3,143.33</td><td>$3,531.00</td></tr>
+                        <tr><td>&Delta; Price for +100 PPD</td><td>&mdash;</td><td>+$387.67</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The $387 Capacity Ladder</div>
+                    <p>Stepping from LG228 to LG335 adds 100 PPD for $387.67. That is <em>cheap capacity</em>. In sizing conversations where the customer is right on the bubble between units (e.g., sizing math says they need 250&ndash;300 PPD), the LG335 is almost always the right call &mdash; you get the headroom for ~$4 per incremental pint/day, and the performance curve gives you more margin in cooler/drier late-flower conditions. Channel Elliott's derating teach here: the extra 100 PPD at catalog is really "extra margin at 75/50 reality."</p>
+                </div>
+
+                <h3>Why 208&ndash;277V Flexibility Is a Standardization Win</h3>
+                <p>A multi-site cultivator running, say, a 208V facility in Massachusetts and a 277V facility in Oregon can spec the same LG228 or LG335 at both locations. No transformer. No stocking two SKUs. Same install docs, same filter, same spare parts. The current draw self-adjusts &mdash; at 277V the LG228 pulls 5.5A, at 240V it pulls 6.3A &mdash; but the SKU, chassis, filter, drain, and controls are identical.</p>
+                <p>Quest and Anden make you choose the voltage at order time (Quest 225 208/230V vs. Quest 225 277V; Anden A320V1 vs A320V3). Leizig does not. That's a real inventory and service-parts advantage at scale.</p>
+
+                <h3>Best-Fit Customer Profiles</h3>
+                <ul class="bullets">
+                    <li><strong>LG228:</strong> Single-room commercial cultivation with 208V or 240V service; dry/cure operation needing 250&ndash;300 PPD margin; dispensary back-room operations requiring ETL-listed equipment</li>
+                    <li><strong>LG335:</strong> Flower room running heavy transpiration; 277V commercial facilities; customer right on the capacity bubble between 230 and 330 PPD where the $387 step is cheaper than worrying about sizing marginally</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 6 -->
+            <section class="chapter" id="ch6">
+                <div class="chapter-label">Chapter 6</div>
+                <h2>Large Commercial &mdash; LG508</h2>
+                <p class="chapter-intro">508 PPD at 208&ndash;277V single-phase. 1500 CFM. Large-chassis platform shared with LG880. The most commonly specified "big unit" Leizig SKU in commercial cultivation &mdash; and the first step up from the small/medium chassis.</p>
+
+                <h3>LG508 &mdash; $5,885.00</h3>
+                <p>This is where the Leizig lineup transitions from the small 32.9&Prime; chassis to the large 44.8&Prime; chassis. Factory ID 31000034. 350&nbsp;lb. The LG508 is Leizig's large-room commercial workhorse &mdash; and at $5,885 vs. Quest 506 at $8,829.95 (per Quest guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21), that's $2,944.95 in capital savings (roughly 33% lower), where the price advantage starts to show up as meaningful.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">LG508 &mdash; Manufacturer Spec Summary</div>
+                    <p><strong>Capacity:</strong> 508 Pints/Day</p>
+                    <p><strong>Efficiency:</strong> 6.8 Pints/kWh</p>
+                    <p><strong>Energy Factor:</strong> 3.23 L/kWh</p>
+                    <p><strong>Voltage:</strong> 208&ndash;277VAC / 1N / 50&ndash;60Hz</p>
+                    <p><strong>Power:</strong> 3100W</p>
+                    <p><strong>Current Draw:</strong> 13.5A @ 240V / 11.8A @ 277V</p>
+                    <p><strong>Heat Load:</strong> 15,200 BTU/H</p>
+                    <p><strong>Airflow:</strong> 1500 CFM @ 0.0&Prime; WG</p>
+                    <p><strong>Noise:</strong> 73 dB(A) max</p>
+                    <p><strong>Operating Temperature:</strong> 41&ndash;95&deg;F</p>
+                    <p><strong>Refrigerant:</strong> R32</p>
+                    <p><strong>Drain:</strong> 3/4&Prime; Threaded NPT</p>
+                    <p><strong>Filter:</strong> MERV-11/13, 31.8&Prime; &times; 22.3&Prime;</p>
+                    <p><strong>Dimensions:</strong> 44.8&Prime; &times; 28.3&Prime; &times; 29.1&Prime; / 350&nbsp;lb</p>
+                    <p><strong>Certification:</strong> ETL (Intertek ATM 240613029GZU-001)</p>
+                    <p><strong>Controls:</strong> RS485 (MODBUS) + remote dry contact</p>
+                </div>
+
+                <h3>The 1500 CFM Leap</h3>
+                <p>LG508 airflow jumps to 1500&nbsp;CFM &mdash; <strong>about 58% more than the LG335's 950&nbsp;CFM</strong>. That's not an incremental blower upgrade; that's a purpose-built large-room deployment profile. For flower rooms with 20&rsquo; ceiling heights, duct runs over 30&rsquo;, or facilities where the dehumidifier is mounted above the canopy and needs to move air across a large footprint, the LG508's CFM is what differentiates it from "two LG335s in parallel."</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; One LG508 or Two LG335s?</div>
+                    <p>A single LG508 delivers 508 PPD and 1500 CFM for $5,885. Two LG335s deliver 660 PPD and 1800 CFM for $7,062 (before install labor for the second unit). <strong>When the customer has capacity to spare but budget matters, two LG335s give you more pints/day for slightly more money.</strong> When the customer has a single large room and install simplicity matters, one LG508 wins on labor and single-point-of-failure management. Sizing math + facility layout + customer preference &mdash; not a formula.</p>
+                </div>
+
+                <h3>Performance Curve Highlights</h3>
+                <p>Per Catalog 202601 LG508 Performance Curve Chart, the capacity at non-nominal conditions:</p>
+                <ul class="bullets">
+                    <li>At 80&deg;F / 60%RH: <strong>508 PPD</strong> (rated nominal)</li>
+                    <li>At 75&deg;F / 50%RH: 369 PPD (73% of nominal &mdash; typical late-flower room)</li>
+                    <li>At 70&deg;F / 50%RH: 298 PPD (59% of nominal)</li>
+                    <li>At 85&deg;F / 80%RH: 787 PPD (155% of nominal &mdash; hot/humid veg room)</li>
+                    <li>At 60&deg;F / 60%RH: 295 PPD (58% of nominal &mdash; cool cure room)</li>
+                </ul>
+                <p>Use the actual room condition, not the headline number. This is the Quest-style honest derating conversation, applied to Leizig data.</p>
+
+                <h3>Best-Fit Customer Profile</h3>
+                <ul class="bullets">
+                    <li>Single-room commercial cultivation flower room (12&rsquo; &times; 24&rsquo; and up)</li>
+                    <li>Multi-room commercial facility specifying identical units per room for parts-stocking efficiency</li>
+                    <li>Customer shopping Quest 506 ($8,829.95, per Quest guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21) &mdash; LG508 saves $2,944.95 at comparable capacity</li>
+                    <li>Customer shopping Anden A710V1 ($7,888, per Anden guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21) &mdash; Leizig LG508 is $2,003 lower, though Anden retains the VLGR 30A breaker advantage at the flagship class (see <a href="#ch10">Ch&nbsp;10</a> for circuit sizing)</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 7 -->
+            <section class="chapter" id="ch7">
+                <div class="chapter-label">Chapter 7</div>
+                <h2>Flagship 480V 3-Phase &mdash; LG880</h2>
+                <p class="chapter-intro">880 PPD at 380&ndash;480V three-phase. 2500 CFM. Same large chassis as LG508. The only 3-phase SKU in the LG-series, purpose-built for warehouse-scale cultivation already wired for industrial power. At $10,331 against Quest 876 at $14,599.95, this is the single biggest dollar-delta unit in GTD's Leizig lineup.</p>
+
+                <h3>LG880 &mdash; $10,331.00</h3>
+                <p>The LG880 is the flagship of the Leizig dehumidifier line. Factory ID 31000056. 400&nbsp;lb (~50&nbsp;lb heavier than LG508 due to 3-phase compressor and larger blower). Same 44.8&Prime; &times; 28.3&Prime; &times; 29.1&Prime; chassis as LG508 &mdash; they share mounting hardware, filter part (31.8&Prime; &times; 22.3&Prime; MERV-11/13), and duct kit (DK4). The differences are inside: 3-phase compressor, 2500&nbsp;CFM blower, 5560W power draw.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">LG880 &mdash; Manufacturer Spec Summary</div>
+                    <p><strong>Capacity:</strong> 880 Pints/Day</p>
+                    <p><strong>Efficiency:</strong> 6.6 Pints/kWh</p>
+                    <p><strong>Energy Factor:</strong> 3.12 L/kWh</p>
+                    <p><strong>Voltage:</strong> 380&ndash;480VAC / 3PH / 50&ndash;60Hz</p>
+                    <p><strong>Power:</strong> 5560W</p>
+                    <p><strong>Current Draw:</strong> <strong>8.0A @ 480V</strong> / 9.5A @ 400V</p>
+                    <p><strong>Heat Load:</strong> 22,000 BTU/H</p>
+                    <p><strong>Airflow:</strong> 2500 CFM @ 0.0&Prime; WG</p>
+                    <p><strong>Noise:</strong> 76 dB(A) max</p>
+                    <p><strong>Operating Temperature:</strong> 41&ndash;95&deg;F</p>
+                    <p><strong>Refrigerant:</strong> R32</p>
+                    <p><strong>Drain:</strong> 3/4&Prime; Threaded NPT</p>
+                    <p><strong>Filter:</strong> MERV-11/13, 31.8&Prime; &times; 22.3&Prime;</p>
+                    <p><strong>Dimensions:</strong> 44.8&Prime; &times; 28.3&Prime; &times; 29.1&Prime; / 400&nbsp;lb</p>
+                    <p><strong>Certification:</strong> ETL (Intertek ATM 240613029GZU-001)</p>
+                    <p><strong>Controls:</strong> RS485 (MODBUS) + remote dry contact</p>
+                </div>
+
+                <h3>The 480V 3-Phase Architectural Advantage</h3>
+                <p>The headline number is 8.0&nbsp;A @ 480V. That's 880 pints per day of dehumidification running on what, in electrical-panel terms, is a very small circuit. Per NEC 440.22 (compressor branch circuits), 8.0A &times; 1.25 continuous-load factor = 10A MCA, which fits a 15A breaker &mdash; confirm final breaker size with a licensed electrician. The equivalent Quest 876 at 230V single-phase requires a 45A recommended breaker (MCA 42.5A / MOP 70A per Quest 876 spec sheet, questclimate.com PN 4037600) &mdash; that's a different electrical service class altogether.</p>
+                <p>For facilities <em>already wired for 480V 3-phase</em> (most purpose-built cultivation warehouses over ~10,000 sq ft, any facility using large industrial lighting ballasts, any building originally wired for manufacturing), the LG880 is often the <em>easiest</em> install in the lineup &mdash; smaller wire, smaller breaker, less conduit. The 3-phase switchgear the facility already has is often under-utilized, and an LG880 slots right in.</p>
+                <p>For facilities <em>not</em> wired for 480V 3-phase, this unit is a non-starter. An LG880 into a single-phase facility would require a rotary phase converter or VFD, and neither is a clean install path.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Discovery Before You Quote LG880</div>
+                    <p>The LG880 is 480V 3-phase <em>only</em>. It does not run on single-phase service. It does not accept 208V or 277V single-phase as an alternative voltage. <strong>Confirm 3-phase service at the facility before you quote the LG880.</strong> If the customer isn't sure, route to Elliott &mdash; wrong-voltage flagships are the most expensive mistake you can make.</p>
+                </div>
+
+                <h3>LG880 vs. Quest 876 &mdash; The Capital-Cost Comparison</h3>
+                <p>Quest 876 is discontinued on questclimate.com per Quest source audit; still stocked by GTD as final-run inventory at $14,599.95 MSRP (per Quest guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21). It was the highest-capacity single-phase commercial dehumidifier in the US market. The LG880 is 3-phase rather than single-phase, so the comparison is not perfectly apples-to-apples &mdash; but at the capacity class (~880 PPD):</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Dimension</th><th>Leizig LG880</th><th>Quest 876</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nominal capacity</td><td>880 PPD</td><td>876 PPD</td></tr>
+                        <tr><td>Voltage / Phase</td><td>380&ndash;480V / 3PH</td><td>230V / 1PH</td></tr>
+                        <tr><td>Current / Breaker</td><td>8.0A @ 480V (10A MCA = 8.0A &times; 1.25 per NEC 440.22; fits a 15A breaker)</td><td>MCA 42.5A / MOP 70A / 45A recommended breaker (Quest 876 spec sheet, PN 4037600)</td></tr>
+                        <tr><td>Refrigerant</td><td>R32</td><td>R410A (legacy)</td></tr>
+                        <tr><td>Weight</td><td>400 lb</td><td>~600 lb (larger unit)</td></tr>
+                        <tr><td>GTD Price</td><td>$10,331.00</td><td>$14,599.95</td></tr>
+                        <tr><td>&Delta; Savings</td><td>&mdash;</td><td><strong>$4,268.95 (29%)</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Flagship Pitch</div>
+                    <p><em>"We have a really good relationship with LASIK [Leizig], and they're trying to get more market share in The US... They give us very good deals because we place a lot of [orders], and we definitely basically take the deals that we get and we pass them right on to the customer."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">This is where the Leizig channel relationship pays the biggest dividend. At the flagship tier, 29% savings on a ~$14,600 piece of equipment translates to about $4,300 of capital that goes somewhere else in the build (lighting, controls, labor, margin). And at multi-unit deployments &mdash; a four-room flower facility specifying four LG880s &mdash; that's $17,000+ in delta. <em>This is the conversation where Elliott's direct-factory relationship shows up most.</em></p>
+                </div>
+
+                <h3>Performance Curve Highlights</h3>
+                <p>Per Catalog 202601 LG880 Performance Curve Chart:</p>
+                <ul class="bullets">
+                    <li>At 80&deg;F / 60%RH: <strong>867 PPD</strong> (near-nominal; catalog rating is 880)</li>
+                    <li>At 75&deg;F / 50%RH: 582 PPD (66% of nominal &mdash; typical late-flower)</li>
+                    <li>At 70&deg;F / 50%RH: 457 PPD (52% of nominal)</li>
+                    <li>At 85&deg;F / 80%RH: 1,364 PPD (155% of nominal &mdash; peak veg)</li>
+                    <li>At 60&deg;F / 60%RH: 433 PPD (49% of nominal)</li>
+                </ul>
+                <p>The pattern mirrors the rest of the LG-series &mdash; significant derating in cooler/drier conditions. Always size to room reality, not the headline.</p>
+
+                <h3>Best-Fit Customer Profile</h3>
+                <ul class="bullets">
+                    <li>Warehouse-scale cultivation (15,000+ sq ft under canopy) already wired for 480V 3-phase</li>
+                    <li>Multi-zone commercial facility specifying a single flagship per zone</li>
+                    <li>Customer shopping Quest 876 at $14,599.95 (per Quest guide pricing &mdash; greenthumbdepot.com, verified 2026-04-21) but balking at the capital cost</li>
+                    <li>Retrofit of industrial building (former manufacturing, former warehousing) with existing 480V switchgear</li>
+                    <li>Multi-unit deployments where the per-unit savings aggregate into five-figure capital deferrals</li>
+                </ul>
+            </section>
+
+
+            <!-- CHAPTER 8 -->
+            <section class="chapter" id="ch8">
+                <div class="chapter-label">Chapter 8</div>
+                <h2>The R32 Refrigerant Platform &mdash; Why It Matters</h2>
+                <p class="chapter-intro">Every GTD-carried Leizig unit (LG195, LG228, LG335, LG508, LG880) runs R32 refrigerant. Quest is transitioning to R454B. Anden ships a mixed R410A/R454B fleet. Leizig skipped the intermediate blend and went directly to R32. That's a platform differentiator &mdash; and one you should be able to explain in a customer conversation without overselling it.</p>
+
+                <h3>The Refrigerant Transition Context</h3>
+                <p>For two decades, commercial dehumidifiers ran on <strong>R410A</strong> &mdash; an HFC refrigerant with a Global Warming Potential (GWP) of around 2,088. EPA AIM Act regulations and EU F-gas regulation have both mandated a phase-down of high-GWP HFCs. The industry is transitioning, and different manufacturers have chosen different replacements.</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Refrigerant</th><th>GWP</th><th>Safety Class</th><th>Used By</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>R410A (legacy)</td><td>2,088</td><td>A1 (non-flammable)</td><td>Anden legacy, Quest legacy, Quest 746 and discontinued units</td></tr>
+                        <tr><td>R454B</td><td>466</td><td>A2L (mildly flammable)</td><td>Quest 100/155/225/335/506 current, Anden transitioning fleet</td></tr>
+                        <tr><td>R32</td><td>~675</td><td>A2L (mildly flammable)</td><td><strong>All Leizig LG-series</strong>; Daikin, Fujitsu, most Asia-Pacific mini-splits</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">R32 vs R454B &mdash; The Honest Comparison</div>
+                    <p><strong>R454B</strong> is an HFO-HFC blend (R32 + R1234yf) developed by Chemours (Opteon XL41) and Honeywell (Solstice 454B). Lower GWP than R32 (466 vs. 675). A2L flammability class. Primarily adopted in North American HVAC and commercial dehumidifier markets.</p>
+                    <p><strong>R32</strong> is a single-component HFC (difluoromethane). Higher GWP than R454B (675 vs. 466) but still well below R410A's 2,088. A2L flammability class. Primarily adopted in European and Asia-Pacific HVAC markets, and extensively in mini-splits globally (Daikin has been shipping R32 units for over a decade).</p>
+                    <p><strong>Performance:</strong> R32 has higher volumetric cooling capacity and higher operating pressures than R410A, enabling smaller refrigerant charges for equivalent capacity. R454B trades some capacity for lower GWP. Neither is &ldquo;better&rdquo; across all dimensions &mdash; they're different engineering choices with different regulatory trajectories.</p>
+                    <p><strong>Supply chain:</strong> Both R32 and R454B are readily available through Honeywell, Chemours, and major refrigerant distributors in North America. R32 has been in continuous production longer (mini-split install base) and is arguably the more broadly-distributed of the two globally.</p>
+                </div>
+
+                <h3>Why Leizig Chose R32 Directly</h3>
+                <p>Leizig's engineering heritage is industrial enclosure climate control, and that heritage is largely Asia-Pacific and European in deployment footprint. Those markets standardized on R32 earlier than North America. When Leizig redesigned the dehumidifier line in 2023 (the "second-generation dehumidifier" in the catalog timeline), they built on the R32 platform their existing OEM customers and suppliers were already aligned around.</p>
+                <p>This is a <em>supply-chain-consistency</em> decision more than a thermodynamic one. It keeps Leizig's dehumidifier line on the same refrigerant as their enclosure-cooler line, their heat-exchanger line, and their OEM customers' existing service infrastructure.</p>
+
+                <h3>What to Tell a Customer Asking About R32</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; R32 Platform Question</div>
+                    <p><strong>Customer:</strong> "I keep hearing about R454B on Quest and Anden. What's this R32 in the Leizig &mdash; is that better or worse?"</p>
+                    <p style="margin-top:12px;"><strong>You:</strong> "Fair ask, and here's the honest answer: neither is meaningfully better. They're both lower-GWP replacements for R410A, and they're both A2L class. R32 has been the global standard in mini-splits and Asia-Pacific HVAC for over a decade &mdash; Daikin, Fujitsu, LG all ship R32 by the millions of units. R454B is a newer blend that North American manufacturers adopted for its slightly lower GWP. Both are readily available from Honeywell and Chemours in North America. Leizig's dehumidifier line runs R32 because their broader industrial climate-control business runs R32, so their whole supply chain is aligned around it. Long-term serviceability is solid on both. The relevant question for your build is not 'which refrigerant' but 'which manufacturer has the service tier you need' &mdash; and <em>that's</em> where Leizig's current US market-share push gives them a real edge."</p>
+                </div>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Don't Overclaim on Refrigerant</div>
+                    <p style="font-size:13px; color:var(--text-secondary);">This is source-honest territory. We do NOT say "R32 is better than R454B" or vice versa &mdash; both claims exist in manufacturer marketing, and neither is unambiguously true. What we <em>do</em> say is that R32 is a mature, globally-distributed refrigerant platform with established service infrastructure. If a customer asks specifically about the GWP number, be honest: R32 is ~675 and R454B is ~466 &mdash; R454B is the lower-GWP option. If a customer asks about long-term part/refrigerant availability, be honest: both are widely distributed, Honeywell and Chemours carry both. Don't pick a side that the data doesn't support.</p>
+                </div>
+
+                <h3>The R32 Service Reality</h3>
+                <ul class="bullets">
+                    <li><strong>Refrigerant charging:</strong> Any HVAC tech with A2L-qualified recovery and charging equipment can service an R32 unit. Standard set of gauges, vacuum pump, recovery machine. No specialty tooling beyond A2L certification.</li>
+                    <li><strong>Refrigerant sourcing:</strong> R32 is distributed in 25&nbsp;lb, 50&nbsp;lb, and bulk containers by Honeywell (Solstice L41), Chemours (Opteon), and major wholesalers (Johnstone, Baker, Ferguson).</li>
+                    <li><strong>EPA section 608 status:</strong> Techs handling R32 need Type II or Universal certification plus A2L-specific training (same as R454B).</li>
+                    <li><strong>Leizig charge quantity:</strong> [NOT FOUND IN SOURCE] &mdash; Catalog 202601 does not publish per-SKU refrigerant charge in lb/oz. If a customer needs this for local code filing, route to Elliott for factory confirmation. See <a href="#ch15">Ch&nbsp;15</a>.</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 9 -->
+            <section class="chapter" id="ch9">
+                <div class="chapter-label">Chapter 9</div>
+                <h2>Engineering Credentials &mdash; DIN 31001, ETL, RS485 MODBUS</h2>
+                <p class="chapter-intro">Three pieces of manufacturer-published evidence that Leizig is not a no-name Chinese import but an industrial-grade OEM. Each one is directly quotable to a customer, and each one comes with a source document you can put in front of them.</p>
+
+                <h3>DIN 31001 &mdash; European Industrial Safety Framework</h3>
+                <p>Every LG-series catalog page lists, under "Safety Parameters," the line: <strong>"In Accordance with DIN&nbsp;31001."</strong> That's not a refrigerant standard or an electrical standard &mdash; it's a general-purpose safety framework published by DIN (Deutsches Institut f&uuml;r Normung, the German national standards body).</p>
+                <p>DIN 31001 defines the general principles for minimizing risk arising from technical products. It is cited across European industrial machinery, electrical enclosures, and thermal-management equipment as a baseline safety framework. Its appearance on a horticultural dehumidifier spec sheet is unusual &mdash; and it reflects Leizig's heritage in industrial enclosure climate control, where this kind of safety framework is table stakes for OEM buyers in Europe.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; DIN 31001 as Authority Proof</div>
+                    <p>When a customer asks "is this Chinese brand actually engineered to a real standard?" &mdash; DIN&nbsp;31001 is the one-sentence answer. "Leizig's safety engineering is aligned with DIN&nbsp;31001, which is the European industrial-safety framework that governs thermal-management equipment sold into European industrial markets. That's a higher bar than most horticultural-only dehumidifier OEMs carry, and it reflects the fact that Leizig's core business is industrial enclosure climate control, not just grow rooms." Channel Cialdini Authority from the Master Framework.</p>
+                </div>
+
+                <h3>Intertek ETL &mdash; North American UL Compliance</h3>
+                <p>Leizig's ETL certification is documented in <strong>Intertek Authorization to Mark 240613029GZU-001</strong>, issued 8&nbsp;November&nbsp;2024 by L.&nbsp;Matthew Snyder, Certification Manager at Intertek Testing Services NA, Cortland, NY. The ATM lists:</p>
+                <ul class="bullets">
+                    <li><strong>Applicant / Manufacturer:</strong> Guangzhou Leizig Electro Mechanical Co., Ltd.</li>
+                    <li><strong>Product:</strong> Dehumidifier (Brand: Leizig)</li>
+                    <li><strong>Models listed:</strong> <strong>LG228, LG335, LG508, LG880</strong></li>
+                    <li><strong>Standards:</strong> UL 60335-1:2016 Ed.6 (Household and similar electrical appliances &mdash; safety &mdash; Part 1: General requirements) &bull; UL 60335-2-40:2019 Ed.3 (Part 2-40: Particular requirements for electrical heat pumps, air-conditioners and dehumidifiers) &bull; CSA C22.2 #60335-1:2016 Ed.2 &bull; CSA C22.2 #60335-2-40:2019 Ed.3</li>
+                </ul>
+                <p>What this means in a sales conversation: the four larger LG-series units have been tested by Intertek (one of the two major NRTLs in North America, alongside UL) to the same UL&nbsp;60335 standards that govern domestically-manufactured dehumidifiers. The ETL mark is recognized by OSHA, AHJs (authorities having jurisdiction), and commercial insurance carriers. This is <em>not</em> a self-declared CE mark or a generic Chinese-export badge &mdash; it's third-party certification to a US/Canadian standard, with a retrievable report number.</p>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; LG195 ETL Scope Ambiguity</div>
+                    <p>The LG195 catalog page displays an ETL badge but is <strong>not on the Intertek ATM&nbsp;240613029GZU-001 document</strong>. The other four SKUs (LG228/335/508/880) are explicitly named. If an insurance carrier, local AHJ, or cultivation-license jurisdiction requires ETL listing specifically, and the customer is buying LG195 &mdash; loop in Elliott for verification before quoting. See Ch&nbsp;15.</p>
+                </div>
+
+                <h3>RS485 MODBUS &mdash; Native Controller Integration</h3>
+                <p>Every LG-series unit ships with two controller interfaces as standard equipment: an <strong>RS485 serial communication interface supporting MODBUS protocol</strong>, and a <strong>remote dry-contact input</strong>. From the catalog Features block (verbatim):</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Verbatim from Catalog 202601 Features Block</div>
+                    <p><em>"This dehumidifier is equipped with a remote dry contact input and an RS485 communication interface supporting the standard MODBUS protocol. It can seamlessly integrate with various humidity controllers and control systems."</em></p>
+                </div>
+
+                <p>That's a material differentiator at price point. RS485 MODBUS is the standard industrial-automation serial bus &mdash; it's what TrolMaster, Growlink, Argus, Link4, Wadsworth, and virtually every serious cultivation environmental controller speaks natively. Having it built in means:</p>
+                <ul class="bullets">
+                    <li>No relay kit, no serial-to-MODBUS adapter, no additional hardware to bolt on</li>
+                    <li>Controller can read RH setpoint, current RH, operating state, fault codes</li>
+                    <li>Controller can issue setpoint changes, on/off commands, and override signals</li>
+                    <li>Dry-contact input (the secondary interface) allows simple wet-sensor or relay-based humidistat control for facilities without a central controller</li>
+                </ul>
+                <p>Anden's A77 remote is proprietary (works only with Anden units). Quest has MODBUS as an <em>add-on accessory</em> on some units. Leizig has it as standard equipment on every SKU. For commercial cultivators already deploying TrolMaster or Growlink, this is the difference between plug-and-play and "I need another $400 in integration hardware."</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Controller-Integration Pitch</div>
+                    <p>If a customer mentions TrolMaster, Growlink, Argus, Link4, or any environmental controller in discovery: <em>"One thing worth knowing about Leizig &mdash; RS485 MODBUS is standard equipment on every LG-series unit, not an add-on accessory. Your [TrolMaster / Growlink] integrates natively; you can read and write setpoints, monitor state, capture fault codes. That's not a universal feature at this price point &mdash; most competitors make you pay extra for the communication interface or rely on dry-contact only."</em></p>
+                </div>
+
+                <h3>IP23 Protection Rating</h3>
+                <p>All five LG-series units are rated IP23 (Catalog 202601 Technical Parameters). IP23 = protected against solid objects &gt;12.5&nbsp;mm (fingers, tools) and water spray up to 60&deg; from vertical. Appropriate for cultivation-room deployment (suspended or bottom-fixed) where routine water-drop exposure is not expected but accidental splashes are possible.</p>
+
+                <h3>Component Material &amp; Finish Standards</h3>
+                <p>Per Catalog 202601 "Attachment Parameters" (all five LG-series units):</p>
+                <ul class="bullets">
+                    <li><strong>Housing:</strong> Galvanized Steel / Powder-Electroplated / Paint (Stainless-steel housing optional)</li>
+                    <li><strong>Default color:</strong> RAL 7035 (light gray) with RAL 1033 (orange) accents &mdash; Leizig's signature industrial scheme</li>
+                    <li><strong>Custom colors:</strong> "other colors on request" &mdash; reflects industrial-OEM customer base where facility color-matching is table stakes</li>
+                </ul>
+                <p>For architect-designed cultivation facilities or dispensary back-of-house installs where visible equipment color matters, the custom-finish option is worth surfacing with the customer.</p>
+            </section>
+
+            <!-- CHAPTER 10 -->
+            <section class="chapter" id="ch10">
+                <div class="chapter-label">Chapter 10</div>
+                <h2>Sizing &amp; Installation Essentials</h2>
+                <p class="chapter-intro">Sizing Leizig follows the same thermodynamic framework as any commercial dehumidifier &mdash; but Leizig does not publish MCA/MOP values like Quest and Anden do, and the operating-temperature envelope merits its own discussion. Here's how to size honestly and install cleanly.</p>
+
+                <h3>The Starting Point &mdash; Room Transpiration Math</h3>
+                <p>For cultivation sizing, the standard starting heuristic is <strong>2&ndash;5 pints per plant per day</strong> of transpiration at mature canopy, depending on strain, canopy density, lighting intensity, and room temperature. Your actual numbers will vary. The formula:</p>
+                <p><strong>Required PPD = plant count &times; pints/plant/day &times; safety factor (1.2&ndash;1.5)</strong></p>
+                <p>Then derate for room conditions using the Performance Curve Chart. Don't size to the 80&deg;F/60%RH nominal unless the room actually runs at 80&deg;F/60%RH.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Derating Rule</div>
+                    <p><em>"DHUs are rated at 80 degrees Fahrenheit to 60% relative humidity. But most real world conditions are lower than that. And as you get lower temp and lower humidity, DHUs do not function nearly as well."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Apply this to Leizig. Late-flower rooms run 72&ndash;76&deg;F / 45&ndash;55%RH. Dry rooms run 60&ndash;65&deg;F / 55&ndash;60%RH. Cure rooms run 58&ndash;62&deg;F / 60&ndash;65%RH. Every one of those conditions is <em>below</em> the 80/60 nominal rating point. Use the Performance Curve Chart for the model you're quoting and the customer's actual condition &mdash; not the headline PPD.</p>
+                </div>
+
+                <h3>Published Capacity at Common Real-World Conditions</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Condition</th><th>LG195</th><th>LG228</th><th>LG335</th><th>LG508</th><th>LG880</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>80&deg;F / 60%RH (nominal)</td><td>195</td><td>210</td><td>340</td><td>548</td><td>867</td></tr>
+                        <tr><td>75&deg;F / 50%RH (late flower)</td><td>128</td><td>146</td><td>219</td><td>369</td><td>582</td></tr>
+                        <tr><td>70&deg;F / 50%RH</td><td>112</td><td>124</td><td>188</td><td>298</td><td>457</td></tr>
+                        <tr><td>65&deg;F / 60%RH (cure)</td><td>130</td><td>154</td><td>215</td><td>330</td><td>574</td></tr>
+                        <tr><td>60&deg;F / 60%RH</td><td>117</td><td>130</td><td>200</td><td>295</td><td>433</td></tr>
+                        <tr><td>85&deg;F / 80%RH (peak veg)</td><td>302</td><td>357</td><td>512</td><td>787</td><td>1,364</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--text-light); margin-top:-8px;">Values from Catalog 202601 Performance Curve Charts (per-SKU). All values in pints/day.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The Late-Flower Reality</div>
+                    <p>At 75&deg;F / 50%RH &mdash; a typical late-flower room &mdash; each Leizig unit delivers <strong>roughly 66% of its nominal rating</strong>. That's the pattern you should assume when sizing: the customer needs the unit whose <em>75/50 column</em> hits their actual transpiration load, not the unit whose headline PPD matches it. If the customer's math says 400 PPD needed, they need an LG508 (369 PPD @ 75/50 &mdash; close), not an LG335 (219 PPD @ 75/50 &mdash; way under).</p>
+                </div>
+
+                <h3>Electrical Planning &mdash; What Leizig Does and Does Not Publish</h3>
+                <p>Leizig publishes current draw (amps) at named voltages. Leizig does <em>not</em> publish MCA (Minimum Circuit Ampacity), MOP (Maximum Overcurrent Protection), or recommended breaker sizing in Catalog 202601. This is a documentation gap relative to Quest and Anden. Electricians sizing Leizig circuits have to calculate from the published amps using NEC factors.</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Model</th><th>Voltage</th><th>Current Draw (published)</th><th>Suggested Breaker (calculated per NEC 440.22, compressor branch circuits; verify with licensed electrician)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>LG195</td><td>120V</td><td>10.2A</td><td>15A dedicated circuit minimum</td></tr>
+                        <tr><td>LG195</td><td>240V</td><td>5.1A</td><td>15A dedicated circuit minimum</td></tr>
+                        <tr><td>LG228</td><td>240V</td><td>6.3A</td><td>15A dedicated circuit</td></tr>
+                        <tr><td>LG228</td><td>277V</td><td>5.5A</td><td>15A dedicated circuit</td></tr>
+                        <tr><td>LG335</td><td>240V</td><td>8.8A</td><td>15A dedicated circuit</td></tr>
+                        <tr><td>LG335</td><td>277V</td><td>7.7A</td><td>15A dedicated circuit</td></tr>
+                        <tr><td>LG508</td><td>240V</td><td>13.5A</td><td>20A dedicated circuit</td></tr>
+                        <tr><td>LG508</td><td>277V</td><td>11.8A</td><td>20A dedicated circuit</td></tr>
+                        <tr><td>LG880</td><td>400V 3PH</td><td>9.5A</td><td>15A 3-phase dedicated</td></tr>
+                        <tr><td>LG880</td><td>480V 3PH</td><td>8.0A</td><td>15A 3-phase dedicated</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Always Defer to Licensed Electrician</div>
+                    <p>The breaker sizes above are <em>calculated estimates</em> based on published current draw &times; 1.25 continuous-load factor per NEC 440.22 (compressor branch circuits). They are NOT manufacturer-published MCA/MOP values. Facility conditions (wire run length, ambient temperature derating, existing panel load, local amendments to NEC) change the actual requirement. <strong>Always have a licensed electrician confirm circuit sizing before install.</strong> When a customer asks for the exact number, route to Elliott for factory confirmation on MCA/MOP for their specific SKU and voltage.</p>
+                </div>
+
+                <h3>Voltage Philosophy &mdash; Elliott's Position</h3>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Always Go Highest Voltage</div>
+                    <p><em>"I am a firm believer you should use the highest voltage possible with anything with a compressor."</em></p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Why? Lower current at higher voltage = less heat loss in the conductor, less copper required for equivalent circuit capacity, smaller breakers, longer compressor life (less thermal stress on start). For Leizig that translates to: if the customer has 277V available, spec LG228/335/508 at 277V rather than 240V. If the customer has 480V 3-phase available, spec LG880 instead of paralleling two LG508s. Apply this framework when comparing a dual-voltage Leizig SKU to a single-voltage Quest equivalent &mdash; the Leizig's 208&ndash;277V flexibility means the customer often gets to pick the higher voltage.</p>
+                </div>
+
+                <h3>Drain &amp; Condensate Handling</h3>
+                <p>All five LG-series units have a <strong>3/4&Prime; threaded NPT</strong> drain connection. Standard residential/commercial plumbing fitting. Works with:</p>
+                <ul class="bullets">
+                    <li>Gravity drain to floor drain or condensate pump (simplest install)</li>
+                    <li>Condensate pump (for units where gravity drop is unavailable &mdash; e.g., ceiling-suspended installs in slab-on-grade facilities)</li>
+                    <li>P-trap recommended &mdash; Leizig does not publish a specific trap requirement, but commercial-dehumidifier best practice is a P-trap at the unit to prevent back-draft from the drain line into the cabinet</li>
+                </ul>
+
+                <h3>Operating Temperature Range</h3>
+                <p>All LG-series units are catalog-rated for <strong>41&ndash;95&deg;F</strong> operating temperature. That's a broader envelope than many cultivation-focused competitors (some Anden and Quest units list a warmer lower bound). The operational reality:</p>
+                <ul class="bullets">
+                    <li>At 41&ndash;50&deg;F: capacity drops significantly (per Performance Curves, ~50% of nominal). Unit operates but output is reduced. Typical for unheated warehouses in winter.</li>
+                    <li>At 50&ndash;70&deg;F: normal cure/dry room range. Unit operates at 55&ndash;85% of nominal depending on RH.</li>
+                    <li>At 70&ndash;85&deg;F: nominal flower/veg range. Peak performance.</li>
+                    <li>At 85&ndash;95&deg;F: over-nominal output (up to 155% of rated PPD at 85&deg;F/80%RH) &mdash; relevant for early-veg rooms running hot with heavy lighting.</li>
+                </ul>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Below 41&deg;F Is Out of Scope</div>
+                    <p>The 41&deg;F minimum is a catalog spec, not a suggestion. Unheated winter warehouses (Pacific Northwest, Upper Midwest, Northeast) commonly run below 41&deg;F in unused zones. A Leizig dehumidifier deployed in sub-41&deg;F conditions can freeze the evaporator coil, causing reduced output and potential ice-damage to the unit. If the customer's facility is unheated in winter, either heat the dehumidifier zone or recommend a cold-tolerant restoration-class unit instead. (This is a Quest / Anden advantage on specific cold-tolerant units &mdash; be honest about the gap if it applies to the customer's use case.)</p>
+                </div>
+
+                <h3>Mounting &amp; Installation Method</h3>
+                <p>All five LG-series units are catalog-specified as <strong>"Ceiling-suspended or Bottom Fixed"</strong> (Catalog 202601 Attachment Parameters). What this means in practice:</p>
+                <ul class="bullets">
+                    <li><strong>Ceiling-suspended:</strong> Hung from ceiling structure via threaded rod + mounting brackets. Common in commercial cultivation for canopy-above deployment. The small-chassis units (LG195/228/335 at 176&ndash;217 lb) are manageable for typical commercial ceiling structure. The large-chassis units (LG508 at 350&nbsp;lb, LG880 at 400&nbsp;lb) require structural verification &mdash; spec with a structural engineer before suspending.</li>
+                    <li><strong>Bottom Fixed:</strong> Floor-mounted on pad or base frame. Simpler structural case, but takes floor footprint. Common for equipment-room or mechanical-room installs.</li>
+                </ul>
+                <p>The catalog's broader claim &mdash; "Choose from a variety of installation options including hoisting, ceiling, wall, and floor cabinets &mdash; there's a fit for every preference" &mdash; reflects Leizig's industrial-cabinet heritage where wall-mount and freestanding configurations are both supported. For cultivation applications, ceiling-suspended and bottom-fixed are the two configurations that matter.</p>
+
+                <h3>Filter Maintenance</h3>
+                <p>All five LG-series units ship with MERV-11 or MERV-13 filters. Per catalog:</p>
+                <ul class="bullets">
+                    <li>LG195/228/335: 21.8&Prime; &times; 21.8&Prime; filter</li>
+                    <li>LG508/880: 31.8&Prime; &times; 22.3&Prime; filter</li>
+                </ul>
+                <p>Filter change interval: follow MERV-11/13 general guidance &mdash; 3&ndash;6 months in a cultivation environment, shorter if the room is dusty or if cloth/media is visibly loaded. Replacement parts (small chassis): FT311 (MERV-11) / FT313 (MERV-13). Replacement parts (large chassis): FT411 (MERV-11) / FT413 (MERV-13). Ordered via GTD.</p>
+            </section>
+
+
+            <!-- CHAPTER 11 -->
+            <section class="chapter" id="ch11">
+                <div class="chapter-label">Chapter 11</div>
+                <h2>Selling Leizig &mdash; Framework-Driven Talk Tracks</h2>
+                <p class="chapter-intro">This chapter layers the GTD Master Sales Framework v2 onto Leizig specifically. Three Tens scorecard, SPIN sequence, Challenger teach, Gap Selling, Voss tactical empathy, Cialdini authority/scarcity/liking, Klaff prize frame, Hormozi Value Equation, Blount cadence. Read the Master Framework first; this applies it.</p>
+
+                <h3>Three Tens Scorecard for Leizig (Belfort)</h3>
+                <p>Three Tens are the Belfort/Jordan certainty trio: the customer has to be at a 10 on the <strong>product</strong>, on <strong>you</strong>, and on <strong>the company</strong>. If any of the three is below a 10, the deal doesn't close, or it closes and then unravels at buyer's remorse. For Leizig:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Three Tens &mdash; Leizig Edition</div>
+                    <p><strong>Ten #1 &mdash; Product Certainty:</strong> DIN&nbsp;31001 industrial-safety framework &bull; Intertek ETL listing to UL&nbsp;60335-1 / 60335-2-40 &bull; R32 global-standard refrigerant platform &bull; RS485 MODBUS standard on every unit &bull; 1-year full + 4-year extended sealed-system warranty matching Quest structure &bull; five SKUs spanning 195&ndash;880 PPD.</p>
+                    <p><strong>Ten #2 &mdash; Personal Certainty (You):</strong> You've read this guide. You know the R32 vs R454B comparison without bluffing. You can cite Intertek ATM&nbsp;240613029GZU-001. You've read _CAUTIONS.md and know which of Elliott's claims are substantiated and which are directional. You route honest "I don't know, let me check with Elliott" questions to Elliott &mdash; that's a competence signal, not a weakness.</p>
+                    <p><strong>Ten #3 &mdash; Company Certainty (Leizig + GTD):</strong> Leizig &mdash; 35-year industrial OEM &bull; Guangzhou industrial park &bull; thermal-management heritage across vertical farming, food &amp; beverage, automotive, battery storage (per catalog timeline). GTD &mdash; direct-factory relationship &bull; Elliott speaks daily with Guangzhou &bull; pricing pass-through &bull; service-advocacy role that elevates beyond what most distributors provide.</p>
+                </div>
+
+                <h3>SPIN Sequence &mdash; Commercial Leizig Sale</h3>
+                <p>SPIN = Situation, Problem, Implication, Need-payoff. For a cost-sensitive commercial cultivator evaluating Leizig vs. Quest/Anden:</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">SPIN Script &mdash; Leizig Commercial</div>
+                    <p><strong>Situation:</strong> "Tell me about the facility &mdash; square footage, number of flower rooms, plant count per room, what electrical service you have available."</p>
+                    <p style="margin-top:8px;"><strong>Problem:</strong> "What's been driving the dehumidifier conversation &mdash; are you hitting RH targets, or are you sizing a new build? What's the budget ceiling you're working against?"</p>
+                    <p style="margin-top:8px;"><strong>Implication:</strong> "If you go with Quest or Anden at this capacity class, you're looking at $[X] &mdash; that's 25&ndash;35% above what an equivalent Leizig would cost. On a multi-room build, that's $[Y] in capital either free for other line items or free to skip entirely. How does that compare to what you had budgeted?"</p>
+                    <p style="margin-top:8px;"><strong>Need-payoff:</strong> "If Leizig gets you to RH target at the capacity class you need, with Intertek ETL certification for your insurance carrier and MODBUS integration for your TrolMaster &mdash; does saving $[Y] of capital change what the project looks like for you?"</p>
+                </div>
+
+                <h3>Challenger Teach &mdash; The Distributor-Margin Reframe</h3>
+                <p>The Challenger Sale (Dixon &amp; Adamson) says reps who win with challenging customers <em>teach</em> something the customer didn't know, <em>tailor</em> it to their situation, and <em>take control</em> of the conversation. The teach for Leizig:</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; The Distributor-Margin Teach</div>
+                    <p><strong>You:</strong> "Most climate-control distributors push one or two brands hardest because that's where they have exclusive territory or the biggest margin split. GTD is different &mdash; we carry Anden, Quest, and Leizig, and we steer each customer toward whichever fits their economics. Here's the math that most reps won't share: at the 880-PPD class, a Quest 876 lists at $14,599.95 and a Leizig LG880 lists at $10,331. That's a $4,268 gap. Both units are ETL-listed, both have equivalent sealed-system warranties, both have long-term refrigerant supply. The Leizig is on R32 instead of R410A, it's 480V 3-phase instead of 230V single-phase, and it's built by a 35-year industrial OEM rather than an acquired consumer brand. If you're wired for 480V 3-phase, the math on Leizig is hard to beat. If you're not, Anden's A710 with VLGR runs on a 30-amp breaker single-phase and is worth a look. We'll pick the one that fits your electrical and your budget &mdash; that's the advantage of a distributor carrying all three."</p>
+                </div>
+
+                <h3>Gap Selling (Keenan) &mdash; Facility-Specific Placeholders</h3>
+                <p>Gap Selling frames value as the delta between the customer's <em>current state</em> and <em>future state</em>. For cultivation RH control:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Gap Selling Template</div>
+                    <p><strong>Current State:</strong> "Your [flower room / dry room / multi-room facility] is running [undersized dehumidifier / no dehumidifier / failing incumbent unit]. RH is hitting [specific %] at [specific time of day / stage]. That's costing you [facility-specific $] in [yield loss / crop risk / rework]."</p>
+                    <p style="margin-top:8px;"><strong>Future State:</strong> "With [LG228 / LG508 / LG880] sized to your room at 75&deg;F/50%RH operating condition, you'll hold [target %] RH continuously. At your transpiration load that means [room-size-specific PPD margin]. The unit integrates natively with your [TrolMaster / Growlink / manual humidistat]."</p>
+                    <p style="margin-top:8px;"><strong>Gap (value):</strong> "The delta between where you are and where you want to be is [facility-specific $] in recovered yield / risk avoidance, for a capital cost of [LG unit price] plus install. Payback is [facility-specific months]."</p>
+                    <p style="margin-top:12px; font-size:13px; color:var(--text-secondary);">Do NOT invent dollar numbers or payback periods. Use placeholders until you have the customer's actual facility data. Fabricated ROI math is the fastest way to lose trust.</p>
+                </div>
+
+                <h3>Voss Tactical Empathy &mdash; Calibrated Questions, Labels, Mirrors</h3>
+                <p>From Chris Voss's <em>Never Split the Difference</em>, applied to Leizig conversations:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Voss Toolkit &mdash; Leizig Edition</div>
+                    <p><strong>Calibrated Questions (open-ended "how" and "what"):</strong></p>
+                    <ul class="bullets">
+                        <li><em>"How did you arrive at the capacity figure you're working with?"</em></li>
+                        <li><em>"What does 'right brand' look like to you on a dehumidifier?"</em></li>
+                        <li><em>"How important is ETL listing for your insurance carrier or AHJ?"</em></li>
+                        <li><em>"What's driving the voltage decision at your facility?"</em></li>
+                    </ul>
+                    <p style="margin-top:8px;"><strong>Labels (name the emotion / subtext):</strong></p>
+                    <ul class="bullets">
+                        <li><em>"It sounds like you've been burned on a Chinese import before."</em></li>
+                        <li><em>"It seems like the budget is tighter than what Quest is listing at."</em></li>
+                        <li><em>"It feels like you're weighing brand recognition against capital efficiency."</em></li>
+                    </ul>
+                    <p style="margin-top:8px;"><strong>Mirrors (repeat last 2&ndash;4 words, inflected up):</strong></p>
+                    <ul class="bullets">
+                        <li>Customer: "I'm worried about parts availability."<br>You: "Parts availability?"</li>
+                        <li>Customer: "It's just that it's a Chinese brand."<br>You: "A Chinese brand?"</li>
+                    </ul>
+                </div>
+
+                <h3>Cialdini Influence &mdash; Six Principles Applied to Leizig</h3>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Cialdini Applied to Leizig</div>
+                    <p><strong>Authority:</strong> DIN&nbsp;31001 (European industrial safety framework) &bull; Intertek ETL certification (UL 60335-1/60335-2-40) &bull; 35-year industrial thermal-management OEM heritage &bull; Guangzhou industrial park operations since 2008. These are third-party-verifiable authority signals &mdash; cite them explicitly.</p>
+                    <p style="margin-top:8px;"><strong>Social Proof:</strong> Per Elliott (transcript reference, line 1605): <em>"You will see them being sold at the big box stores like GrowGen and Elevated Equipment Supply and whatnot."</em> Only <strong>GrowGeneration</strong> and <strong>Elevated Equipment Supply</strong> are substantiated in Elliott's words. "You'll see Leizig in the catalogs of established grow-retail networks &mdash; they don't pick up an unknown SKU unless it clears their own QA." Do NOT add unverified partner names. If the customer asks for reference installs, route to Elliott.</p>
+                    <p style="margin-top:8px;"><strong>Scarcity (honest):</strong> "Leizig is shipping in batches from Guangzhou. If we don't get your LG508 onto this batch's slot, the next window is [whatever Elliott confirms]. Not trying to rush you &mdash; just flagging the logistics window so you can plan install timing." Use scarcity where it's real. Don't manufacture urgency.</p>
+                    <p style="margin-top:8px;"><strong>Reciprocity:</strong> Elliott's "free year-one maintenance on larger orders" and GTD's price-pass-through (factory-direct deals routed straight to the customer rather than margined up) are textbook Reciprocity moves &mdash; the customer feels the giving before the asking. Name it when you offer it: "We include onsite year-one service on multi-unit Leizig orders. That's not standard in the industry &mdash; it's a Leizig-channel thing."</p>
+                    <p style="margin-top:8px;"><strong>Commitment / Consistency:</strong> Walk the customer through warranty registration and serial-number activation at delivery. Small commitment (5 minutes of paperwork) consistently increases buyer attachment and follow-through on install timelines &mdash; and it's the actual gate on warranty coverage, so it serves the customer too.</p>
+                    <p style="margin-top:8px;"><strong>Unity:</strong> GTD's "we're on your side of the table" positioning &mdash; we carry Anden, Quest, AND Leizig, so we'd rather lose a deal to the right brand than win it with the wrong one.</p>
+                    <p style="margin-top:8px;"><strong>Liking (Elliott's channel relationship):</strong> "Elliott speaks daily with the Leizig team in China &mdash; that's not a marketing line, that's how he handles escalations and pricing. It's why GTD's pricing is what it is. It's also why when something needs tech support, we're two phone calls from the factory, not ten."</p>
+                </div>
+
+                <h3>Klaff Frame Control &mdash; The Referral-Back Move and Related Frames</h3>
+                <p>Oren Klaff's <em>Pitch Anything</em>: frame control is the most important leverage in a sales conversation. The prize frame means <em>you</em> are the prize, not the deal. You're willing to refer the customer to a better fit rather than force a sale. For Leizig:</p>
+
+                <h4>Prize Frame</h4>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; Prize Frame Referral-Back</div>
+                    <p><strong>You:</strong> "Look &mdash; I'm not trying to win every deal, and I'm not going to force Leizig onto your build if it doesn't fit. If you're sized at ~700 PPD single-phase and you need a 30-amp breaker, Anden's A710 with VLGR is genuinely the right answer &mdash; I'll set that up for you. If you're on 230V single-phase at ~500 PPD and you want the published 75/50 derating curves your HVAC engineer is asking for, Quest 506 is the right answer, and I can quote that too. Leizig is the right answer when you're cost-sensitive at high capacity, you're wired for 480V 3-phase, or you care about R32 refrigerant alignment with your broader HVAC stack. If any of those don't apply to you, tell me and we'll look at a different brand."</p>
+                </div>
+
+                <h4>Power Frame</h4>
+                <p>Deflect dominance plays with a counter-frame that keeps authority where you need it: <em>"Quest loyalty is exactly why its price is what it is."</em></p>
+
+                <h4>Time Frame</h4>
+                <p>When a customer tries to stall a decision, put a time cost on delay: <em>"I have until end-of-day; if this needs a week, let's reconvene."</em></p>
+
+                <h4>Analyst Frame</h4>
+                <p>For spec-heavy engineers who want numbers: <em>"Flip to the Performance Curve data, DIN 31001, and ETL ATM number."</em> Land the conversation in the data rather than the narrative.</p>
+
+                <h3>Hormozi Value Equation</h3>
+                <p>Alex Hormozi's Value Equation: <strong>Value = (Dream Outcome &times; Perceived Likelihood of Achievement) &divide; (Time Delay &times; Effort &amp; Sacrifice)</strong>. Maximize the numerator, minimize the denominator.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Hormozi Applied to Leizig</div>
+                    <p><strong>Dream Outcome:</strong> Commercial RH control at 70% of Quest/Anden capital cost, with engineering that customer can trust in front of their insurer and their HVAC engineer.</p>
+                    <p><strong>Perceived Likelihood of Achievement:</strong> Elevated by &rarr; DIN 31001 evidence, ETL certification, R32 supply-chain maturity, Elliott's direct-factory relationship, GTD's service-advocacy role, published Performance Curves.</p>
+                    <p><strong>Time Delay:</strong> Minimized by &rarr; GTD stock availability, Guangzhou shipping batches, Elliott's daily China communication.</p>
+                    <p><strong>Effort &amp; Sacrifice:</strong> Minimized by &rarr; RS485 MODBUS standard (no adapter kit), dual-voltage 208&ndash;277V flexibility (no transformer decisions), shared chassis dimensions (one mounting-template design for LG195/228/335 or for LG508/880).</p>
+                </div>
+
+                <h3>30-Day Follow-Up Cadence for Leizig Commercial Quotes</h3>
+                <p>Jeb Blount's <em>Fanatical Prospecting</em> 30-Day Rule (per GTD Master Sales Framework v2, Ch&nbsp;on Follow-Up) is about prospecting math: "deals closing today came from prospecting activities 30 days ago." Field wisdom extends this to quote cadence &mdash; a commercial quote that's been sitting for 30+ days without disciplined follow-up rarely closes. For Leizig commercial quotes (LG508 and LG880 in particular, often multi-unit):</p>
+                <ul class="bullets">
+                    <li><strong>Day 1:</strong> Send quote + spec sheet PDFs + install sizing summary</li>
+                    <li><strong>Day 3:</strong> Follow-up call &mdash; any questions on spec, install, or delivery timing</li>
+                    <li><strong>Day 7:</strong> Email with Performance Curve Chart tailored to customer's actual room conditions (this is a genuinely useful deliverable, not a nag)</li>
+                    <li><strong>Day 14:</strong> Call &mdash; status check, any blockers</li>
+                    <li><strong>Day 21:</strong> Touch base &mdash; "is the timeline still the same?" Route to Elliott if pricing or tech-support questions have surfaced</li>
+                    <li><strong>Day 30:</strong> Final follow-up. If no close, ask: "Is this project on hold, or have you moved in a different direction? Either way, I'd like to know so I can serve you better next time."</li>
+                </ul>
+            </section>
+
+
+            <!-- CHAPTER 12 -->
+            <section class="chapter" id="ch12">
+                <div class="chapter-label">Chapter 12</div>
+                <h2>3A Reframing &mdash; Leizig Objection Handling</h2>
+                <p class="chapter-intro">Acknowledge &rarr; Associate &rarr; Ask. The 3A framework from the GTD Master Sales Framework v2. Each common Leizig objection gets the three-step treatment &mdash; never dismiss the concern, never oversell, always redirect to a calibrated question that keeps the conversation moving. Some of these are source-honest territory where the right move is "let me check with Elliott" &mdash; and that's a strength, not a weakness.</p>
+
+                <h3>Objection 1: "It's a Chinese brand &mdash; I don't trust the quality"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on "Chinese Brand" Concern</div>
+                    <p><strong>Acknowledge:</strong> "That's a legitimate concern &mdash; country-of-origin has been a real quality-variance issue across a lot of equipment categories over the last two decades, and I wouldn't recommend a no-name Chinese import to you either."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "Here's where Leizig is different &mdash; it's a 35-year industrial thermal-management OEM, not a consumer-goods factory. They've been running their Guangzhou industrial park since 2008, and their core business is enclosure climate control for industrial applications &mdash; vertical farming, food &amp; beverage, automotive, battery energy storage. They carry DIN&nbsp;31001 safety compliance, which is the European industrial-safety framework, and Intertek ETL certification to the same UL 60335-1 and UL 60335-2-40 standards that domestic manufacturers certify against &mdash; report number 240613029GZU-001 issued November 2024. That's the kind of evidence you can put in front of an insurance carrier or AHJ."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "What specifically concerns you &mdash; is it warranty enforcement, parts availability, or long-term build quality? Because I can speak to each one of those differently."</p>
+                </div>
+
+                <h3>Objection 2: "I've never heard of Leizig"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on "Never Heard of Them"</div>
+                    <p><strong>Acknowledge:</strong> "Fair &mdash; they don't have the North American marketing footprint that Quest or Anden have built up over decades. That's the honest truth."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "They're 35&nbsp;years old as a company, and they've been in North American horticultural for the last few years. Elliott has said on sales calls that you'll see Leizig being sold at bigger retailers like GrowGen and Elevated Equipment Supply. They're not a no-name brand, they're just less marketed in the US than Quest or Anden. That's actually part of why the pricing is what it is &mdash; less marketing overhead in the channel, more of the cost savings gets passed to the buyer."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "What would it take for you to feel comfortable &mdash; seeing the Intertek certification document, talking to an existing Leizig customer, visiting a facility that's running them? Any of those we can set up."</p>
+                </div>
+
+                <h3>Objection 3: "What happens if it breaks?"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on Service Concern</div>
+                    <p><strong>Acknowledge:</strong> "That's a central question &mdash; and it should be. Service is what separates equipment you're happy with five years in from equipment that becomes a liability."</p>
+                    <p style="margin-top:8px;"><strong>Associate (Elliott verbatim):</strong> <em>"Because they're trying to get more market share and they know that Quest and Anden are kinda dropping the ball on that end of the business right now, they're very giving on the tech support... for larger orders, they can send people out to do on-site repairs if needed, you know, in the first year, and maybe even a maintenance or something, you know, free on the house."</em> That's Elliott &mdash; he speaks with the Guangzhou team daily. On top of that, the warranty is 1-year full parts-and-labor plus 4-year extended on the sealed system &mdash; condenser, evaporator, compressor. Same structure as Quest's warranty. And GTD sits between you and the manufacturer &mdash; you file claims through us, we handle the escalation."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "What does your current service path look like on your existing climate-control equipment? Do you have an HVAC partner, or do you depend on the manufacturer direct?"</p>
+                </div>
+
+                <h3>Objection 4: "I want a unit with a VFD"</h3>
+                <p>Elliott explicitly positions newer-generation Leizig units as VFD-equipped in multiple sales calls (e.g., <em>"on these units the compressor is on a VFD"</em> and <em>"the new models are VFD drive with variable fan speed"</em>). However, Catalog 202601's Technical Parameters rows do NOT document VFD. The likely explanation: VFD is a 2023 second-generation redesign that the public catalog hasn't yet reflected.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on VFD Question (Route-to-Elliott)</div>
+                    <p><strong>Acknowledge:</strong> "VFD compressors deliver real efficiency gains at part-load, and they're worth asking about &mdash; especially if you're running in variable transpiration conditions where the unit is rarely at full load."</p>
+                    <p style="margin-top:8px;"><strong>Associate (honest):</strong> "On Leizig specifically &mdash; Elliott has told customers on multiple calls that the newer-generation LG-series compressors are on a VFD with variable fan speed. That's in line with Leizig's 2023 second-generation redesign. But the published Catalog 202601 Technical Parameters rows don't call out VFD explicitly, so before I commit to VFD on the specific SKU revision you're looking at, I want to route the question to Elliott to confirm exactly which unit revisions are VFD and which aren't. What the Leizig units absolutely do have as standard is RS485 MODBUS integration &mdash; so if your TrolMaster or Growlink is cycling the unit on and off based on setpoint, you get pseudo-part-load operation through external control regardless of compressor VFD status."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "Let me ping Elliott to confirm VFD status on the specific SKU revision you're quoting &mdash; is that OK? And in the meantime, what's the use case driving the VFD preference?"</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Route VFD Questions, Don't Default Either Way</div>
+                    <p>Do not default to either "yes VFD" OR "no VFD" without factory confirmation on the specific SKU revision. Elliott claims VFD on the newer-generation units on multiple calls; Catalog 202601 Technical Parameters rows don't document it. Most likely the catalog hasn't caught up with the 2023 redesign. Route VFD questions to Elliott so the rep positions accurately against the actual SKU revision shipping.</p>
+                </div>
+
+                <h3>Objection 5: "What's the warranty?"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on Warranty</div>
+                    <p><strong>Acknowledge:</strong> "Warranty is where you figure out whether a brand is going to stand behind the unit in year three when the compressor is three years old."</p>
+                    <p style="margin-top:8px;"><strong>Associate (substantiated):</strong> "Leizig's warranty structure is <em>pretty much the same as Quest and Anden</em> &mdash; Elliott's exact words, and the published Warranty document confirms it. Year one is full parts-and-labor on the whole unit. Years two through five are extended coverage on the sealed system &mdash; that's the condenser, evaporator, and compressor &mdash; parts covered, labor is on the end-user. Non-transferable to subsequent owners. Service has to be performed by an authorized Leizig technician. Warranty extension for repair downtime &mdash; if the unit is out of service for a warranty repair, the clock extends for the duration. Extended-warranty activation requires serial-number registration via the Warranty Application Form at purchase time &mdash; which we handle for you."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "Does 1+4 sealed-system coverage work for your project economics, or are you looking for something longer? If you need extended-service-agreement pricing beyond the 4-year extension, let me know and I can price that separately."</p>
+                </div>
+
+                <h3>Objection 6: "What about R32 refrigerant supply in 5 years?"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on R32 Supply Concern</div>
+                    <p><strong>Acknowledge:</strong> "Valid question &mdash; the refrigerant landscape has shifted twice in the last fifteen years, and it's reasonable to ask whether what you install today is going to be serviceable a decade out."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "R32 has been the standard refrigerant in mini-split air conditioning across Asia-Pacific and Europe for over a decade &mdash; Daikin, Fujitsu, LG Electronics ship it by the millions of units annually. It's distributed in North America by Honeywell under the Solstice brand and by Chemours under Opteon. Johnstone, Baker, Ferguson &mdash; all the major HVAC wholesalers carry it. The EU F-gas regulation trajectory keeps R32 in production through the 2030s. Any HVAC technician with A2L-qualified recovery gear can service an R32 unit &mdash; same as R454B. The service infrastructure is there."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "Does your HVAC partner carry A2L-qualified service tooling? If they're already servicing mini-splits, they're almost certainly set up for R32 already."</p>
+                </div>
+
+                <h3>Objection 7: "Is the LG195 actually ETL-listed?"</h3>
+                <p>This is another source-honest question. The LG195 catalog page shows the ETL badge, but the Intertek ATM document names only LG228/335/508/880.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on LG195 ETL (Honest)</div>
+                    <p><strong>Acknowledge:</strong> "Good question, and here's the straight answer &mdash; the LG195 catalog page shows the ETL badge, but when I pulled up the Intertek Authorization to Mark document that Leizig publishes, it names LG228, LG335, LG508, and LG880 explicitly. LG195 isn't on that specific ATM."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "There may be a separate Intertek report that covers the LG195 that isn't published on Leizig's public website. Or the catalog-page badge may reflect pending certification. I don't want to tell you it's ETL-listed if I can't show you the report number."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "Let me ping Elliott to confirm the ETL status on LG195 specifically &mdash; is that important for your insurance carrier or AHJ? Because if the ETL listing is load-bearing for your approval, we can either wait for the confirmation or move you to LG228 where the certification scope is documented."</p>
+                </div>
+
+                <h3>Objection 8: "The LG228 says 230 on the catalog but 228 on your site &mdash; which is it?"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on Capacity Conflict</div>
+                    <p><strong>Acknowledge:</strong> "You're right &mdash; it's a labeling inconsistency, and it matters for spec precision."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "The Leizig Catalog 202601 Technical Parameters row on the LG228 says 230 pints per day. The GTD product listing has carried the SKU as '228 Pints/Day' historically. Same physical unit, different labeling convention &mdash; the manufacturer catalog value is the authoritative spec. Same story on the LG335 &mdash; catalog says 330, GTD listing says 335. Use the catalog value when you're running sizing math."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "Do you want me to send you the Catalog 202601 spec page for the specific SKU so you have the source-of-truth document for your engineer?"</p>
+                </div>
+
+                <h3>Objection 9: "Can you beat the Quest price?"</h3>
+
+                <div class="callout callout-script">
+                    <!-- Source-verified against elliott_calls_transcripts.txt line 1764-1766; verbatim with disfluencies cleaned. -->
+                    <div class="callout-title">Script &mdash; 3A on Price-Match Request (Elliott verbatim)</div>
+                    <p><strong>Acknowledge:</strong> "Price matters &mdash; and I want you to get the best capital cost I can get you."</p>
+                    <p style="margin-top:8px;"><strong>Associate (Elliott verbatim):</strong> <em>"Usually we cannot get cheaper. I mean, I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can get some sources that maybe are able to get that. And then I'll also check with China and see if they can get me a special deal for you."</em> On Quest and Anden, we're often already at or below channel pricing. On Leizig specifically, Elliott has room to go to the factory directly &mdash; especially on larger orders. That's where the real pricing flex lives."</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "What's the unit count and delivery timeline on your end? If you're looking at three or more LG508s or LG880s, let me route this to Elliott for a factory-direct quote &mdash; that conversation works better with Leizig than with Quest."</p>
+                </div>
+
+                <h3>Objection 10: "I want published 75&deg;F/50%RH derating like Quest does"</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; 3A on Derating Documentation</div>
+                    <p><strong>Acknowledge:</strong> "Right &mdash; that's Quest's strongest documentation advantage, and it's a fair thing to ask about. Your HVAC engineer should be sizing to real-world conditions, not 80/60."</p>
+                    <p style="margin-top:8px;"><strong>Associate:</strong> "Leizig publishes the data, just in a different format. Every LG-series catalog page has a full Performance Curve Chart &mdash; 9 RH columns from 40% to 80%, and 8 temperature rows from 50&deg;F to 85&deg;F &mdash; so you can read the exact capacity at any real-world condition including 75/50. It's a more complete data set than Quest's single 75/50 column; it's just laid out as a 72-cell table rather than a comparison sidebar. I can extract the 75/50 column for the unit you're considering and email it to your engineer directly &mdash; want me to do that?"</p>
+                    <p style="margin-top:8px;"><strong>Ask:</strong> "What conditions is your engineer sizing against? I'll send you the matching capacity from the Performance Curve."</p>
+                </div>
+            </section>
+
+            <!-- CHAPTER 13 -->
+            <section class="chapter" id="ch13">
+                <div class="chapter-label">Chapter 13</div>
+                <h2>Common Customer Questions (FAQ)</h2>
+                <p class="chapter-intro">Ten customer questions that come up routinely on Leizig calls, with word-for-word response scripts. These are for lookup during or right after a call &mdash; copy, adapt, deliver.</p>
+
+                <h3>Q1: What's the difference between Leizig and Quest?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Three main differences. Price &mdash; Leizig runs about 25&ndash;35% below Quest at comparable capacity. Refrigerant &mdash; Leizig is on R32 globally, Quest is transitioning to R454B in North America. Brand recognition &mdash; Quest is the known quantity in NA cultivation, Leizig is a 35-year industrial OEM that's newer to the US horticultural channel. Both are ETL-listed, both have similar warranty structures, both are solid units. The right answer depends on your budget, your voltage, and whether you value the Quest brand-name comfort versus capital efficiency."</p>
+                </div>
+
+                <h3>Q2: Why is Leizig cheaper than Quest and Anden?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Three reasons. First, Leizig's manufacturing footprint is in Guangzhou rather than North America &mdash; different labor and materials economics. Second, GTD buys direct from the factory rather than through a US distributor layer, so we pass the channel savings through. Third, Leizig is actively trying to grow North American market share, so they're pricing aggressively. It's not 'cheap' in the quality sense &mdash; they carry DIN&nbsp;31001 and Intertek ETL certification &mdash; it's 'priced to win market share' from a hungry manufacturer."</p>
+                </div>
+
+                <h3>Q3: Is Leizig made in China?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Manufactured in Guangzhou, China, at Leizig's own industrial park &mdash; Guangzhou Leizig Electro Mechanical Co., Ltd., per the Intertek certification document. Corporate heritage is a 1990 Sydney, Australia founding; the Guangzhou facility opened in 2008. So it's a Chinese-manufactured product from an Australian-founded company, with a 35-year overall operating history."</p>
+                </div>
+
+                <h3>Q4: How long has Leizig been making dehumidifiers?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "The company has been doing industrial thermal management since 1990 &mdash; enclosure cooling, heat exchangers, ventilation, and dehumidification for industrial cabinets. The horticultural-dehumidifier line that we carry is the product of a 2023 redesign &mdash; they called it the 'second-generation dehumidifier' in their catalog timeline. So the company is 35&nbsp;years old; the current LG-series as you see it is a 2023 platform on a much older engineering foundation."</p>
+                </div>
+
+                <h3>Q5: What's the warranty?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "One year full parts-and-labor on the whole unit. Four additional years &mdash; years two through five &mdash; on the sealed system, meaning condenser, evaporator, and compressor. Parts covered on the extension, labor is on the end user. Non-transferable. Same structure as Quest's warranty. Activation requires registering the serial number through the Warranty Application Form at purchase &mdash; we handle that for you."</p>
+                </div>
+
+                <h3>Q6: Can I get parts if something breaks?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Yes. Warranty claims go through Leizig Climate Service &mdash; 1-800-909-1397 is their hotline &mdash; or you file through us at GTD and we handle the escalation. For a qualified claim, Leizig arranges the repair or parts replacement. Because they're trying to grow US market share, they're actually more responsive right now than some of the Thermostor-owned brands &mdash; Elliott speaks with the Guangzhou team daily, and for larger orders they'll send technicians on-site for year-one repairs and free maintenance."</p>
+                </div>
+
+                <h3>Q7: Does this integrate with TrolMaster / Growlink / my controller?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Yes, natively. Every LG-series unit ships with an RS485 MODBUS serial interface as standard equipment &mdash; that's the protocol TrolMaster, Growlink, Argus, and Link4 all speak natively. You can read RH, setpoint, operating state, and fault codes from the controller. You can write setpoint changes and on/off commands. It's built in, not an add-on accessory. There's also a dry-contact input as a secondary interface for simpler humidistat-based control."</p>
+                </div>
+
+                <h3>Q8: What refrigerant does it use? Is that a problem long-term?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "R32 across every LG-series unit. R32 is the global standard for mini-split air conditioning &mdash; Daikin, Fujitsu, LG Electronics have been shipping it by the millions of units for over a decade. Distributed in North America by Honeywell and Chemours. Any HVAC tech with A2L-qualified service gear can charge and service an R32 unit. Long-term serviceability is solid. Different refrigerant than Quest's R454B, but both are lower-GWP HFCs in the same A2L safety class, and both have robust distribution."</p>
+                </div>
+
+                <h3>Q9: Is it ETL-certified?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "The LG228, LG335, LG508, and LG880 are ETL-listed under Intertek Authorization to Mark 240613029GZU-001, issued November 2024. Certified to UL 60335-1 and UL 60335-2-40 &mdash; the same standards domestic manufacturers certify against. The LG195 shows an ETL badge on its catalog page but isn't on that specific ATM document &mdash; I don't want to tell you it's ETL-listed if I can't cite the report. If the LG195 is the SKU you're looking at and ETL scope matters for your insurance or AHJ, let me check with Elliott for verification."</p>
+                </div>
+
+                <h3>Q10: What's the difference between GTD's listing and the Leizig catalog capacity numbers?</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Script</div>
+                    <p><strong>You:</strong> "Two SKUs have a labeling mismatch. GTD's listing for the LG228 reads '228 Pints/Day'; Leizig Catalog 202601 says 230 pints/day. Same unit, different labels &mdash; the manufacturer catalog is the authoritative value. Same story on the LG335 &mdash; GTD lists 335, catalog says 330. If you're sizing against real-world conditions, use the manufacturer catalog value."</p>
+                </div>
+            </section>
+
+
+            <!-- CHAPTER 14 -->
+            <section class="chapter" id="ch14">
+                <div class="chapter-label">Chapter 14</div>
+                <h2>Quick Reference</h2>
+                <p class="chapter-intro">The page you pin to your desk. Master SKU table with manufacturer-authoritative capacity values, sizing cheat sheet at real-world conditions, Elliott contact info, and the thresholds for routing a question up.</p>
+
+                <h3>Master SKU Cheat Sheet (Manufacturer-Authoritative Values)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Capacity (catalog)</th>
+                            <th>Voltage</th>
+                            <th>Amps</th>
+                            <th>CFM</th>
+                            <th>Efficiency</th>
+                            <th>GTD Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>LG195</strong></td><td>195 PPD</td><td>110&ndash;240V 1PH</td><td>10.2A@120V / 5.1A@240V</td><td>600</td><td>7.0 P/kWh</td><td>$2,836.67</td></tr>
+                        <tr><td><strong>LG228</strong></td><td>230 PPD *</td><td>208&ndash;277V 1N</td><td>6.3A@240V / 5.5A@277V</td><td>850</td><td>6.6 P/kWh</td><td>$3,143.33</td></tr>
+                        <tr><td><strong>LG335</strong></td><td>330 PPD *</td><td>208&ndash;277V 1N</td><td>8.8A@240V / 7.7A@277V</td><td>950</td><td>6.8 P/kWh</td><td>$3,531.00</td></tr>
+                        <tr><td><strong>LG508</strong></td><td>508 PPD</td><td>208&ndash;277V 1N</td><td>13.5A@240V / 11.8A@277V</td><td>1500</td><td>6.8 P/kWh</td><td>$5,885.00</td></tr>
+                        <tr><td><strong>LG880</strong></td><td>880 PPD</td><td>380&ndash;480V 3PH</td><td>9.5A@400V / 8.0A@480V</td><td>2500</td><td>6.6 P/kWh</td><td>$10,331.00</td></tr>
+                    </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--text-light); margin-top:-8px;">* GTD's listings display these as "228 PPD" and "335 PPD" respectively. Manufacturer catalog values are 230 and 330. Use catalog values in sizing math.</p>
+
+                <h3>Sizing Cheat Sheet at Real-World Conditions</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Typical Room Condition</th><th>Recommended Model (60&ndash;80% derated output)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Single 5&times;5 or 10&times;10 tent, 120V</td><td>LG195</td></tr>
+                        <tr><td>Dry/cure room, 60&ndash;65&deg;F, 150 PPD load</td><td>LG195 (195 PPD nominal, 117&ndash;130 @ 60/60)</td></tr>
+                        <tr><td>Single commercial flower room, ~250 PPD load, 240V</td><td>LG228</td></tr>
+                        <tr><td>Single flower room, 350 PPD load, 277V</td><td>LG335 (or LG508 for headroom)</td></tr>
+                        <tr><td>Large commercial flower room, 500 PPD load</td><td>LG508</td></tr>
+                        <tr><td>Warehouse cultivation, 850+ PPD load, 480V 3PH</td><td>LG880</td></tr>
+                        <tr><td>Warehouse, 850+ PPD, 208&ndash;277V single-phase only</td><td>Two LG508 in parallel (not LG880 &mdash; wrong voltage class)</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Voltage Decision Tree</h3>
+                <ul class="bullets">
+                    <li><strong>Customer has 120V only:</strong> LG195</li>
+                    <li><strong>Customer has 240V single-phase:</strong> LG195, LG228, LG335, or LG508</li>
+                    <li><strong>Customer has 277V single-phase:</strong> LG228, LG335, or LG508</li>
+                    <li><strong>Customer has 480V 3-phase:</strong> LG880 (the only 3-phase SKU)</li>
+                    <li><strong>Customer is mixing voltage across sites:</strong> LG228 / LG335 / LG508 &mdash; the 208&ndash;277V flexibility auto-adjusts</li>
+                </ul>
+
+                <h3>Elliott Contact &mdash; When to Loop Him In</h3>
+
+                <div class="featured-section" style="background:linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%); border:1px solid rgba(46,125,50,0.15); border-radius:var(--radius-md); padding:24px 28px; margin:24px 0; box-shadow:var(--shadow-sm);">
+                    <p style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--medium-green); letter-spacing:1px; margin-bottom:8px;">Elliott Pool</p>
+                    <p><strong>Green Thumb Depot &mdash; Leizig Channel Lead</strong></p>
+                    <p style="margin-top:10px;"><strong>Phone:</strong> 619-514-3793</p>
+                    <p><strong>Email:</strong> Elliott@GreenThumbDepot.com</p>
+                    <p style="margin-top:16px; font-size:13px; color:var(--text-secondary);">Elliott has a direct daily line to the Guangzhou factory team. Route to him when the conversation needs factory-level visibility.</p>
+                </div>
+
+                <h4>Always loop in Elliott for:</h4>
+                <ul class="bullets">
+                    <li>Any LG508 or LG880 commercial quote &mdash; the flagship-class pricing has the most factory-direct flex</li>
+                    <li>Any price-match inquiry (Elliott has room to go to factory; reps typically don't)</li>
+                    <li>Any customer claim about VFD Leizig models (catalog doesn't document VFD &mdash; verify before committing)</li>
+                    <li>Any LG195 ETL-scope question (certification scope ambiguity &mdash; Elliott can confirm separate reports)</li>
+                    <li>Any multi-unit deployment (3+ units) or multi-site cultivation account</li>
+                    <li>Any MCA/MOP/breaker sizing question beyond the calculated estimates in Ch&nbsp;10</li>
+                    <li>Any refrigerant-charge-quantity question (catalog doesn't publish)</li>
+                    <li>Any compressor-brand question (catalog doesn't name)</li>
+                    <li>Any request for onsite tech support or free year-one maintenance (Elliott negotiates these directly)</li>
+                </ul>
+
+                <h3>Source-of-Truth Document List</h3>
+                <ul class="bullets">
+                    <li><strong>Leizig Catalog 202601</strong> &mdash; leizigclimate.com/wp-content/uploads/2026/01/PRODUCT-CATALOGUE-202601-.pdf (primary spec source)</li>
+                    <li><strong>Leizig Warranty 2025</strong> &mdash; leizigclimate.com/wp-content/uploads/2025/11/Warranty_leizig2025.pdf</li>
+                    <li><strong>Intertek ETL ATM 240613029GZU-001</strong> &mdash; covers LG228/335/508/880 under UL 60335-1/UL 60335-2-40, issued 8 Nov 2024</li>
+                    <li><strong>leizigclimate.com/index.php/d2/</strong> &mdash; Standard Dehumidifier product index</li>
+                    <li><strong>leizig.com / leizig.com/en/</strong> &mdash; corporate site (leizig.com/en/ reachable HTTP 200; www.leizig.com has SSL hostname-mismatch on www subdomain &mdash; use bare leizig.com or leizigclimate.com)</li>
+                </ul>
+
+                <h3>Cross-Sell Opportunities</h3>
+                <div class="crosssell-grid">
+                    <div class="crosssell-card">
+                        <h5>Controllers &amp; Integration</h5>
+                        <ul>
+                            <li>TrolMaster Hydro-X Pro (RS485 MODBUS native to Leizig)</li>
+                            <li>Growlink Ecosystem (MODBUS-compatible)</li>
+                            <li>Argus Titan Controls (MODBUS-compatible)</li>
+                            <li>Link4 iGrow systems (MODBUS-compatible)</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Filters &amp; Drain Kits</h5>
+                        <ul>
+                            <li>FT311 MERV-11 replacement (LG195/228/335 small chassis)</li>
+                            <li>FT313 MERV-13 replacement (LG195/228/335 small chassis)</li>
+                            <li>FT411 MERV-11 replacement (LG508/880 large chassis)</li>
+                            <li>FT413 MERV-13 replacement (LG508/880 large chassis)</li>
+                            <li>DK3 Drain Kit (LG195/228/335)</li>
+                            <li>DK4 Drain Kit (LG508/880)</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Install Accessories</h5>
+                        <ul>
+                            <li>Condensate pumps (if no floor drain)</li>
+                            <li>Threaded-rod ceiling suspension kits</li>
+                            <li>P-trap plumbing fittings (3/4&Prime; NPT)</li>
+                            <li>A2L-qualified refrigerant service kits (for installer)</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Complementary Climate Equipment</h5>
+                        <ul>
+                            <li>Anden AS35FP or AS150 steam humidifier (for dry-climate veg rooms)</li>
+                            <li>Canna Cooler fan coils (for sensible heat management)</li>
+                            <li>CO2 enrichment controllers (integrates with TrolMaster/Growlink stack)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 15 -->
+            <section class="chapter" id="ch15">
+                <div class="chapter-label">Chapter 15</div>
+                <h2>Gap Report &mdash; Known Limitations, Conflicts, and Caveats</h2>
+                <p class="chapter-intro">This chapter documents every known discrepancy between manufacturer source, distributor listings, and Elliott's verbal positioning. Source-honest selling requires that the rep knows these before the customer surfaces them. All items trace to _CAUTIONS.md and the per-product source files.</p>
+
+                <h3>1. Capacity Label Conflicts (GTD vs. Manufacturer)</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">LG228: GTD lists "228 Pints/Day" &mdash; Catalog says "230 Pints/Day"</div>
+                    <p>Leizig Catalog 202601 Technical Parameters row for the LG228 explicitly states "230 Pints/Day." GTD's product listing uses "228 Pints/Day." Same physical unit, historical labeling inconsistency. <strong>Use 230 PPD in sizing math.</strong> Use "LG228 / 228 PPD" only when referencing the SKU name as listed. Surface the conflict to customers proactively when they're sizing to precision.</p>
+                </div>
+                <div class="callout callout-warning">
+                    <div class="callout-title">LG335: GTD lists "335 Pints/Day" &mdash; Catalog says "330 Pints/Day"</div>
+                    <p>Same pattern. Catalog Technical Parameters row says 330 PPD. GTD (and other distributors) list 335 PPD. Manufacturer value is authoritative; use 330 in precision work.</p>
+                </div>
+
+                <h3>2. LG195 ETL Certification Scope</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Catalog page shows ETL badge &mdash; Intertek ATM doesn't list LG195</div>
+                    <p>The LG195 catalog page displays the ETL mark in the product-mark row. The only Intertek Authorization to Mark that Leizig publishes, ATM&nbsp;240613029GZU-001 (issued 8&nbsp;Nov&nbsp;2024), explicitly names only LG228, LG335, LG508, and LG880. LG195 is not on that document. Possible explanations: (a) a separate Intertek report exists for LG195 and hasn't been published on leizigclimate.com, (b) the catalog-page badge is aspirational or pending, or (c) LG195 is covered under a different Intertek scope document.</p>
+                    <p style="margin-top:8px;"><strong>Rep action:</strong> Do NOT assert "LG195 is ETL-listed" to a customer as an unqualified fact. If ETL listing is a customer requirement (insurance carrier, AHJ, institutional buyer), <strong>route to Elliott for factory verification before quoting.</strong></p>
+                </div>
+
+                <h3>3. No Published MCA / MOP / Recommended Breaker Sizing</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Leizig does NOT publish per-SKU MCA/MOP values</div>
+                    <p>Quest and Anden both publish MCA (Minimum Circuit Ampacity) and MOP (Maximum Overcurrent Protection) values in their spec sheets. Leizig Catalog 202601 Technical Parameters rows publish voltage, phase, Hz, power, and current draw &mdash; but not MCA/MOP or recommended breaker size. Electricians sizing Leizig circuits have to calculate from published current draw using NEC 440.22 (compressor branch circuits; 1.25&times; for continuous compressor loads). See Ch&nbsp;10 for calculated estimates &mdash; but <strong>these are estimates, not manufacturer-published values</strong>. Defer to licensed electrician on the final circuit spec.</p>
+                </div>
+
+                <h3>4. No Named Compressor Brand or Type</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Compressor manufacturer and type: [NOT FOUND IN SOURCE]</div>
+                    <p>Catalog 202601 does not name the compressor brand (Copeland / Danfoss / Daikin / other) or compressor type (scroll / rotary / reciprocating) for any LG-series SKU. This is a common ask from HVAC engineers and commercial cultivators with existing compressor-service relationships. Route to Elliott for factory confirmation if a customer requires this.</p>
+                </div>
+
+                <h3>5. No Published Refrigerant Charge Quantity</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Refrigerant charge (lb/oz): [NOT FOUND IN SOURCE]</div>
+                    <p>Catalog 202601 specifies R32 refrigerant but does not publish the per-SKU charge quantity. Required for some local code filings and for refrigerant leak-detection baseline. Route to Elliott for factory confirmation if a customer requires this.</p>
+                </div>
+
+                <h3>6. No Explicit Operating Humidity Range</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Operating humidity minimum setpoint: [NOT PUBLISHED as a dedicated spec line]</div>
+                    <p>Catalog 202601 does not publish an "Operating Humidity Range" or "Minimum Humidity Setpoint" as a standalone Technical Parameters row. The Performance Curve Chart extends to 40%RH at the upper temperature rows, implicitly indicating the published operating envelope &mdash; but a customer asking for an explicit minimum RH setpoint spec will not find it in the catalog. Inferred operating range from the Performance Curves: 40&ndash;80%RH at 65&deg;F and above; capacity curve cuts off below 40%RH even at high temperatures.</p>
+                </div>
+
+                <h3>7. Corporate Entity Ambiguity</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Leizig Technologies Group vs. Guangzhou Leizig Electro Mechanical Co., Ltd.</div>
+                    <p>The 2025 warranty document is signed by "LEIZIG TECHNOLOGIES GROUP." The Intertek ATM names "Guangzhou Leizig Electro Mechanical Co., Ltd." as the manufacturer. The leizigclimate.com homepage includes an "Investor Relations" navigation link, suggesting a related entity with public-market structure. These may all be the same corporate group under different trade names; they may also be distinct legal entities within a larger holding structure. <strong>Do NOT make public-company or IPO-related claims about Leizig unless separately verified.</strong> For warranty-claim purposes, use the entity signing the warranty document (Leizig Technologies Group) as the obligated party. For regulatory or ETL purposes, use Guangzhou Leizig Electro Mechanical as the manufacturer of record.</p>
+                </div>
+
+                <h3>8. Elliott Sales Claims NOT Substantiated by Manufacturer</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">Claims to NOT repeat as manufacturer fact</div>
+                    <p><strong>"Tesla as customer":</strong> Not on leizigclimate.com, leizig.com, Catalog 202601, or any published Leizig material. Elliott cites tech-sector customers in transcripts. Use Elliott's verbatim quote (attributed) if directly asked; add the caveat that Leizig does not publicly list customer names. Do NOT state "Tesla is a Leizig customer" as a factual claim.</p>
+                    <p style="margin-top:8px;"><strong>"Newer Leizig units are VFD-driven":</strong> Elliott positions newer-generation Leizig units as VFD-equipped in multiple sales calls (e.g., <em>"on these units the compressor is on a VFD"</em> and <em>"the new models are VFD drive with variable fan speed"</em>). However, Catalog 202601's Technical Parameters rows do NOT document VFD. The likely explanation: VFD is a 2023 second-generation redesign that the public catalog hasn't yet reflected. <strong>Rep action:</strong> before quoting VFD as a feature, call Elliott to confirm the specific SKU revision. Don't default to either "yes VFD" OR "no VFD" &mdash; route the question.</p>
+                    <p style="margin-top:8px;"><strong>"30 years in China":</strong> Catalog timeline is explicit: founding was 1990 Sydney Australia; Guangzhou industrial park opened 2008. That's ~18 years of China operations and ~35 years of overall corporate history. Elliott's "30 years in China" conflates the two. Correct to "35 years as a corporate entity; 18 years in Guangzhou" when accuracy matters.</p>
+                </div>
+
+                <h3>9. Elliott Sales Claim SUBSTANTIATED by Manufacturer</h3>
+                <div class="callout callout-data">
+                    <div class="callout-title">"Warranty pretty much the same as Quest and Anden" &mdash; Confirmed</div>
+                    <p>Leizig Warranty 2025 document structure: 1-year full parts-and-labor + 4-year extended on sealed system (condenser, evaporator, compressor). This parallels Quest / Therma-Stor's "1-year parts &amp; labor + 4-year extended on sealed system" structure closely. Elliott's parity claim is correct. One detail to surface in objection handling rather than gloss over: Leizig's extended-warranty labor is explicitly "borne by the user" per the warranty document. Quest and Anden have similar labor treatment on extended coverage.</p>
+                </div>
+
+                <h3>10. Reference-Install Program &mdash; Not Published</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">No public reference-install directory; route reference-install requests to Elliott</div>
+                    <p>Only <strong>GrowGeneration</strong> and <strong>Elevated Equipment Supply</strong> are substantiated as Leizig resale channels in Elliott's own words (transcript line 1605). Names like Trimleaf, HTG Supply, Hydrobuilder, NorthStar Cultivation do NOT appear in the transcript and should NOT be cited as Leizig distributors to customers. Leizig does not publish a customer reference-install directory. If a customer asks "who else is running Leizig?" &mdash; route the request to Elliott directly; he has factory visibility that isn't in any public document.</p>
+                </div>
+
+                <h3>11. leizig.com SSL Certificate Status</h3>
+                <div class="callout callout-warning">
+                    <div class="callout-title">leizig.com/en/ is reachable (HTTP 200); www subdomain hostname-mismatch</div>
+                    <p>leizig.com/en/ is reachable (HTTP 200); www.leizig.com has an SSL hostname-mismatch on the www subdomain. Prefer the bare leizig.com or leizigclimate.com domains. Use leizigclimate.com (the NA-facing brand site) as the primary reference URL in customer-facing communications &mdash; Catalog, warranty, and ETL documents are all hosted there.</p>
+                </div>
+
+                <h3>Final Source-Honesty Summary</h3>
+                <p>This guide operates on a strict source hierarchy:</p>
+                <ol style="font-size:14.5px; color:var(--text-secondary); line-height:1.75; padding-left:24px;">
+                    <li><strong>Primary:</strong> Leizig Catalog 202601 Technical Parameters rows (authoritative for specs)</li>
+                    <li><strong>Primary:</strong> Leizig Warranty 2025 PDF (authoritative for warranty terms)</li>
+                    <li><strong>Primary:</strong> Intertek ATM 240613029GZU-001 (authoritative for ETL scope)</li>
+                    <li><strong>Secondary:</strong> leizigclimate.com product pages (cross-check; note known conflicts on width)</li>
+                    <li><strong>Tertiary:</strong> Elliott's transcripts (use verbatim where cited; distinguish verified vs. unverified claims per tables above)</li>
+                    <li><strong>Pricing only:</strong> greenthumbdepot.com (MSRP; not a spec source)</li>
+                </ol>
+                <p>Any spec value in this guide that is not traceable to (1), (2), (3), or (4) is either flagged <code>[NOT FOUND IN SOURCE]</code> or attributed to Elliott with a verification caveat. If you find a spec in this guide that you cannot trace to one of those sources, flag it &mdash; we update the guide, not the customer quote.</p>
+            </section>
+
+        </div>
+
+        <button class="back-to-top" id="backToTop">&uarr;</button>
+    </main>
+
+    <script>
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.chapter');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progress').textContent = Math.round(scrolled) + '%';
+
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const collapsibleHeaders = document.querySelectorAll('.collapsible-header');
+        collapsibleHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const parent = header.parentElement;
+                parent.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

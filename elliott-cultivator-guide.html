@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elliott's Guide to Selling to Cultivators &mdash; Green Thumb Depot</title>
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            --dark-green: #1B5E20;
+            --medium-green: #2E7D32;
+            --bright-green: #43A047;
+            --light-green: #C8E6C9;
+            --pale-green: #F1F8F2;
+            --accent: #F57C00;
+            --accent-dark: #E65100;
+            --light-accent: #FFE0B2;
+            --text: #1a1a1a;
+            --text-secondary: #424242;
+            --text-light: #757575;
+            --border: #E0E0E0;
+            --border-light: #F5F5F5;
+            --blue: #1565C0;
+            --red: #D32F2F;
+            --sidebar-w: 280px;
+            --header-h: 64px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background:#fafafa; color:var(--text); line-height:1.6;
+        }
+
+        /* ============================================
+           FIXED HEADER
+           ============================================ */
+        header {
+            position:fixed; top:0; left:0; right:0; height:var(--header-h);
+            background:#fff; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; padding:0 40px;
+            z-index:1000; box-shadow:var(--shadow-xs);
+        }
+        header h1 {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-title {
+            font-size:20px; font-weight:700; color:var(--dark-green);
+            letter-spacing:-0.5px;
+        }
+        .header-spacer { flex:1; }
+        .progress-circle {
+            width:40px; height:40px; border-radius:50%;
+            background:var(--pale-green); border:2px solid var(--medium-green);
+            display:flex; align-items:center; justify-content:center;
+            font-size:11px; font-weight:700; color:var(--dark-green);
+        }
+
+        /* ============================================
+           SIDEBAR NAVIGATION
+           ============================================ */
+        .sidebar {
+            position:fixed; left:0; top:var(--header-h); width:var(--sidebar-w);
+            height:calc(100vh - var(--header-h)); background:#fff;
+            border-right:1px solid var(--border-light);
+            overflow-y:auto; z-index:100; padding:24px 0;
+        }
+        .sidebar::-webkit-scrollbar { width:4px; }
+        .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+        .nav-label {
+            font-size:10px; font-weight:700; text-transform:uppercase;
+            color:var(--text-light); letter-spacing:1.5px;
+            padding:0 20px; margin-bottom:12px;
+        }
+        .sidebar nav a {
+            display:flex; align-items:center; gap:12px;
+            padding:10px 20px; color:var(--text-secondary);
+            text-decoration:none; font-size:13.5px; font-weight:500;
+            border-left:3px solid transparent;
+            transition: var(--transition); margin:1px 0;
+        }
+        .sidebar nav a:hover {
+            background:rgba(46,125,50,0.06); color:var(--dark-green);
+            border-left-color:rgba(46,125,50,0.3);
+        }
+        .sidebar nav a.active {
+            background:rgba(46,125,50,0.08); color:var(--dark-green);
+            border-left-color:var(--accent); font-weight:600;
+        }
+        .ch-num {
+            display:flex; align-items:center; justify-content:center;
+            width:26px; height:26px; min-width:26px;
+            background:var(--light-green); border-radius:8px;
+            font-size:11px; font-weight:700; color:var(--medium-green);
+            transition: var(--transition);
+        }
+        .sidebar nav a.active .ch-num {
+            background:var(--accent); color:#fff;
+        }
+        .sidebar nav a:hover .ch-num {
+            background:var(--medium-green); color:#fff;
+        }
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: calc(var(--header-h) + 3px);
+            min-height:100vh;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(160deg, #0D3B10 0%, var(--dark-green) 30%, var(--medium-green) 70%, #388E3C 100%);
+            color:#fff; padding:100px 80px 80px; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-200px; right:-100px;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(245,124,0,0.12) 0%, transparent 70%);
+            border-radius:50%; animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content:''; position:absolute; bottom:-150px; left:-50px;
+            width:400px; height:400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius:50%;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); opacity:0.8; }
+            100% { transform: translate(-30px,20px) scale(1.1); opacity:1; }
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-eyebrow {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            letter-spacing:2.5px; color:rgba(255,255,255,0.6);
+            margin-bottom:16px;
+        }
+        .hero h1 {
+            font-size:48px; font-weight:800; margin-bottom:16px;
+            letter-spacing:-1px; line-height:1.1;
+        }
+        .hero .tagline {
+            font-size:20px; font-weight:300; opacity:0.9;
+            margin-bottom:32px; line-height:1.6; max-width:640px;
+        }
+        .hero-stats {
+            display:flex; gap:32px; flex-wrap:wrap; margin-top:32px;
+        }
+        .hero-stat {
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:var(--radius-md); padding:16px 24px;
+            backdrop-filter:blur(8px);
+        }
+        .hero-stat .num { font-size:28px; font-weight:800; display:block; }
+        .hero-stat .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+        .hero-meta {
+            margin-top:32px; display:flex; gap:24px; flex-wrap:wrap;
+            font-size:12px; opacity:0.5;
+        }
+        .hero-meta span { display:flex; align-items:center; gap:6px; }
+
+        /* ============================================
+           VERIFIED BANNER
+           ============================================ */
+        .verified-banner {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-bottom: 1px solid rgba(46,125,50,0.2);
+            padding: 14px 60px;
+            font-size: 12.5px; color: var(--dark-green);
+            text-align: center;
+        }
+        .verified-banner strong { font-weight: 700; }
+
+        /* ============================================
+           CONTENT WRAPPER
+           ============================================ */
+        .content {
+            max-width:820px; margin:0 auto; padding:48px 60px 100px;
+        }
+
+        /* ============================================
+           CHAPTERS
+           ============================================ */
+        .chapter {
+            padding-top:48px; margin-bottom:32px;
+            padding-bottom:48px; position:relative;
+        }
+        .chapter + .chapter {
+            border-top: 1px solid var(--border-light);
+        }
+        .chapter-label {
+            display:inline-flex; align-items:center; gap:6px;
+            background: linear-gradient(135deg, var(--dark-green), var(--medium-green));
+            color:#fff; font-size:10px; font-weight:700; padding:4px 14px;
+            border-radius:20px; text-transform:uppercase; letter-spacing:1.5px;
+            margin-bottom:16px; box-shadow: var(--shadow-sm);
+        }
+        .chapter h2 {
+            font-size:34px; font-weight:800; color:var(--dark-green);
+            margin-bottom:8px; letter-spacing:-0.5px; line-height:1.2;
+            position:relative; padding-bottom:16px;
+        }
+        .chapter h2::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:48px; height:3px; border-radius:2px;
+            background: linear-gradient(90deg, var(--accent), rgba(245,124,0,0.2));
+        }
+        .chapter h3 {
+            font-size:22px; font-weight:700; color:var(--text);
+            margin:40px 0 16px; padding-top:24px;
+        }
+        .chapter h3:first-of-type { padding-top:0; }
+        .chapter h4 {
+            font-size:17px; font-weight:700; color:var(--text-secondary);
+            margin:28px 0 10px;
+        }
+        .chapter-intro {
+            font-size:16px; color:var(--text-secondary); margin-bottom:32px;
+            padding-bottom:24px; border-bottom:2px solid var(--light-green);
+            line-height:1.8;
+        }
+        p { margin-bottom:16px; font-size:15px; line-height:1.85; }
+        ul.bullets { margin: 16px 0 16px 24px; }
+        ul.bullets li { margin-bottom: 8px; line-height: 1.7; font-size: 14.5px; color: var(--text-secondary); }
+
+        /* ============================================
+           CALLOUT BOXES
+           ============================================ */
+        .callout {
+            border-radius:var(--radius-md); padding:24px 28px;
+            margin:28px 0; position:relative;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .callout:hover { box-shadow: var(--shadow-md); transform:translateY(-1px); }
+        .callout-title {
+            font-size:11px; font-weight:700; text-transform:uppercase;
+            letter-spacing:1.2px; margin-bottom:10px; display:flex;
+            align-items:center; gap:8px;
+        }
+        .callout p:last-child { margin-bottom:0; }
+
+        /* Elliott Says */
+        .callout-elliott {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border-left:4px solid var(--medium-green);
+            border:1px solid rgba(46,125,50,0.15);
+            border-left:4px solid var(--medium-green);
+        }
+        .callout-elliott .callout-title { color:var(--dark-green); }
+        .callout-elliott .callout-title::before {
+            content:""; display:inline-flex; align-items:center; justify-content:center;
+            width:22px; height:22px; background:var(--medium-green); border-radius:50%;
+            font-size:10px; color:#fff; font-weight:800;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+        .callout-elliott em { color:var(--dark-green); font-style:italic; }
+
+        /* Script */
+        .callout-script {
+            background:#fff; border:1px solid rgba(27,94,32,0.12);
+            border-top:3px solid var(--dark-green);
+        }
+        .callout-script .callout-title { color:var(--dark-green); }
+        .callout-script .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--dark-green); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Pro Tip */
+        .callout-tip {
+            background: linear-gradient(135deg, var(--light-accent) 0%, #FFF8F0 100%);
+            border:1px solid rgba(245,124,0,0.15);
+            border-left:4px solid var(--accent);
+        }
+        .callout-tip .callout-title { color:var(--accent-dark); }
+        .callout-tip .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--accent); border-radius:50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Warning */
+        .callout-warning {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F5 100%);
+            border:1px solid rgba(211,47,47,0.12);
+            border-left:4px solid var(--red);
+        }
+        .callout-warning .callout-title { color:#C62828; }
+        .callout-warning .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--red); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Data */
+        .callout-data {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F5F9FF 100%);
+            border:1px solid rgba(21,101,192,0.12);
+            border-left:4px solid var(--blue);
+        }
+        .callout-data .callout-title { color:#0D47A1; }
+        .callout-data .callout-title::before {
+            content:""; display:inline-block; width:20px; height:20px;
+            background: var(--blue); border-radius:4px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z'/%3E%3C/svg%3E");
+            background-size: 12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* Featured Section (Elliott) */
+        .featured-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8F2 100%);
+            border:1px solid rgba(46,125,50,0.15);
+            border-radius:var(--radius-md);
+            padding:32px 36px;
+            margin:32px 0;
+            box-shadow: var(--shadow-sm);
+            position:relative;
+        }
+        .featured-section::before {
+            content:''; position:absolute; top:0; left:0; right:0;
+            height:4px; background:linear-gradient(90deg, var(--dark-green), var(--accent));
+            border-radius:var(--radius-md) var(--radius-md) 0 0;
+        }
+        .featured-section h3 {
+            color:var(--dark-green); margin-top:0;
+        }
+        .featured-section .role {
+            font-size:12px; font-weight:700; text-transform:uppercase;
+            color:var(--medium-green); letter-spacing:1px; margin-bottom:8px;
+        }
+        .featured-section .contact-info {
+            display:flex; gap:24px; flex-wrap:wrap;
+            margin:24px 0; font-size:13px;
+        }
+        .contact-item {
+            display:flex; flex-direction:column;
+        }
+        .contact-label {
+            font-weight:700; color:var(--text-light); font-size:11px;
+            text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;
+        }
+        .contact-value {
+            color:var(--dark-green); font-weight:500;
+        }
+
+        /* ============================================
+           STAT CARDS
+           ============================================ */
+        .stat-row { display:flex; gap:16px; margin:28px 0; flex-wrap:wrap; }
+        .stat-card {
+            flex:1; min-width:140px; background:#fff;
+            border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition: var(--transition); position:relative; overflow:hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+        }
+        .stat-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .stat-card .stat-num {
+            font-size:36px; font-weight:800; color:var(--dark-green);
+            letter-spacing:-1px; line-height:1;
+        }
+        .stat-card .stat-label {
+            font-size:11px; color:var(--text-light); margin-top:8px;
+            text-transform:uppercase; letter-spacing:0.8px; font-weight:600;
+        }
+
+        /* ============================================
+           PROGRESS BARS
+           ============================================ */
+        .progress-item { margin:10px 0; }
+        .progress-label {
+            font-size:13px; font-weight:600; margin-bottom:4px;
+            display:flex; justify-content:space-between;
+            color:var(--text-secondary);
+        }
+        .progress-label span:last-child { font-weight:700; color:var(--dark-green); }
+        .progress-bar {
+            height:28px; background:var(--border-light); border-radius:14px;
+            overflow:hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .progress-fill {
+            height:100%; border-radius:14px; display:flex; align-items:center;
+            padding-left:12px; font-size:11px; color:#fff; font-weight:700;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fill-green {
+            background: linear-gradient(90deg, var(--dark-green), var(--bright-green));
+            box-shadow: 0 2px 8px rgba(27,94,32,0.3);
+        }
+        .fill-accent {
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            box-shadow: 0 2px 8px rgba(245,124,0,0.3);
+        }
+
+        /* ============================================
+           TABLES
+           ============================================ */
+        table {
+            width:100%; border-collapse:separate; border-spacing:0;
+            margin:24px 0; font-size:14px;
+            border-radius:var(--radius-md); overflow:hidden;
+            box-shadow: var(--shadow-sm); border:1px solid var(--border-light);
+        }
+        thead { background: linear-gradient(135deg, var(--dark-green), var(--medium-green)); }
+        th {
+            padding:14px 18px; text-align:left; font-weight:600;
+            font-size:12px; color:#fff; text-transform:uppercase;
+            letter-spacing:0.5px;
+        }
+        td {
+            padding:12px 18px; border-bottom:1px solid var(--border-light);
+            color:var(--text-secondary);
+        }
+        tbody tr { transition: var(--transition); background:#fff; }
+        tbody tr:nth-child(even) { background:var(--pale-green); }
+        tbody tr:hover { background:rgba(46,125,50,0.06); }
+        tbody tr:last-child td { border-bottom:none; }
+
+        /* ============================================
+           COLLAPSIBLE SECTIONS
+           ============================================ */
+        .collapsible {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); margin:16px 0;
+            overflow:hidden; box-shadow:var(--shadow-xs);
+            transition: var(--transition);
+        }
+        .collapsible:hover { box-shadow:var(--shadow-sm); }
+        .collapsible-header {
+            padding:16px 24px; cursor:pointer; font-weight:600; font-size:15px;
+            display:flex; justify-content:space-between; align-items:center;
+            background:#fff; user-select:none; transition:var(--transition);
+            color:var(--text);
+        }
+        .collapsible-header:hover {
+            background:var(--pale-green); color:var(--dark-green);
+        }
+        .collapsible-header .arrow {
+            display:flex; align-items:center; justify-content:center;
+            width:28px; height:28px; border:1px solid var(--border);
+            border-radius:var(--radius-sm); font-size:11px;
+            transition:var(--transition); color:var(--text-light);
+            flex-shrink:0;
+        }
+        .collapsible.open .arrow {
+            transform:rotate(90deg); background:var(--dark-green);
+            color:#fff; border-color:var(--dark-green);
+        }
+        .collapsible-body {
+            padding:0 24px 24px; display:none;
+            border-top:1px solid var(--border-light);
+            padding-top:20px;
+        }
+        .collapsible.open .collapsible-body { display:block; }
+
+        /* ============================================
+           CROSS-SELL GRID
+           ============================================ */
+        .crosssell-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+        .crosssell-card {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:20px;
+            box-shadow:var(--shadow-sm); transition:var(--transition);
+            position:relative; overflow:hidden;
+        }
+        .crosssell-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--medium-green), var(--bright-green));
+        }
+        .crosssell-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+        .crosssell-card h5 {
+            font-size:15px; color:var(--dark-green); margin-bottom:12px; font-weight:700;
+        }
+        .crosssell-card ul { margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary); }
+        .crosssell-card li { margin:6px 0; line-height:1.6; }
+        .crosssell-card li::marker { color:var(--accent); }
+
+        /* ============================================
+           CHECKLIST
+           ============================================ */
+        .checklist { list-style:none; padding:0; margin:20px 0; }
+        .checklist li {
+            padding:10px 0 10px 36px; position:relative; font-size:14px;
+            border-bottom:1px solid var(--border-light); color:var(--text-secondary);
+        }
+        .checklist li::before {
+            content:""; position:absolute; left:4px; top:12px;
+            width:18px; height:18px; border:2px solid var(--medium-green);
+            border-radius:4px;
+        }
+
+        /* ============================================
+           PERSONA CARD
+           ============================================ */
+        .persona-card {
+            background:#fff; border:1px solid var(--border-light);
+            border-radius:var(--radius-md); padding:24px 28px;
+            box-shadow:var(--shadow-sm); margin:20px 0;
+            border-left: 4px solid var(--medium-green);
+        }
+        .persona-card h4 {
+            color: var(--dark-green); font-size: 18px; margin: 0 0 8px 0;
+        }
+        .persona-card .persona-tag {
+            display: inline-block; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: var(--accent-dark); background: var(--light-accent);
+            padding: 3px 10px; border-radius: 12px; margin-right: 8px;
+        }
+        .persona-card .persona-meta {
+            font-size: 12.5px; color: var(--text-light); margin-bottom: 12px;
+        }
+        .persona-card ul { margin: 12px 0 0 20px; font-size: 13.5px; color: var(--text-secondary); }
+        .persona-card ul li { margin-bottom: 6px; line-height: 1.65; }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position:fixed; bottom:32px; right:32px;
+            width:48px; height:48px; background:var(--dark-green);
+            color:#fff; border:none; border-radius:50%; font-size:18px;
+            cursor:pointer; opacity:0; visibility:hidden;
+            transition:var(--transition); box-shadow:var(--shadow-lg);
+        }
+        .back-to-top:hover { background:var(--medium-green); transform:translateY(-3px); }
+        .back-to-top.show { opacity:1; visibility:visible; }
+
+        /* Responsive */
+        @media (max-width:1200px) {
+            .sidebar { width:240px; }
+            .main { margin-left:240px; }
+            .content { padding:48px 40px 100px; }
+        }
+        @media (max-width:768px) {
+            .sidebar { width:200px; }
+            .main { margin-left:200px; }
+            header { padding:0 20px; }
+            .hero { padding:60px 30px 40px; }
+            .hero h1 { font-size:36px; }
+            .content { padding:32px 24px 80px; }
+            .chapter h2 { font-size:28px; }
+            .crosssell-grid { grid-template-columns:1fr; }
+            .stat-row { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">Elliott's Cultivator Playbook</div>
+        <div class="header-spacer"></div>
+        <div class="progress-circle">
+            <span id="progress">0%</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="nav-label">Chapters</div>
+        <nav id="sidebar-nav">
+            <a href="#ch1" class="sidebar-link active"><span class="ch-num">1</span> Meet Elliott</a>
+            <a href="#ch2" class="sidebar-link"><span class="ch-num">2</span> 5 Personas</a>
+            <a href="#ch3" class="sidebar-link"><span class="ch-num">3</span> Opening Playbook</a>
+            <a href="#ch4" class="sidebar-link"><span class="ch-num">4</span> Discovery &mdash; 10 Questions</a>
+            <a href="#ch5" class="sidebar-link"><span class="ch-num">5</span> Listening for Pain</a>
+            <a href="#ch6" class="sidebar-link"><span class="ch-num">6</span> 80/60 Derating</a>
+            <a href="#ch7" class="sidebar-link"><span class="ch-num">7</span> The VFD Pitch</a>
+            <a href="#ch8" class="sidebar-link"><span class="ch-num">8</span> Voltage Philosophy</a>
+            <a href="#ch9" class="sidebar-link"><span class="ch-num">9</span> Objection Handling</a>
+            <a href="#ch10" class="sidebar-link"><span class="ch-num">10</span> Leizig Pivot</a>
+            <a href="#ch11" class="sidebar-link"><span class="ch-num">11</span> Closing Moves</a>
+            <a href="#ch12" class="sidebar-link"><span class="ch-num">12</span> Cross-Sell Patterns</a>
+            <a href="#ch13" class="sidebar-link"><span class="ch-num">13</span> Follow-Up Cadence</a>
+            <a href="#ch14" class="sidebar-link"><span class="ch-num">14</span> Philosophy Mode</a>
+            <a href="#ch15" class="sidebar-link"><span class="ch-num">15</span> Cheat Sheet</a>
+            <a href="#ch16" class="sidebar-link"><span class="ch-num">16</span> Gap Report</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Green Thumb Depot &mdash; Rep Playbook</div>
+                <h1>Elliott's Guide to Selling to Cultivators</h1>
+                <p class="tagline">A playbook distilled from 136 of Elliott Gorfain's calls &mdash; how GTD's sales director actually sells commercial dehumidification, climate control, and cultivation equipment to growers.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="num">136</span>
+                        <span class="label">Calls Analyzed</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">~98</span>
+                        <span class="label">Hours of Audio</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">5</span>
+                        <span class="label">Cultivator Personas</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="num">2026-04-21</span>
+                        <span class="label">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="verified-banner">
+            <strong>Verified as of 2026-04-21</strong> from <code>elliott_calls_transcripts.txt</code> (last 60 days, 28,149 lines, 136 calls). All Elliott quotes verbatim unless labeled as paraphrase or framework analogy. Aligned with <strong>GTD Master Sales Framework v2</strong>.
+        </div>
+
+        <div class="content">
+
+            <!-- ================= CHAPTER 1 ================= -->
+            <section class="chapter" id="ch1">
+                <div class="chapter-label">Chapter 1</div>
+                <h2>Meet Elliott &amp; His Approach</h2>
+                <p class="chapter-intro">Elliott Gorfain is Green Thumb Depot's sales director. He runs commercial accounts end-to-end &mdash; from first inbound ping, through technical discovery, to capex-stage quote. This playbook is built from 136 of his calls across the last 60 days. Before you learn his moves, meet the man.</p>
+
+                <h3>Who Elliott Is</h3>
+                <p>Elliott is a former cultivation professional turned equipment sales director. He opens calls the same way almost every time, asks the same ten discovery questions in a rotating order, and has a signature way of teaching technical concepts (the 80/60 derating lesson; the VFD explanation) that lets him build expertise authority inside 90 seconds of airtime. He does not hard-close. He closes by opening as many re-entry doors as possible &mdash; phone, email, text &mdash; and letting the deal breathe.</p>
+
+                <p>Elliott's self-description, from the transcripts: he is the sales director, he handles everything commercial, and he talks to all the commercial clients. He positions GTD as a drop-ship operator with lower overhead than brick-and-mortar competitors like GrowGen and Elevated. He leans on direct supplier relationships &mdash; including daily contact with partners in China &mdash; as his moat. And his mental model, repeatedly, is: solve the problem first, the sale comes second.</p>
+
+                <div class="featured-section">
+                    <div class="role">GTD Sales Director &mdash; Commercial Accounts</div>
+                    <h3>Elliott Gorfain</h3>
+                    <p>Commercial capex specialist. Runs discovery, pricing, and technical recommendations on MSO and mid-commercial cultivation accounts. Pivots customers between Anden, Quest, and Leizig based on facility constraints and budget lever.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-label">Phone / Text</div>
+                            <div class="contact-value">619-514-3793</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">Elliott@GreenThumbDepot.com</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label">Focus</div>
+                            <div class="contact-value">Commercial CapEx (90%+ of pipeline)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Elliott's Self-Description (Verbatim)</h3>
+                <!-- Transcript: Call #3 and recurring pattern across 40+ calls -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Title &amp; Focus</div>
+                    <p><em>"So my name is Elliott. I am the sales director here. I do everything commercial, talk to all the commercial clients."</em></p>
+                </div>
+
+                <!-- Transcript: Composite of L827 + L539 -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; CapEx Focus [Composite]</div>
+                    <p><em>"That's like 90% of what I do, if not more, honestly, is with the CapEx."</em> (transcript L827)</p>
+                    <p style="margin-top:8px;"><em>"Most of my day, I'm on the phone with directors of cultivation at large operations."</em> (transcript L539)</p>
+                    <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">[Composite &mdash; two adjacent Elliott utterances from the same call, stitched for narrative flow. Both are real Elliott verbatim; the combined sentence above is a rep-coaching composite, not a single uninterrupted quote.]</p>
+                </div>
+
+                <h3>The Drop-Ship Advantage &mdash; Elliott's Core Positioning</h3>
+                <p>Elliott's structural pitch for GTD, in his own words, is that drop-ship beats brick-and-mortar on price because it strips out overhead. He names competitors directly when asked: GrowGen and Elevated. He's claiming access to the same supplier pricing without the retail markup.</p>
+
+                <!-- Transcript: Recurring pattern in commercial positioning calls -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Drop-Ship Positioning</div>
+                    <p><em>"We're drop ship only&hellip; and that's actually how we can really service our customers best&hellip; [competitors] have so much overhead."</em></p>
+                    <p style="margin-top:10px;"><em>"I can get the same pricing as GrowGen and Elevated a lot of times. And but we don't have the overhead. So we're typically gonna be able to beat their prices on just about everything."</em></p>
+                </div>
+
+                <h3>The Supplier-Relationship Moat</h3>
+                <p>Where the pricing story ends, the relationship story picks up. Elliott repeatedly cites his direct, daily contact with overseas suppliers and factory contacts. This is how he earns the right to say "let me check" when a customer asks for a better number &mdash; the inventory of factory contacts is real leverage, not a stall tactic.</p>
+
+                <!-- Transcript: Recurring pattern in commercial positioning -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Supplier Relationships</div>
+                    <p><em>"We have extensive connections in the industry. Me personally, I have tons of connections in this industry."</em></p>
+                    <p style="margin-top:10px;"><em>"I speak pretty much daily with the folks in China just to get updates on different deals and different technical information."</em></p>
+                </div>
+
+                <h3>The Service Philosophy</h3>
+                <p>Elliott's closing philosophy on what his job actually <em>is</em> sits underneath every call. When you listen to the transcripts in bulk, a pattern emerges: he rarely leads with "can I sell you something?" He leads with "what's actually happening in your room?" The close comes as a byproduct.</p>
+
+                <!-- Transcript: Recurring pattern in closing philosophy -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Service First</div>
+                    <p><em>"It's really much more about solving issues and making sure that our customers are successful more than anything else, and the rest will fall into place."</em></p>
+                </div>
+
+                <h3>Why This Guide Exists</h3>
+                <p>This guide exists because Elliott's moves work &mdash; and they're learnable. The <a href="#">GTD Master Sales Framework v2</a> gives you the strategic skeleton: Three Tens, Cialdini's 7, Challenger, SPIN, Gap Selling, Chris Voss, 3A Reframing, Oren Klaff, Hormozi Value Equation, Jeb Blount's prospecting discipline. This playbook is the <em>tactical companion</em> &mdash; how those frameworks show up in the specific patter of a cultivator call when the seller is Elliott Gorfain.</p>
+
+                <p>Where the Framework says "Acknowledge, Associate, Ask," this guide shows you the exact phrase Elliott uses to acknowledge a price objection. Where the Framework says "70% listen, 30% talk," this guide shows you the four signals Elliott listens for that triggers his teaching move. Read this with one browser tab open to the Master Framework &mdash; the two are designed to be cross-referenced.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">How To Use This Playbook</div>
+                    <p><strong>New reps:</strong> read Chapters 1&ndash;5 in order, then skim the rest to build a map. Then listen to three Elliott calls with this guide next to you and watch his moves line up.</p>
+                    <p><strong>Experienced reps:</strong> jump to <a href="#ch9">Ch 9</a> (Objection Handling) and <a href="#ch10">Ch 10</a> (Leizig Pivot) first &mdash; those are the highest-leverage tactical chapters.</p>
+                    <p><strong>Sales managers:</strong> use the <a href="#ch15">Ch 15</a> Cheat Sheet as a QA rubric when coaching new hires on their first 20 calls.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 2 ================= -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-label">Chapter 2</div>
+                <h2>The 5 Cultivator Personas</h2>
+                <p class="chapter-intro">Elliott's first qualifying move &mdash; always &mdash; is to figure out which of five personas he's talking to. The call branches differently for each. Get this wrong and you waste airtime. Get it right and the rest of the call nearly calls itself.</p>
+
+                <h3>Why Personas Matter More Than Products</h3>
+                <p>In the GTD Master Sales Framework, Chapter 4 (Qualifying) makes this point clearly: the same product pitch delivered to the wrong persona will fail every time. A home grower doesn't care about 277V three-phase. A director of cultivation at a multi-state operator doesn't care about a 150-pint single-room unit. The pitch must fit the persona, and the persona must be identified in the first 60 seconds.</p>
+
+                <p>Elliott's qualifying question &mdash; almost always in the first two minutes &mdash; is some variant of "commercial or just, like, smaller?" That one question does most of the triage. From there, the rest of the persona details fall out of discovery.</p>
+
+                <!-- Transcript L20-22, paraphrased canonical form -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Triage Question</div>
+                    <p><em>"Are you a commercial cultivator, or are you just, like, smaller? I'm just trying to make sure that I have the right person responding here."</em></p>
+                </div>
+
+                <h3>Persona 1 &mdash; Home Grower / Personal</h3>
+                <div class="persona-card">
+                    <span class="persona-tag">Persona 1</span>
+                    <h4>Home Grower / Personal</h4>
+                    <div class="persona-meta">Short transactional calls. Typical setup: 1-tent, 1-room. Transactional. [The "~3.8 min" number circulated in earlier drafts was the GTD Framework's 90-day aggregate average, not Elliott's Persona 1 sample &mdash; don't cite the minute-count as Elliott-specific.]</div>
+                    <p><strong>How to recognize them:</strong> They say "I'm just setting up a small grow," or "this is for personal use," or "I've got a 4&times;4 tent." They ask about a specific SKU they saw online. They don't know voltage off the top of their head. Budget is usually under $1,500 <em>[rep judgment band, not Elliott verbatim]</em>.</p>
+                    <p><strong>What they care about:</strong> price, small-footprint fit, whether it plugs into a standard 120V outlet, how loud it is (they may be running it in a residential basement or closet).</p>
+                    <p><strong>Elliott's calibration:</strong> short call, direct recommendation, often a single-SKU suggestion. Does NOT run the full commercial discovery sequence &mdash; that wastes the customer's time and his. Often points to an Anden A70 or similar consumer-class unit, or explains why a small grow doesn't need a dehu at all and sends them to environmental controller options.</p>
+                    <ul>
+                        <li>Pass to web / order-line team if pure transactional</li>
+                        <li>Do NOT pitch Leizig &mdash; MOQ and shipping economics don't work</li>
+                        <li>Do NOT attempt commercial discovery &mdash; they'll feel sold at</li>
+                    </ul>
+                </div>
+
+                <h3>Persona 2 &mdash; Small Commercial (~30-Light)</h3>
+                <div class="persona-card">
+                    <span class="persona-tag">Persona 2</span>
+                    <h4>Small Commercial (~30-Light Setups)</h4>
+                    <div class="persona-meta">Typical: 1&ndash;2 veg rooms + 1&ndash;2 flower rooms. Owner-operator. Often self-installing. Often licensed but small operator or micro-cultivator.</div>
+                    <p><strong>How to recognize them:</strong> They say "I've got a 30-light" or "I run two rooms," or "I'm expanding from 16 lights to 30." They know their voltage because they (or their electrician) just wired the space. They usually have 2&ndash;3 dehus already or are sizing their first real commercial purchase. Budget $3k&ndash;$15k <em>[rep judgment band, not Elliott verbatim &mdash; calibrate against the specific deal]</em>.</p>
+                    <p><strong>What they care about:</strong> reliability, parts availability, serviceability (they or their maintenance guy will fix it, not a warranty technician), and &mdash; critically &mdash; not being upsold into equipment they don't need. They've been burned before.</p>
+                    <p><strong>Elliott's calibration:</strong> full discovery but accelerated. Voltage question early, pain-point question (mildew? cycling?) immediately, then a 2&ndash;3 SKU shortlist. Anden and Leizig both land well here. Quest is the brand-recognition safe pick if the customer is nervous about Chinese manufacture.</p>
+                    <ul>
+                        <li>Offer choice of brand &mdash; they value agency</li>
+                        <li>Lead with serviceability, not VFD (they're not running 24/7 late-flower, yet)</li>
+                        <li>Warm lead into cross-sell (humidifier, controller) once dehu is decided</li>
+                    </ul>
+                </div>
+
+                <h3>Persona 3 &mdash; Mid-Commercial / Multi-Room</h3>
+                <div class="persona-card">
+                    <span class="persona-tag">Persona 3</span>
+                    <h4>Mid-Commercial / Multi-Room (3&ndash;10 rooms)</h4>
+                    <div class="persona-meta">Typical: dedicated cultivation manager, fixed electrical (277V or 208V hardwired), 5&ndash;15 dehu requirement. Often Tier-2 licensed operator or mid-sized MSO subsidiary.</div>
+                    <p><strong>How to recognize them:</strong> They use titles &mdash; "our head grower," "our facility manager," "the director of cultivation." They cite specific RH setpoints (e.g., "we run 55% late flower"). They reference prior equipment by name (Anden A710, Quest 335). They talk in terms of "the facility" rather than "my grow."</p>
+                    <p><strong>What they care about:</strong> total cost of ownership (CapEx + electricity + service hours), voltage-matched SKUs without retrofit, warranty terms, and redundancy (can we run 3 where we need 2 for reliability?). Price is a lever but NOT the primary lever.</p>
+                    <p><strong>Elliott's calibration:</strong> full technical discovery. VFD pitch lands here (late-flower, high duty-cycle). The 80/60 derating lesson goes down well &mdash; this persona has usually been sized wrong by a prior vendor. Leizig pivot is viable when budget is the constraint; Anden is the premium domestic pick; Quest is the brand-safe transparent-derating pick.</p>
+                    <ul>
+                        <li>Teach (Challenger) &mdash; they will respect expertise</li>
+                        <li>Budget conversation gets specific: total kW, total install cost, 5-year TCO</li>
+                        <li>Loop in Elliott for any multi-unit commercial quote</li>
+                    </ul>
+                </div>
+
+                <h3>Persona 4 &mdash; Directors of Cultivation (MSOs)</h3>
+                <div class="persona-card">
+                    <span class="persona-tag">Persona 4</span>
+                    <h4>Directors of Cultivation &mdash; MSOs</h4>
+                    <div class="persona-meta">Typical: 10+ minute calls. CapEx planner. Supplier-relationship driven. FTL (full truckload) pricing leverage. Elliott's primary focus.</div>
+                    <p><strong>How to recognize them:</strong> They ask about FTL discounts and consolidation. They have a budget cycle (quarterly capex review) not an "I need it this week" urgency. They know the brands and the gaps (e.g., "we had Quest service issues post-Madison"). They have been approached by every sales rep in the industry &mdash; they can smell a pitch from 90 seconds away.</p>
+                    <p><strong>What they care about:</strong> supplier relationships, volume pricing, their own internal political capital with their CFO (they need the pricing story to defend internally), and long-term reliability across sites. Relationship-first, transaction-second.</p>
+                    <p><strong>Elliott's calibration:</strong> his &quot;A-game.&quot; Heavy teaching. The 80/60 derating lesson. The VFD economics math. The honest pivot conversation about the Therma-Stor / Madison Industries corporate picture behind Quest and Anden and the service degradation narrative. Leizig becomes a real option because pricing leverage is the deal-maker. Elliott will call China the next morning for this persona.</p>
+                    <ul>
+                        <li>&quot;Swoop up&quot; is the <em>customer's</em> framing (transcript L545); Elliott's reply is a simple yes-with-caveat &mdash; see quote below</li>
+                        <li>Always loop Elliott in directly; don't route via rep desks</li>
+                        <li>Blount&rsquo;s 30-day rule kicks in hard here &mdash; long cycles, silence isn&rsquo;t death</li>
+                    </ul>
+                </div>
+
+                <!-- Transcript: Customer (L545) uses "swoop up"; Elliott reply at L547 -->
+                <div class="callout callout-script">
+                    <div class="callout-title">Elliott Reflects The Customer's MSO Framing (Transcript L545&ndash;547)</div>
+                    <p><strong>Customer:</strong> <em>"You're trying to you're trying to swoop up MSOs."</em></p>
+                    <p><strong>Elliott:</strong> <em>"Yeah. You know, MSOs and and, you know, and and guys like yourself, no problem."</em></p>
+                    <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">Note: "swoop up" is the customer's language. Elliott agrees with the frame but doesn't originate it. Earlier guide drafts mislabeled this as Elliott verbatim; corrected here.</p>
+                </div>
+
+                <h3>Persona 5 &mdash; Regional / Rural / Dry-Region</h3>
+                <div class="persona-card">
+                    <span class="persona-tag">Persona 5</span>
+                    <h4>Regional / Rural / Dry-Region Edge Cases</h4>
+                    <div class="persona-meta">Typical: no local hydro shops; unusual regional climate (wet coastal with mildew pressure, dry desert with humidifier need). Often an outlier call that doesn't fit the other four cleanly.</div>
+                    <p><strong>How to recognize them:</strong> Geographic tells &mdash; Arizona, New Mexico, rural Oregon, Maine, Upper Peninsula Michigan. They mention they can't find local parts. They describe extreme ambient conditions (30% RH outdoors in summer; or constant 85% RH coastal). They're often running hybrid setups (indoor + greenhouse + outdoor).</p>
+                    <p><strong>What they care about:</strong> shipping logistics, regional support, climate-matched equipment (a standard dehu may be the wrong tool in a desert; a humidifier + small dehu combo may fit better). Warranty service trips that work for remote locations.</p>
+                    <p><strong>Elliott's calibration:</strong> slower, more consultative. Often cross-sells into humidification even when the inbound question is about dehu. Flags shipping-cost math early. Sometimes the honest answer is "we're not the right fit because of shipping distance" &mdash; Elliott is comfortable with that.</p>
+                    <ul>
+                        <li>Talk climate-first, product-second</li>
+                        <li>Consider humidifier cross-sell (dry regions)</li>
+                        <li>Transparent shipping math &mdash; don't hide freight</li>
+                    </ul>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Persona Question Is a Gift to the Customer</div>
+                    <p>Framing matters. Elliott's "commercial or just, like, smaller?" isn&rsquo;t condescending because of how he delivers it &mdash; he pairs it with "I'm just trying to make sure I have the right person responding here." That reframes the question as respect for the customer's time, not a gatekeeping move. Copy this framing exactly.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 3 ================= -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-label">Chapter 3</div>
+                <h2>The Opening Playbook</h2>
+                <p class="chapter-intro">The first 10&ndash;30 seconds of every call. GTD Master Sales Framework Chapter 3 ("How Calls Work") covers the strategic model; this chapter shows you the exact patter Elliott uses, which channels it fits, and how to adapt when it doesn't land.</p>
+
+                <h3>The Cold-Inbound Opener (Verbatim)</h3>
+                <p>When a prospect has submitted a chatbot inquiry, landed a form, or otherwise pinged GTD, this is Elliott's standard opener. It's a direct, name-first, source-citing approach &mdash; classic Sandler-style upfront contract delivered in Elliott's natural voice.</p>
+
+                <!-- Transcript L20-22. Auto-transcription originally rendered "Eli Gorkane / GreenTown Depot" -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Cold-Inbound Opener</div>
+                    <p><em>"This is Elliott calling from Green Thumb Depot. I saw you've had an inquiry into our old chatbot regarding [product]. Are you still interested?"</em></p>
+                    <p style="margin-top:8px; font-size:12.5px; color: var(--text-light);">Note: auto-transcription occasionally renders this as "Eli Gorkane / GreenTown Depot." That's the transcription software, not Elliott.</p>
+                </div>
+
+                <h3>Anatomy of the Opener</h3>
+                <p>Four parts, each doing specific sales psychology work:</p>
+                <ol class="bullets" style="list-style:decimal; padding-left:24px;">
+                    <li><strong>"This is Elliott calling from Green Thumb Depot."</strong> &mdash; name + company. Cialdini's <em>Authority</em> signal (first name basis, role implicit). No surname stumbling, no throat-clearing.</li>
+                    <li><strong>"I saw you've had an inquiry&hellip;"</strong> &mdash; context. Immediately answers the customer's silent "why are you calling me?" question. Reduces defensiveness.</li>
+                    <li><strong>"&hellip;into our old chatbot regarding [product]."</strong> &mdash; specificity. Signals this isn't a cold spam call; a real interaction happened on the customer's side.</li>
+                    <li><strong>"Are you still interested?"</strong> &mdash; a binary question that either opens a real conversation or closes the call fast with no wasted time for either party.</li>
+                </ol>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Why "Are you still interested?" Matters</div>
+                    <p>This is the opposite of "Is now a good time to talk?" &mdash; which invites "no." &quot;Are you still interested?&quot; invites a real answer. The Framework's Chapter 6 calls this a <em>presupposition</em> move (customers answer about the product, not about their willingness to take the call). It's also Chris Voss: a calibrated question that pulls a real response.</p>
+                </div>
+
+                <h3>The Commercial-vs-Personal Qualifier (Verbatim)</h3>
+                <p>Once the customer engages, Elliott pivots to persona triage. He almost never dives into product questions first.</p>
+
+                <!-- Transcript: pervasive across commercial calls -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Persona Triage</div>
+                    <p><em>"Are you a commercial cultivator, or are you just, like, smaller? I'm just trying to make sure that I have the right person responding here."</em></p>
+                </div>
+
+                <p>This does three things simultaneously:</p>
+                <ul class="bullets">
+                    <li><strong>Routes the call</strong> &mdash; commercial goes to Elliott, smaller may route to web or a different rep</li>
+                    <li><strong>Signals expertise</strong> &mdash; asking about "commercial cultivator" positions Elliott as someone who works across that whole spectrum</li>
+                    <li><strong>Respects the customer</strong> &mdash; the "right person" framing makes the customer feel attended to, not filtered out</li>
+                </ul>
+
+                <h3>When to Lead With Elliott's Title</h3>
+                <p>Elliott doesn't always lead with "I'm the sales director." He deploys it selectively &mdash; typically after the commercial-vs-personal qualifier confirms he's on the right track. Title-drop early with MSOs (Persona 4); title-drop mid-call with mid-commercial (Persona 3); rarely title-drop with home growers (Persona 1) because it creates unnecessary distance.</p>
+
+                <!-- Transcript: Recurring -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Title Drop</div>
+                    <p><em>"So my name is Elliott. I am the sales director here. I do everything commercial, talk to all the commercial clients."</em></p>
+                </div>
+
+                <h3>Match the Opener to the Channel</h3>
+                <p>Elliott's calls come in through three channels, and the opener shifts accordingly:</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Channel</th><th>Opener Style</th><th>Rationale</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>GTD main line (inbound)</strong></td>
+                            <td>Shorter: "Green Thumb Depot, this is Elliott."</td>
+                            <td>Customer initiated; don't waste their time on context they already have.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inbound chatbot / form lead</strong></td>
+                            <td>Full verbatim opener above</td>
+                            <td>Reactivates the context the customer may have forgotten about.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outbound to prior customer / warm</strong></td>
+                            <td>"Hey [Name], Elliott from GTD. Wanted to follow up on [specific]."</td>
+                            <td>Warm channel; the specificity is the credibility signal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outbound cold prospecting</strong></td>
+                            <td>Reference-based: "I was talking to [reference / industry source] who mentioned you were expanding&hellip;"</td>
+                            <td>Cialdini <em>Social Proof</em> &mdash; a human bridge reduces the cold-call tax.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The First 90 Seconds &mdash; Full Flow</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Full Opening Flow &mdash; First 90 Seconds</div>
+                    <p><strong>Seconds 0&ndash;10 &mdash; Opener:</strong> "This is Elliott calling from Green Thumb Depot. I saw you've had an inquiry into our old chatbot regarding [product]. Are you still interested?"</p>
+                    <p><strong>Seconds 10&ndash;30 &mdash; Customer Response:</strong> Listen. Don't fill silence. If they say "yes" &mdash; proceed. If "no" &mdash; "No problem, I'll pull you out of the queue. Can I ask what changed?" (rare quick save).</p>
+                    <p><strong>Seconds 30&ndash;60 &mdash; Triage:</strong> "Are you a commercial cultivator, or are you just, like, smaller? I'm just trying to make sure that I have the right person responding here."</p>
+                    <p><strong>Seconds 60&ndash;90 &mdash; Title + First Discovery Question:</strong> "Okay, so my name is Elliott. I am the sales director here. I do everything commercial, talk to all the commercial clients. Quick question &mdash; what's the highest voltage that you're gonna be playing with? 277? 240? 208?" (Transcript L15056)</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Don't Over-Scripted Deliver</div>
+                    <p>The opener works because Elliott sounds human, not rehearsed. If you read it off a card, it dies. Practice until you own it, then deliver it in your natural cadence. GTD Master Sales Framework Chapter 9 (Tonality) has the breakdown on the "strategic pause" and voice warmth &mdash; apply it here.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 4 ================= -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-label">Chapter 4</div>
+                <h2>Discovery &mdash; Elliott's 10 Questions</h2>
+                <p class="chapter-intro">The Master Sales Framework Chapter 5 (Discovery) is built on SPIN and Gap Selling. This chapter is the tactical layer: the exact ten questions Elliott actually asks, grouped by what they uncover, with the follow-up pattern for each.</p>
+
+                <h3>Why 10 Questions &mdash; Not More, Not Fewer</h3>
+                <p>Elliott doesn't run a 25-question interrogation. He runs ten and follows the thread that opens. Commercial cultivators have been sold at so many times they can smell a script from three questions in. Ten well-chosen, verbatim, conversational questions &mdash; asked in the order the customer's answers reveal &mdash; is the sweet spot.</p>
+
+                <p>Gap Selling (from the Master Framework) frames these as <em>current state</em>, <em>desired state</em>, and <em>impact</em> questions. Here they map to six categories: facility baseline, pain, stage, budget, timeline, loyalty. Most calls touch seven of the ten. All ten come out across a full relationship.</p>
+
+                <h3>Category 1 &mdash; Facility Baseline (Questions 1&ndash;3)</h3>
+                <p>The foundational data. Without this, you can't quote. Elliott asks these first because they're non-threatening and they signal expertise by demonstrating he knows what matters.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 1 &mdash; Voltage</div>
+                    <p><strong>Elliott verbatim:</strong> <em>"What's the highest voltage that you're gonna be playing with? 277? 240? 208?"</em> (Transcript L15056)</p>
+                    <p><strong>What it reveals:</strong> The customer's electrical infrastructure, which narrows SKU selection immediately. 277V &rarr; commercial / industrial single-phase (Leizig LG228/335/508, Quest 205/335 high-V, Anden A710F). 240V &rarr; light-commercial flex. 208V &rarr; older commercial panels. 120V only &rarr; home-grower persona.</p>
+                    <p><strong>Follow-up pattern:</strong> If they say "I'm not sure," Elliott goes: "No worries &mdash; do you know if you have three-phase service or single-phase? Or if you've got an electrician, I can talk to them directly." The path to the answer is more important than the answer.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Attribution Correction &mdash; The Voltage Question</div>
+                    <p>Previously misattributed as <em>"outfitted for 277 voltage"</em> &mdash; that phrasing was actually the customer's language at transcript L1631 ("we already outfitted the rooms for 277"), which Elliott mirrored back. Corrected here to Elliott's originating voltage-discovery question at L15056: <em>"What's the highest voltage that you're gonna be playing with?"</em> Use the Elliott-originating form in rep training; use the mirrored "outfitted" form only when a customer volunteers that language first.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 2 &mdash; Existing Equipment</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"Do you already have [equipment type] installed?"</em></p>
+                    <p><strong>What it reveals:</strong> Whether this is a replacement (easier) or a greenfield install (harder, more discovery needed). Also surfaces brand loyalty or brand grievance &mdash; the "what brand" follow-up comes naturally.</p>
+                    <p><strong>Follow-up pattern:</strong> "What brand? How long have you had them? How are they running?" If they cite a Quest unit &mdash; and it's under warranty &mdash; the Leizig pivot is cold. If they cite service problems &mdash; the Leizig pivot is warm. This single question is the pivot-trigger.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 3 &mdash; Electrical Outlets</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"What electrical outlets do you have available?"</em></p>
+                    <p><strong>What it reveals:</strong> Practical install reality. An outlet count tells you unit count. An outlet type (L6-30? L15-30? hardwired?) tells you which compressor class is retrofittable.</p>
+                    <p><strong>Follow-up pattern:</strong> "Do you have room in your panel to add circuits, or are we working within what's already run?" This surfaces capex limits (re-wiring cost) that may push budget toward Leizig to offset.</p>
+                </div>
+
+                <h3>Category 2 &mdash; Pain Points (Questions 4&ndash;5)</h3>
+                <p>Where the deal actually lives. Elliott listens 70/30 here &mdash; brief questions, long customer answers.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 4 &mdash; Humidity Situation</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"What's your humidity situation right now?"</em></p>
+                    <p><strong>What it reveals:</strong> Whether they have a problem now (urgent) or are planning ahead (slow). The answer is often a number ("we're running 62% in late flower"), which gives you sizing math and urgency in one response.</p>
+                    <p><strong>Follow-up pattern:</strong> "What's your target?" and "How far off are you?" Gap Selling textbook: current state &rarr; desired state &rarr; gap &rarr; impact.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 5 &mdash; Mildew / Direct Damage</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"Are you having mildew issues?"</em></p>
+                    <p><strong>What it reveals:</strong> Whether the humidity problem has crossed into crop damage &mdash; the emotional activation question. A grower whose last crop had WPM is motivated very differently than one who is worried it "might" happen.</p>
+                    <p><strong>Follow-up pattern:</strong> If yes: "How much did you lose?" Dollar impact becomes the Hormozi Value Equation numerator. If no: "How much margin do you have before you hit that 65% cliff?" Surfaces the preventive-purchase frame.</p>
+                </div>
+
+                <h3>Category 3 &mdash; Stage &amp; Strain (Question 6)</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 6 &mdash; Cultivation Stage</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"What stage are you in &mdash; veg or flower?"</em></p>
+                    <p><strong>What it reveals:</strong> RH targets differ by 10&ndash;15 percentage points between veg and late flower. A room at 65% RH is FINE in veg and CATASTROPHIC at late flower day 55. Also reveals whether the customer has experience cycling equipment through a full run.</p>
+                    <p><strong>Follow-up pattern:</strong> "Are you staggering rooms, or are you on synchronized cycles?" Staggered rooms justify buying smaller units and redistributing; synchronized cycles justify buying peak-capacity sizing per room.</p>
+                </div>
+
+                <h3>Category 4 &mdash; Budget &amp; Decision Authority (Questions 7&ndash;8)</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 7 &mdash; Budget</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"What kind of budget are you working with?"</em></p>
+                    <p><strong>What it reveals:</strong> Whether the customer is qualified and whether the Leizig pivot is viable. If the budget is below Quest/Anden baseline for the needed capacity, Leizig is the pitch. If the budget is comfortably above, Anden VLGR or Quest 335 are the premium picks.</p>
+                    <p><strong>Follow-up pattern:</strong> If the customer says "I don't know" &mdash; don't push. Instead: "Fair. Let me send you three options at three price points so you can take it to your CFO." This respects the customer's process and signals that Elliott has multiple levers.</p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 8 &mdash; Decision Authority</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"Who makes the final call on equipment purchases?"</em></p>
+                    <p><strong>What it reveals:</strong> Whether you're talking to the buyer or a gatekeeper/researcher. Applies classic SPIN framework &mdash; understanding the buying center matters as much as the product. Also surfaces timeline naturally: "I'll ask my partner tonight" vs "We have a capex review next Tuesday" vs "I write the check."</p>
+                    <p><strong>Follow-up pattern:</strong> If you're not with the decision-maker: "What would make them say yes?" Then build your follow-up materials to answer that specific concern.</p>
+                </div>
+
+                <h3>Category 5 &mdash; Timeline (Question 9)</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 9 &mdash; Timeline / Urgency</div>
+                    <p><strong>Canonical rep phrasing (composite &mdash; not transcript-verbatim):</strong> <em>"When are you looking to get this set up?"</em></p>
+                    <p><strong>What it reveals:</strong> Urgency dictates inventory reality. "Next week" triggers a stock check (and a Leizig lead-time caveat). "Q3 capex cycle" triggers a relationship-build mode. "Just researching" triggers follow-up-cadence discipline, not push.</p>
+                    <p><strong>Follow-up pattern:</strong> "Is there a harvest cycle you're trying to get ahead of?" The harvest-calendar framing respects cultivator language and often reveals a deadline the customer wasn't going to volunteer.</p>
+                </div>
+
+                <h3>Category 6 &mdash; Brand Loyalty (Question 10)</h3>
+                <p>The single most important pivot-enabling question in the entire playbook. This is how Elliott opens the door to Leizig without the customer feeling bait-and-switched.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Question 10 &mdash; Brand Loyalty Check (Reflection Technique)</div>
+                    <p><strong>Elliott's actual phrasing (verbatim, transcript L1576):</strong> <em>"So, one, are you open to other brands?"</em></p>
+                    <p style="margin-top:8px;"><strong>How the "married" language enters the call:</strong> It's the <em>customer's</em> word, not Elliott's. Transcript L1582 has the customer saying "<em>as long as they have a good warranty and customer service, I'm not, like, married to only And&mdash;.</em>" Elliott then echoes the customer's frame back. This is active-listening reflection technique &mdash; Elliott repeating what he heard to confirm it &mdash; not Elliott originating the "married" language.</p>
+                    <p style="margin-top:8px;"><strong>Rep delivery:</strong> Lead with Elliott's actual phrasing (<em>"Are you open to other brands?"</em>). If the customer replies with "married to Anden" or any similar loyalty framing, echo it back: <em>"Got it &mdash; so you're not married to Anden, just want a brand with solid warranty and service. Let me show you&hellip;"</em> That is the reflection move, properly attributed.</p>
+                    <p><strong>What it reveals:</strong> Permission to pivot. If the customer says "I'm open," you've earned the Leizig pitch. If the customer says "I'm loyal to Anden &mdash; they've never let me down," you drop the pivot and serve their brand choice cleanly.</p>
+                    <p><strong>Follow-up pattern:</strong> If open: "Okay, let me show you a brand you may not have heard of called Leizig&hellip;" (see <a href="#ch10">Ch 10</a> for full script). If closed: "Got it &mdash; let me pull Anden pricing for you." No tension either way.</p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">Note: Earlier guide drafts mislabeled "Are you married to Andan&hellip;" as verbatim Elliott. Per transcript, "married" originates with the customer at L1582; Elliott's own question is the cleaner "are you open to other brands?" at L1576.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Rotate the Order, Keep the Set</div>
+                    <p>Elliott doesn't always go 1&ndash;2&ndash;3&ndash;4 in order. He follows the thread the customer opens. If the customer volunteers pain in their second sentence, jump to Question 4 first and come back to voltage. What stays constant is the <strong>set of ten</strong>. By end of call, all relevant questions are asked. Master Sales Framework Chapter 5 calls this "non-linear discovery discipline" &mdash; same ten data points, any path through.</p>
+                </div>
+
+                <h3>The Discovery Scorecard</h3>
+                <p>Before you end a discovery call, run this mental check. If any row is blank, you haven't done discovery yet &mdash; you've just had a conversation.</p>
+
+                <ul class="checklist">
+                    <li>Voltage confirmed (single-phase vs. three-phase, and which class)</li>
+                    <li>Existing equipment and condition documented</li>
+                    <li>Electrical outlet reality captured</li>
+                    <li>Current RH situation (number) captured</li>
+                    <li>Mildew / crop damage status known</li>
+                    <li>Cultivation stage and cycle model known</li>
+                    <li>Budget range (even loose) captured</li>
+                    <li>Decision authority mapped</li>
+                    <li>Timeline / deadline captured</li>
+                    <li>Brand loyalty / openness surfaced</li>
+                </ul>
+            </section>
+
+            <!-- ================= CHAPTER 5 ================= -->
+            <section class="chapter" id="ch5">
+                <div class="chapter-label">Chapter 5</div>
+                <h2>Listening for Pain &mdash; The 70/30 Rule</h2>
+                <p class="chapter-intro">The GTD Master Sales Framework's 70/30 rule is the single most-violated principle on rep calls. This chapter makes it tactical: the four customer phrases Elliott listens for, what each one means, and the pivot move each one unlocks.</p>
+
+                <h3>What 70/30 Actually Means</h3>
+                <p>The Master Sales Framework defines 70/30 as: the customer speaks 70% of the time in discovery, the rep speaks 30%. On Elliott's calls, the ratio on high-quality discovery flips to roughly 75/25. He asks short questions (1&ndash;2 sentences), listens, and interrupts ONLY to reflect (Voss tactical empathy) or to teach (Challenger moment). Most reps flip this ratio: they talk 70%, customer talks 30%, and they close nothing.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Data &mdash; Elliott's Talk-Time Discipline</div>
+                    <p>In the 136-call transcript sample, Elliott's average talk-time on calls longer than 5 minutes is approximately 35%. Lower on Persona 4 (MSO) calls &mdash; around 25&ndash;30% &mdash; where discovery is the entire value of the call. Higher on Persona 1 (home grower) calls &mdash; around 50% &mdash; where a direct recommendation serves the customer faster.</p>
+                </div>
+
+                <h3>The Four Pain Signals</h3>
+                <p>These are the phrases Elliott listens for. When one surfaces, he activates a specific response move.</p>
+
+                <h4>Signal 1 &mdash; "Unit is cycling constantly"</h4>
+                <p><strong>What it means:</strong> The customer's existing dehu is running at 100% duty cycle because it's undersized, or because it's a fixed-speed compressor banging on/off near setpoint. This is the single highest-leverage signal Elliott listens for because it activates the VFD pitch (<a href="#ch7">Ch 7</a>) cleanly.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Cycling Activation</div>
+                    <p><em>"Every time they cycle, it's more wear and tear on the compressor. And that voltage spike that you get when they cycle, that affects your electric bill as well."</em></p>
+                </div>
+
+                <p><strong>Response move:</strong> Pivot into the VFD teaching moment. Use the shifting-gears / cruise-control analogy (verbatim in <a href="#ch7">Ch 7</a>). Offer Anden A710 (VLGR) or, if budget is the lever, Leizig as the upgrade &mdash; with the honest caveat that Leizig's VFD claim is not documented in Catalog 202601 (<a href="#ch10">Ch 10</a> covers the honest positioning).</p>
+
+                <h4>Signal 2 &mdash; "My RH is bouncing late flower"</h4>
+                <p><strong>What it means:</strong> The customer's current setup may be correctly sized at 80&deg;F/60% RH test conditions, but under real-world late-flower conditions (70&ndash;75&deg;F, 50% RH target), the unit is derating and can't keep up.</p>
+
+                <p><strong>Response move:</strong> Deploy the 80/60 derating teach (<a href="#ch6">Ch 6</a>). Walk them through the AHAM DH-1 2008 rating reality and the 1 L/sq ft/day rule. This is the single most effective Challenger moment in Elliott's repertoire &mdash; customers consistently say "no one has ever explained that to me."</p>
+
+                <h4>Signal 3 &mdash; "Quest service has been slow"</h4>
+                <p><strong>What it means:</strong> Post-Therma-Stor / Madison Industries corporate-transition service friction. Verified by multiple Elliott calls citing this. The customer is primed for a pivot if the trust is shaky.</p>
+
+                <!-- Transcript: recurring -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Therma-Stor Service Note</div>
+                    <p><em>"Quest and Anden are both under Thermostor now&hellip; service has kinda dropped off."</em> <span style="font-size:13px; color:var(--text-secondary);">[Elliott's spoken "Thermostor" pronunciation preserved in quote. Editorial spelling: Therma-Stor.]</span></p>
+                    <p style="margin-top:10px; font-size:13px; color:var(--text-secondary);"><strong>Corporate history precision (editorial voice):</strong> Quest's parent is Therma-Stor LLC (acquired by Madison Industries Nov 2017). Anden's parent is RPC, acquired by Madison Air (Madison Industries' IAQ subsidiary) on May 6, 2025. Quest and Anden are now sister brands at the Madison Industries grandparent level, NOT through Therma-Stor.</p>
+                </div>
+
+                <p><strong>Response move:</strong> The Leizig pivot (<a href="#ch10">Ch 10</a>). Lead with service-hunger story: Leizig is growing US market share aggressively, offers free year-1 maintenance, on-site tech dispatch for larger orders. Do not trash Quest &mdash; acknowledge the gap with empathy ("I hear that a lot lately").</p>
+
+                <h4>Signal 4 &mdash; "I have [voltage] available"</h4>
+                <p><strong>What it means:</strong> The customer is handing you the sizing constraint on a plate. This is actually a <em>non-pain</em> signal but it compresses the recommendation cycle enormously. If they say "I have 277V three-phase," you can skip two discovery questions.</p>
+
+                <p><strong>Response move:</strong> Voltage-matched SKU recommendation. Leizig LG228/335/508 cover 208&ndash;277V single-phase elegantly. Anden A710 is a natural 208&ndash;230V pick. If they have 480V three-phase, Leizig LG880 is the only SKU in the lineup that fits cleanly.</p>
+
+                <h3>Signal 5 (Bonus) &mdash; "What brand do you recommend?"</h3>
+                <p>Not a pain signal per se, but a discovery-reset trigger. When a customer asks you to recommend a brand in the first 90 seconds, resist the urge to answer. A premature recommendation devalues your expertise and skips the diagnostic step. The Framework's 3A Reframing toolkit is designed for exactly this moment &mdash; Acknowledge, Associate, Ask.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; When Asked "What Do You Recommend?" Too Early</div>
+                    <p><strong>You:</strong> "Fair question &mdash; I get that one a lot. Honestly, I hate answering it before I know your facility, because the right brand for a 30-light owner-op setup is a different animal than for a 10-room MSO. Let me ask you five quick questions and I'll give you a recommendation with real reasoning behind it &mdash; sound fair?"</p>
+                    <p style="margin-top:12px;"><strong>Then:</strong> Run the <a href="#ch4">Ch 4</a> discovery sequence.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework Analogy &mdash; The Mechanic</div>
+                    <p>If the customer pushes back on discovery before recommendation, a useful framing analogy &mdash; <em>not attributed to Elliott</em>, this is sales-teaching material: "It would be like asking a mechanic what's wrong with your car before they look under the hood. The reason to understand a facility first is to give the <em>right</em> recommendation, not <em>any</em> recommendation."</p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">Deliberate note: previous transcript-audit work mistakenly attributed the mechanic analogy to Elliott verbatim. It isn't. It's a framework analogy that reps can deploy &mdash; but don't say "Elliott says." Say "the way I think about it is&hellip;"</p>
+                </div>
+
+                <h3>The Listening Posture</h3>
+                <p>70/30 isn't just a ratio. It's a posture. Elliott's default posture on discovery calls is:</p>
+                <ul class="bullets">
+                    <li><strong>Short questions</strong> &mdash; 1&ndash;2 sentences maximum</li>
+                    <li><strong>Deliberate pauses</strong> &mdash; he lets silence do work. The Master Framework Ch 9 calls this the "strategic pause."</li>
+                    <li><strong>Reflective summary</strong> &mdash; every 3&ndash;4 customer answers, he reflects: "So what I'm hearing is &mdash; you've got three flower rooms on 277V, your current dehus are bouncing at 58% late flower, and you're trying to get ahead of the next harvest. Did I get that right?" Voss's <em>mirroring</em> and <em>summary</em> combined.</li>
+                    <li><strong>No talking over</strong> &mdash; when the customer starts to speak, Elliott stops. Even mid-sentence. Always.</li>
+                </ul>
+            </section>
+
+            <!-- ================= CHAPTER 6 ================= -->
+            <section class="chapter" id="ch6">
+                <div class="chapter-label">Chapter 6</div>
+                <h2>The 80/60 Derating Truth &mdash; Elliott's Expertise Flex</h2>
+                <p class="chapter-intro">The single teaching move that turns Elliott from "another sales guy" into "the guy who actually knows this stuff" in roughly 90 seconds. This is a Challenger moment straight from the GTD Master Sales Framework &mdash; teach something the customer doesn't know, that materially changes what they buy.</p>
+
+                <h3>The Core Teach</h3>
+                <p>Dehumidifier ratings in North America are based on AHAM DH-1 2008: the pints-per-day rating is measured at 80&deg;F ambient, 60% relative humidity. But no cultivator in late flower is running at 80&deg;F/60%. Real-world late-flower is typically 70&ndash;75&deg;F and 50&ndash;55% RH &mdash; and dehumidifier capacity <em>falls off substantially</em> as temperature and humidity drop. That drop is called "derating." Most customers don't know this. Their units are sized to rating, not to reality.</p>
+
+                <!-- Transcript: recurring across Persona 3/4 calls -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The 80/60 Reality</div>
+                    <p><em>"DHUs are rated at 80 degrees Fahrenheit to 60% relative humidity. But most real world conditions are lower than that. And as you get lower temp and lower humidity, DHUs do not function nearly as well."</em></p>
+                </div>
+
+                <h3>Why This Is a Challenger Moment</h3>
+                <p>Master Sales Framework Chapter 2 (Psychology of Selling) summarizes the Challenger approach: <em>teach &mdash; tailor &mdash; take control</em>. The 80/60 lesson does all three. It teaches (the rating-to-reality gap), it tailors (each grower's actual room conditions), and it takes control (repositions the whole buying conversation around sizing, not sticker capacity).</p>
+
+                <p>The customer's emotional response is almost always some version of "wait, really?" &mdash; and that's the exact moment Elliott has earned permission to make a real recommendation. Without the teach, a recommendation is just a pitch. With the teach, it's a consultation.</p>
+
+                <h3>The Math &mdash; 1 L / sq ft / day Rule</h3>
+                <p>Indoor cannabis cultivation at peak flower transpires roughly <strong>1 liter of water per square foot of canopy per day</strong> (approximately 2.1 pints/day per sq ft). A 400 sq ft flower room at peak produces ~840 pints/day of moisture load. If your dehu is rated 200 PPD at AHAM 80/60, but derates 30&ndash;40% at 75&deg;F/50% real conditions, you're actually removing ~130 PPD. You need roughly <em>six</em> such units, not the three you'd buy based on the sticker rating.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Data &mdash; Quick Sizing Math Example</div>
+                    <p><strong>Room:</strong> 400 sq ft flower, peak transpiration ~840 PPD moisture load.</p>
+                    <p><strong>Rated-capacity mistake:</strong> 3 units &times; 280 PPD = 840 PPD. Looks right.</p>
+                    <p><strong>Real-world math:</strong> 3 units &times; 280 PPD &times; 0.65 (derating factor at 75&deg;F/50%) = <strong>546 PPD actual</strong>.</p>
+                    <p><strong>The gap:</strong> 294 PPD of uncovered load. The unit is "on" 100% of the time and RH still drifts upward. Cycling constantly &mdash; Signal 1 from <a href="#ch5">Ch 5</a> &mdash; is the symptom.</p>
+                </div>
+
+                <h3>How Quest Handles the Derating Publication</h3>
+                <p>Quest publishes derating curves at <strong>75&deg;F/50% RH</strong> in their spec sheets. That's <em>closer to real-world late-flower conditions</em> than the AHAM 80/60 rating, and it's one of Quest's real competitive advantages when a customer values transparency. The Quest sibling guide has the full curves and the honest framing.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; When to Use the 80/60 Teach</div>
+                    <p><strong>Use it with:</strong> Personas 3 and 4 (mid-commercial and MSO). They respect expertise and they care about sizing accuracy. This is where it lands.</p>
+                    <p><strong>Don't use it with:</strong> Persona 1 (home grower). It's too much information, it doesn't change their buying decision, and it can come across as flexing. Serve them with a simple voltage + capacity recommendation instead.</p>
+                    <p><strong>When the customer has already been burned:</strong> This teach is catharsis. They've been told their prior purchase was the right size &mdash; and it wasn't. They will remember Elliott as the one who finally explained it. That's a relationship play, not just a sale.</p>
+                </div>
+
+                <h3>The Full Teach Script</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; The 80/60 Derating Teach</div>
+                    <p><strong>You:</strong> "Can I teach you something most sales guys won't? It might change what you're actually buying."</p>
+                    <p><strong>[pause]</strong></p>
+                    <p><strong>You:</strong> "DHUs &mdash; dehumidifiers &mdash; are rated at 80&deg;F and 60% relative humidity. That's the AHAM test standard. But most real-world growing conditions are lower than that. You're running 70, 72, 75 &mdash; and the RH target late-flower is 50 to 55%, not 60. Here's the catch: as you go down in temp and down in RH, these units don't function nearly as well. They derate. Sometimes 30%, sometimes more."</p>
+                    <p><strong>[pause for customer processing]</strong></p>
+                    <p><strong>You:</strong> "So the quick math is about 1 liter per square foot per day at peak flower. 400 sq ft room? You're pulling about 840 pints of water a day out of that room. If your dehus are rated at 280 PPD each, you'd think three covers it &mdash; but with derating, you're actually closer to 180 PPD each. Which means you need six, not three. Or bigger ones. That's why your room is bouncing at 58%."</p>
+                    <p><strong>[pause for customer response, which is almost always some version of "wait, really?"]</strong></p>
+                    <p><strong>You:</strong> "Yeah &mdash; it's the reason half the rooms I talk to are undersized. So before I quote you anything, let me understand your actual room conditions first. What are you running temp-wise? What's your target RH late-flower? How many square feet per room?"</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Don't Weaponize the Teach</div>
+                    <p>The 80/60 teach can be used to badmouth a competitor ("your Anden is undersized by 40%"). Don't do this. Elliott doesn't do this. The teach works because it's educational &mdash; the customer arrives at the sizing conclusion themselves. If you weaponize it, you sound like a sales trick. Teach the math. Let them draw the conclusion.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 7 ================= -->
+            <section class="chapter" id="ch7">
+                <div class="chapter-label">Chapter 7</div>
+                <h2>The VFD Pitch &mdash; Elliott's Technical Differentiator</h2>
+                <p class="chapter-intro">Variable-frequency-drive compressor control is Elliott's second signature technical teach. It's more nuanced than 80/60 derating because the brand-level truth matters: not every dehu with "variable" in its spec sheet actually has compressor VFD. This chapter teaches the physics, the sales deployment, and the honest brand landscape.</p>
+
+                <h3>What VFD Actually Does</h3>
+                <p>A variable-frequency drive modulates the speed of the compressor motor. Traditional dehus run fixed-speed compressors: they're either at 100% or off. They cycle on at the upper RH setpoint, run until the lower setpoint, then slam off. Every cycle is a voltage spike, a mechanical shock, and a duty-cycle penalty.</p>
+
+                <p>A VFD compressor ramps speed as the room approaches setpoint. Instead of shutting off at 50% RH, it slows down &mdash; maintaining the setpoint with minimal cycling. The result: roughly <strong>40% fewer cycles</strong>, lower electricity consumption, and substantially reduced compressor wear.</p>
+
+                <!-- Transcript: recurring Elliott VFD explanation -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The VFD Explanation (Verbatim)</div>
+                    <p><em>"The VFD drives, as they approach the set point, they actually dial back the speed of the compressor. It's kinda like almost like shifting gears or cruise control. When it gets close, it just humps, and it can cut the cycling down by like 40%, which is gonna save you on the electric bill and on the wear and tear on the compressor."</em></p>
+                    <p style="margin-top:10px;">Contrast with fixed-speed: <em>"You set up your set points for your humidity. And when they hit the set point, they completely stop. And then once you drift out of the set point, they turn on at 100% again."</em></p>
+                </div>
+
+                <h3>The Cruise-Control Analogy</h3>
+                <p>This analogy is Elliott's signature. Cultivators relate to it instantly because everyone has driven a car. Fixed-speed = stomping the accelerator then releasing it, then stomping it again, at 60mph on the highway. VFD = cruise control. Both maintain 60mph. One destroys your engine. The other doesn't.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Keep the Analogy Short</div>
+                    <p>"Cruise control vs. stomping the accelerator" &mdash; that's the whole thing. Don't over-explain. The mental picture does the work. Master Sales Framework Ch 10 (Key Concepts) has the Klaff maxim: <em>"brevity is the soul of wit &mdash; and the close."</em></p>
+                </div>
+
+                <h3>The 40% Cycling Reduction</h3>
+                <p>Elliott's 40% figure is his field number. It aligns with manufacturer-published VFD efficiency claims in the broad cannabis dehumidification space. For ROI math purposes:</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Data &mdash; VFD ROI Framing (Example Math)</div>
+                    <p><strong>Scenario:</strong> Commercial flower room, 3 dehus, 24/7 operation late-flower cycles.</p>
+                    <p><strong>Compressor cycles &mdash; fixed-speed:</strong> roughly 6&ndash;8 per hour at setpoint = ~144 cycles/day per unit.</p>
+                    <p><strong>Compressor cycles &mdash; VFD:</strong> ~40% reduction = ~86 cycles/day per unit.</p>
+                    <p><strong>Compressor life impact:</strong> industry rule-of-thumb is that cycle count is the primary wear vector. 40% fewer cycles &rarr; extended compressor life. Exact multiplier varies by manufacturer &mdash; we don't invent a number.</p>
+                    <p><strong>Electricity impact:</strong> startup inrush current on a fixed-speed compressor is several multiples of running current. Cutting startups by 40% is meaningful billable-kWh savings; the specific dollar figure depends on utility rate and duty cycle &mdash; compute per customer.</p>
+                </div>
+
+                <h3>When to Pitch VFD</h3>
+                <p>The VFD pitch doesn't land for every persona. It's a Persona 3 / Persona 4 move. Deploy it when:</p>
+
+                <ul class="bullets">
+                    <li><strong>Customer cites cycling pain</strong> &mdash; "unit is running constantly" or "I hear it kicking on every few minutes" (<a href="#ch5">Ch 5</a> Signal 1)</li>
+                    <li><strong>High duty-cycle operation</strong> &mdash; late flower, sealed rooms, 24/7 RH maintenance</li>
+                    <li><strong>Compressor-longevity concern</strong> &mdash; customer has had a compressor fail prematurely on a prior unit</li>
+                    <li><strong>Electricity-cost conversation</strong> &mdash; customer is capex-conscious but also sensitive to opex</li>
+                    <li><strong>Anden VLGR sizing territory</strong> &mdash; A710 class is the flagship VFD unit and this is where the pitch is most honest</li>
+                </ul>
+
+                <h3>The Brand-Level Honest Truth</h3>
+                <p>Not every unit with "variable" in the marketing copy has a true VFD compressor. Source-honesty matters here because a false VFD claim will destroy trust when the customer's electrician reads the spec sheet.</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Brand / Unit</th><th>VFD Status</th><th>What to Say</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Anden A710 (VLGR)</strong></td>
+                            <td><span style="color:var(--medium-green); font-weight:700;">True compressor VFD</span></td>
+                            <td>"This is Anden's patented VLGR &mdash; the flagship variable-capacity unit. True compressor modulation." Lead with the VFD story here.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quest 100 / Quest 335</strong></td>
+                            <td><span style="color:var(--accent-dark); font-weight:700;">Variable-speed EC MOTOR (fan), NOT compressor VFD</span></td>
+                            <td>"Quest has variable-speed EC fan motors &mdash; that's real, that helps airflow-to-load matching. It's <em>not</em> the same as variable-speed compressor. If you want compressor VFD, you're looking at Anden A710."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leizig (LG228/335/508/880)</strong></td>
+                            <td><span style="color:var(--red); font-weight:700;">Not documented as VFD in Catalog 202601</span></td>
+                            <td>"I can't claim VFD on Leizig for you. The catalog Technical Parameters rows don't call out variable-speed compressor. If VFD is your deal-breaker, Anden A710 is the honest pick."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Most other dehus</strong></td>
+                            <td>Fixed-speed compressor</td>
+                            <td>Straightforward on/off at setpoint. Adequate for most rooms; not optimal for 24/7 late-flower.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Never Claim VFD on Leizig Without Catalog Evidence</div>
+                    <p>Elliott has referenced 277V VFD models in some calls as a general category. The Leizig Catalog 202601 Technical Parameters rows for LG228/335/508/880 do NOT document VFD or variable-speed compressor as a line item. Until Leizig confirms in writing, treat Leizig as fixed-speed in all customer-facing claims. See the Leizig sibling guide for the full source audit. If a customer says they were told Leizig is VFD, say: "Let me verify that with Elliott and the factory before I confirm it."</p>
+                </div>
+
+                <h3>One-Sentence VFD Pitch</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; VFD Pitch in One Sentence</div>
+                    <p><em>"Anden's A710 has a true variable-frequency-drive compressor &mdash; instead of slamming on and off at setpoint, it slows down as you approach your target RH, kind of like cruise control instead of stomping the accelerator. Cuts cycling by around 40%, saves you on both the electric bill and the compressor life. If you're running 24/7 late flower, that's where I'd put you."</em></p>
+                </div>
+
+                <h3>R32 vs. R454B vs. R410A &mdash; The Refrigerant Transition</h3>
+                <p>The refrigerant your dehumidifier uses is quietly becoming one of the most material questions in commercial cultivation &mdash; both because of regulatory pressure (EPA AIM Act, 40 CFR Part 84 phase-down schedule) and because of what's already sitting in inventory. Here's the field-level truth reps need:</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Refrigerant</th><th>Used In</th><th>GWP</th><th>Safety Class</th><th>Rep Summary</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>R32</strong></td>
+                            <td>Leizig platform (LG228/335/508/880)</td>
+                            <td>675</td>
+                            <td>A2L (mildly flammable)</td>
+                            <td>Drop-in for R410A in many applications. Adopted earlier in EU/AU markets; US adoption accelerating post-AIM-Act. Lower first cost than R454B platforms in the current supply chain.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>R454B</strong></td>
+                            <td>Quest's current platform (replaces R410A in 2024+ SKUs)</td>
+                            <td>466 (lower)</td>
+                            <td>A2L (mildly flammable)</td>
+                            <td>Direct R410A successor with slightly different PT (pressure-temperature) curves. The continuity-with-R410A choice for facilities standardized on Quest.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>R410A</strong></td>
+                            <td>Legacy dehumidifier fleets (pre-2024)</td>
+                            <td>2,088</td>
+                            <td>A1 (non-flammable)</td>
+                            <td>Being phased out per EPA AIM Act + 40 CFR Part 84 schedule. Service/recharge availability will tighten year-over-year. Not a platform to build new capex on.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Bottom Line For Reps &mdash; Refrigerant Question</div>
+                    <p>Both R32 and R454B are compliant and future-proof on the EPA schedule. The choice between them is pragmatic, not ideological: <strong>R32 is the lower-first-cost platform</strong> (Leizig) and <strong>R454B is the continuity-with-R410A choice</strong> (Quest). Anden's platform should be verified per specific SKU on the Madison datasheet. If a customer asks "which refrigerant should I be on?" the honest answer is: "Either R32 or R454B &mdash; both are AIM Act compliant. The question is which brand fits your facility, not which refrigerant." Don't let refrigerant become a false objection.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">A2L Safety Note (Both R32 and R454B)</div>
+                    <p>Both R32 and R454B are classified A2L &mdash; mildly flammable. This is a code and install consideration (leak detection, charge limits per ASHRAE 15), not a product-quality concern. Every major dehu manufacturer is moving to A2L refrigerants because the GWP reduction is required by regulation. When a customer asks about A2L safety, the truthful frame is: "It's the same refrigerant class Daikin, Mitsubishi, Carrier, and Trane are putting in their premium HVAC lines. The install code matters; the product is fine."</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 8 ================= -->
+            <section class="chapter" id="ch8">
+                <div class="chapter-label">Chapter 8</div>
+                <h2>Voltage Philosophy &mdash; "Highest Available Wins"</h2>
+                <p class="chapter-intro">Elliott has one rule on voltage and he says it often enough that it's almost a catechism. This chapter explains it, defends it, and gives you the exact phrasing to use when the customer has only one voltage available to work with.</p>
+
+                <h3>The Rule</h3>
+
+                <!-- Transcript: recurring -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Voltage Rule</div>
+                    <p><em>"I am a firm believer you should use the highest voltage possible with anything with a compressor."</em></p>
+                </div>
+
+                <h3>Why This Is True</h3>
+                <p>At constant power (wattage), higher voltage means lower amperage. Lower amperage means:</p>
+                <ul class="bullets">
+                    <li><strong>Less heat loss in conductors</strong> (P = I&sup2;R; amps squared in the loss equation)</li>
+                    <li><strong>Smaller conductors</strong> &mdash; cheaper wire runs, cheaper breakers</li>
+                    <li><strong>Smaller inrush on compressor startup</strong> &mdash; less stress on the motor, less voltage sag on the panel</li>
+                    <li><strong>Less cycling impact on utility bill</strong> &mdash; the voltage spike during compressor startup scales with current</li>
+                </ul>
+
+                <p>This is why industrial facilities spec 480V three-phase for anything larger than a light load. It's also why a 277V single-phase dehu is objectively better engineering than a 240V version of the same unit &mdash; if the facility has 277V available.</p>
+
+                <h3>The Cycling-Cost Connection</h3>
+                <p>Elliott ties voltage directly to cycling cost in one of his signature statements. This is the bridge from <a href="#ch7">Ch 7</a> (VFD) to <a href="#ch8">Ch 8</a> (voltage) &mdash; they're the same story told two ways. Both are about reducing the compressor-startup tax.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Voltage + Cycling = Electric Bill</div>
+                    <p><em>"Every time they cycle, it's more wear and tear on the compressor. And that voltage spike that you get when they cycle, that affects your electric bill as well."</em></p>
+                </div>
+
+                <h3>The Voltage Hierarchy</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Voltage</th><th>Phase</th><th>When It's the Right Answer</th><th>Relevant SKUs</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>480V</strong></td>
+                            <td>3-phase</td>
+                            <td>Industrial warehouse cultivation. Anything over ~700 PPD single unit. Lowest opex, highest capex for electrical infrastructure.</td>
+                            <td>Leizig LG880; larger Anden/Quest 3-phase units</td>
+                        </tr>
+                        <tr>
+                            <td><strong>277V</strong></td>
+                            <td>1-phase (leg of 480Y)</td>
+                            <td>Commercial facilities with 277/480Y service. Often light-fixture voltage. Excellent for commercial-class single-phase dehus.</td>
+                            <td>Leizig LG228/335/508; Anden A710 (277V variant); Quest 335 (high-V variant)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>240V</strong></td>
+                            <td>1-phase</td>
+                            <td>Legacy commercial or light-commercial 240V service. Works but higher amperage than 277V.</td>
+                            <td>Most mid-capacity dehus have a 240V variant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>208V</strong></td>
+                            <td>1-phase (leg of 208Y/120)</td>
+                            <td>Common in older urban commercial panels. Highest amperage of the commercial options; heaviest wire runs.</td>
+                            <td>Most commercial dehus accept 208&ndash;277V single-phase with auto-adjust</td>
+                        </tr>
+                        <tr>
+                            <td><strong>120V</strong></td>
+                            <td>1-phase</td>
+                            <td>Residential / small-grow only. Standard outlet power. Limits to ~12A continuous.</td>
+                            <td>Anden A70 class; Leizig LG195 at low end</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>When the Customer Has Only One Voltage</h3>
+                <p>The usual case: the facility has what it has, and the customer isn't running a new service for a dehu purchase. Here's how Elliott phrases the recommendation:</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; Single-Voltage Facility</div>
+                    <p><strong>Customer:</strong> "We only have 240V available."</p>
+                    <p><strong>You:</strong> "Got it &mdash; 240V's fine. In a perfect world I'd push you to 277 because lower amps means less heat in the wire, less inrush on startup, better for the compressor long-term. But the 240V SKU on the Anden A710 is the same unit, just wired differently. You'll run a bit higher amperage but you won't lose any performance. If you ever have an opportunity to bring in 277 &mdash; new service, expansion &mdash; that's when I'd revisit it. For now, 240V we go."</p>
+                </div>
+
+                <h3>Retrofit Economics</h3>
+                <p>If a customer is considering pulling new electrical service for a dehu install, the math usually only works at the multi-unit scale. Single-unit retrofits rarely justify the cost. But a multi-room expansion that's getting new panels anyway &mdash; that's when the 277V conversation earns its weight. Elliott's general heuristic: if the customer is running any electrical work for the expansion, ask one question: "Is 277 a possibility while you're in there?"</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Voltage Question Is a Credibility Flex</div>
+                    <p>Opening discovery with "What's the highest voltage that you're gonna be playing with? 277? 240? 208?" (Transcript L15056) immediately signals that you (a) understand commercial cultivation, (b) take electrical seriously, and (c) have recommendations that depend on real facility data. Three credibility signals in one question. Copy this exactly.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 9 ================= -->
+            <section class="chapter" id="ch9">
+                <div class="chapter-label">Chapter 9</div>
+                <h2>Objection Handling &mdash; The 11 Most Common Cultivator Pushbacks</h2>
+                <p class="chapter-intro">The GTD Master Sales Framework's <strong>3A Reframing</strong> (Acknowledge &mdash; Associate &mdash; Ask) is the universal tool. This chapter gives you Elliott's deployment for each of the eleven objections that account for roughly 80% of the pushback he hears in the 136-call sample.</p>
+
+                <h3>The 3A Template (Reminder from Ch 6 of the Master Framework)</h3>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The 3A Formula</div>
+                    <p><strong>Acknowledge</strong> &mdash; name the objection without apologizing or flinching. "I hear that a lot." / "That's fair." / "Totally get it."</p>
+                    <p><strong>Associate</strong> &mdash; connect it to someone the customer can identify with, or to a principle they'll agree with. Cialdini Social Proof + Liking.</p>
+                    <p><strong>Ask</strong> &mdash; end with a calibrated question that redirects to discovery or commitment.</p>
+                </div>
+
+                <h3>Objection 1 &mdash; "Just Send Me the Info"</h3>
+                <p>Customer wants to end the call fast. They're either time-boxed, not the decision-maker, or protecting against a pitch. Elliott's verbatim handling is deflection via qualification.</p>
+
+                <!-- Transcript L20-22 pattern -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Just-Send-Me-Info Deflection</div>
+                    <p><em>"Are you a commercial cultivator, or are you just, like, smaller? I'm just trying to make sure that I have the right person responding here. I can send info, but the commercial info is really different &mdash; so which bucket are you in?"</em></p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Just Send Info</div>
+                    <p><strong>A1 &ndash; Acknowledge:</strong> "Totally, I can do that."</p>
+                    <p><strong>A2 &ndash; Associate:</strong> "Most of my commercial guys ask the same &mdash; and the reason I send different materials to different folks is that a home-grower info pack is useless for a multi-room facility and vice versa."</p>
+                    <p><strong>A3 &ndash; Ask:</strong> "So quick question &mdash; commercial or smaller? Just so I send you the right packet."</p>
+                </div>
+
+                <h3>Objection 2 &mdash; "Let Me Think About It"</h3>
+                <p>The softest no. Usually means "I don't want to say no on the phone." Master Framework Ch 6 has a full deep-dive on this one &mdash; read it alongside this chapter.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Think About It</div>
+                    <p><strong>A1:</strong> "Absolutely. Big decision."</p>
+                    <p><strong>A2:</strong> "Most of the guys I work with need to run this by someone &mdash; a partner, a cultivation manager, their CFO. That's normal."</p>
+                    <p><strong>A3:</strong> "What would be on their list of questions? I'd rather get you the answers now than have you chase them for me."</p>
+                </div>
+
+                <h3>Objection 3 &mdash; "We're Already Using [Brand]"</h3>
+                <p>This is the Brand Loyalty question from <a href="#ch4">Ch 4</a>, now coming at you unprovoked. Elliott's Question 10 handling applies: check whether the customer is <em>using</em> the brand by default, or actively loyal. Note: the "married" framing in the script below is a customer's word that Elliott reflects &mdash; not Elliott's originating language. Lead with "are you open to other brands?" if the customer hasn't already used "married."</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Already Using Anden/Quest</div>
+                    <p><strong>A1:</strong> "Great brand &mdash; I sell plenty of them."</p>
+                    <p><strong>A2:</strong> "A lot of guys I work with run Anden as their backbone and bring in other brands for specific rooms or budgets."</p>
+                    <p><strong>A3 (Elliott's actual verbatim, transcript L1576):</strong> <em>"So, one, are you open to other brands?"</em></p>
+                    <p style="margin-top:6px;"><strong>Reflection variant (if customer uses "married" first):</strong> <em>"Got it &mdash; so you're not married to Anden, just want solid warranty and service. Let me show you one option that might save you some money&hellip;"</em></p>
+                </div>
+
+                <h3>Objection 4 &mdash; "Can You Beat Their Price?"</h3>
+                <p>The price-match test. Elliott's framework: never commit immediately, always run it through the China / supplier channel, and pivot to Leizig if beating the price point-for-point on the same Quest/Anden SKU isn't possible.</p>
+
+                <!-- Transcript: recurring on price-match requests -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Price Match Deflection</div>
+                    <p><em>"Usually we cannot get cheaper. I'm almost certain we won't be able to get a Quest for cheaper, but I'll see if maybe I can get some sources that maybe are able to get that."</em></p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Price Match</div>
+                    <p><strong>A1:</strong> "Fair question &mdash; let me check."</p>
+                    <p><strong>A2:</strong> "Usually, straight up, we're already pretty competitive because of our drop-ship model &mdash; no brick-and-mortar overhead. On Quest specifically, the MAP pricing is tight across the industry, so beating GrowGen on a Quest SKU is tough. But I have a brand called Leizig that usually lands 20&ndash;35% below the equivalent Quest unit at the same capacity class &mdash; and that's real money at multi-unit scale."</p>
+                    <p><strong>A3:</strong> "Are you open to a different brand if the specs and warranty match and the price is a lot better?"</p>
+                </div>
+
+                <h3>Objection 5 &mdash; "It's Out of Stock, I Need It ASAP"</h3>
+                <p>Urgency meets supply reality. Two branches: used equipment channel (warranty caveats) or Leizig pivot (different lead time). Elliott handles this with transparent trade-off framing.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Out of Stock</div>
+                    <p><strong>A1:</strong> "I hear you &mdash; harvest doesn't wait."</p>
+                    <p><strong>A2:</strong> "When this happens, I have two paths. Path one is used equipment through our channel &mdash; can get you something this week but the warranty coverage is limited. Path two is a Leizig unit &mdash; different brand, similar capacity, might be stocked closer, new warranty."</p>
+                    <p><strong>A3:</strong> "What's your risk tolerance on warranty vs. speed?"</p>
+                </div>
+
+                <h3>Objection 6 &mdash; "No Warranty on Used"</h3>
+                <p>Transparent framing. Do NOT oversell used equipment. The honest value-prop is "cheaper + available now, in exchange for warranty risk you own."</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Used Warranty Concern</div>
+                    <p><strong>A1:</strong> "Totally fair &mdash; warranty is why people pay for new."</p>
+                    <p><strong>A2:</strong> "Most of the commercial guys I work with buy used in two cases: they're bridging to the new capex cycle, or they're adding a redundancy unit where the primary is warrantied. Used as the backbone &mdash; I don't recommend it."</p>
+                    <p><strong>A3:</strong> "Is this your primary workhorse unit, or are you bridging?"</p>
+                </div>
+
+                <h3>Objection 7 &mdash; "Quest Is Cheaper Elsewhere"</h3>
+                <p>Related to Objection 4 but specific to Quest. Elliott has verbatim framing on this one that earns trust by being honest about the limitation.</p>
+
+                <!-- Transcript: recurring -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Quest Pricing Honesty</div>
+                    <p><em>"Quest is even more expensive typically than Andan. So it's not one I would recommend if we're trying to save you guys some money."</em></p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Quest Cheaper Elsewhere</div>
+                    <p><strong>A1:</strong> "Yeah &mdash; Quest is the premium brand in the commercial space. Honestly, it tends to run more expensive than Anden and definitely more than Leizig."</p>
+                    <p><strong>A2:</strong> "If Quest is your target, I'll match what I can &mdash; but I won't pretend I can always beat the MAP pricing. If the real driver is saving money, let me show you a brand at the same capacity class for 25&ndash;30% less."</p>
+                    <p><strong>A3:</strong> "Is it Quest specifically you want, or is it the capacity-and-reliability profile you want?"</p>
+                </div>
+
+                <h3>Objection 8 &mdash; "Wrong Voltage, Can't Retrofit"</h3>
+                <p>Solved with voltage-matched SKU pivoting. <a href="#ch8">Ch 8</a> philosophy applied: you recommend the unit that fits their existing infrastructure, not their ideal one.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Wrong Voltage</div>
+                    <p><strong>A1:</strong> "Got it &mdash; rewiring's rarely worth it for one unit."</p>
+                    <p><strong>A2:</strong> "Good news: the Anden A710 comes in multiple voltage variants, and the Leizig 208&ndash;277V units auto-adjust across that range on the same SKU. So we match the unit to your panel, not the other way around."</p>
+                    <p><strong>A3:</strong> "Can you double-check with your electrician what service you actually have in that room? I'll hold off quoting until we know."</p>
+                </div>
+
+                <h3>Objection 9 &mdash; "Can I Move It Between Rooms?"</h3>
+                <p>The warranty gray-zone question. Technically, most commercial dehus are designed for fixed install. Relocating them voids some warranties. Elliott's handling is &quot;wink&quot;-style honesty &mdash; he won't help the customer violate warranty, but he also doesn't pretend portability is impossible.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Portability Question</div>
+                    <p><strong>A1:</strong> "That's one of the first things I check &mdash; I get that question a lot."</p>
+                    <p><strong>A2:</strong> "Technically, most commercial dehus are specced for fixed install &mdash; ducted, drained, bolted. Moving them isn't impossible, but it can void warranty if you do it yourself. Most guys I work with buy dedicated per-room units once they've sized them once."</p>
+                    <p><strong>A3:</strong> "How often would you actually want to move it &mdash; cycle-to-cycle, or just a rare expansion move?"</p>
+                </div>
+
+                <h3>Objection 10 &mdash; "Need to Talk to My Installer"</h3>
+                <p>Gatekeeper bypass moment. Elliott's verbatim pattern: offer to talk to the installer directly. Takes the friction out of the loop-through.</p>
+
+                <!-- Transcript: recurring -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Bypass The Gatekeeper Gently</div>
+                    <p><em>"Just call me or text me. Don't even worry about the website. When I work with commercial guys, I can get just about any product, and oftentimes they're not listed on the website."</em></p>
+                </div>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Talk to Installer</div>
+                    <p><strong>A1:</strong> "Smart &mdash; always run it by your install guy."</p>
+                    <p><strong>A2:</strong> "Actually, happy to talk to them directly &mdash; I work with a lot of electricians and HVAC installers and I can get them the MCA, MOP, and recommended breaker sizing right off the catalog. Saves them the homework."</p>
+                    <p><strong>A3:</strong> "Who's your installer? Can I grab their number from you and coordinate directly?"</p>
+                </div>
+
+                <h3>Objection 11 &mdash; "But They're Chinese-Made"</h3>
+                <p>Country-of-origin objection on Leizig. The single most common latent objection when the Leizig pivot is proposed &mdash; customers may not voice it immediately, but it's often the silent reason a warm lead goes cold. Address it directly, with verifiable certifications.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">3A Script &mdash; Chinese-Made Concern</div>
+                    <p><strong>A1 &ndash; Acknowledge:</strong> "Totally fair &mdash; country-of-origin is something every serious buyer asks."</p>
+                    <p><strong>A2 &ndash; Associate:</strong> "DIN 31001 is a German safety certification Leizig earned in Germany. Intertek ETL (ATM 240613029GZU-001) is US-issued. They're running the same R32 platform that Daikin and Mitsubishi put in their premium lines."</p>
+                    <p><strong>A3 &ndash; Ask:</strong> "If the electrical inspector signs it off and the refrigerant is the same one the premium brands are adopting &mdash; what's the remaining risk we haven't talked through?"</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Meta-Move in Every 3A</div>
+                    <p>Notice the structural pattern across all eleven: every Associate step uses Cialdini Social Proof ("most of the guys I work with&hellip;") or Liking ("great brand, I sell plenty"). Every Ask step ends with an open-ended question, not a yes/no. That's the Framework's 3A design &mdash; never give the customer a chance to reject you with a single syllable.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 10 ================= -->
+            <section class="chapter" id="ch10">
+                <div class="chapter-label">Chapter 10</div>
+                <h2>The Leizig Pivot Playbook</h2>
+                <p class="chapter-intro">The most commercially important move in Elliott's repertoire. When the customer is qualified, price-sensitive, and open to brand &mdash; this is the sequence that converts Quest / Anden pipeline into Leizig sales. Full verbatim script, decision tree, and price-delta reference.</p>
+
+                <h3>When To Pivot (And When Not To)</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Scenario</th><th>Action</th><th>Reasoning</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Customer needs <strong>75/50 transparency</strong> + brand recognition</td>
+                            <td style="color:var(--medium-green); font-weight:700;">Hold Quest</td>
+                            <td>Quest publishes explicit 75&deg;F/50%RH derating curves. Nothing else beats that for customers who insist on NA-published data.</td>
+                        </tr>
+                        <tr>
+                            <td>Customer needs <strong>VLGR 30A capacity class</strong> + 5-year full parts warranty</td>
+                            <td style="color:var(--medium-green); font-weight:700;">Hold Anden</td>
+                            <td>Anden A710 (VLGR) is the single-phase flagship VFD with Madison WI domestic manufacture and the 5-year warranty including refrigeration.</td>
+                        </tr>
+                        <tr>
+                            <td>Customer is <strong>price-sensitive</strong> + open to brand + budget-constrained</td>
+                            <td style="color:var(--accent-dark); font-weight:700;">Pivot to Leizig</td>
+                            <td>17&ndash;39% savings (see delta table below) at equivalent capacity class. Chinese-manufactured commercial-grade from GTD's factory-direct channel.</td>
+                        </tr>
+                        <tr>
+                            <td>Customer explicitly cites <strong>Quest service delays</strong> post-Therma-Stor / Madison Industries corporate transition</td>
+                            <td style="color:var(--accent-dark); font-weight:700;">Pivot to Leizig</td>
+                            <td>Leizig is actively growing US market share &mdash; service hunger is their differentiator.</td>
+                        </tr>
+                        <tr>
+                            <td>Customer is a <strong>home grower</strong> (Persona 1)</td>
+                            <td style="color:var(--red); font-weight:700;">Don't pivot</td>
+                            <td>Leizig's MOQ, freight economics, and SKU lineup don't fit single-tent deployment.</td>
+                        </tr>
+                        <tr>
+                            <td>Customer needs <strong>Intertek ETL</strong> coverage assurance on LG195</td>
+                            <td style="color:var(--red); font-weight:700;">Loop Elliott</td>
+                            <td>LG195's ETL-scope edge cases are not a rep-desk conversation. See Leizig sibling guide.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Verified Price Deltas (From Leizig Sibling Guide)</h3>
+                <p>These deltas are the reason the pivot works. <strong>Do not invent numbers</strong> &mdash; these are the verified savings figures from the Leizig guide's source-audited comparison against Quest and Anden at equivalent capacity class.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Verified Leizig-vs-Competitive Savings (Per Leizig Guide Sources)</div>
+                    <p><strong>LG228 vs Quest 225:</strong> $3,143.33 vs $3,799.95 = <strong>$656.62 savings (~17%)</strong></p>
+                    <p><strong>LG335 vs Quest 335:</strong> $3,531.00 vs $5,799.95 = <strong>$2,268.95 savings (~39%)</strong></p>
+                    <p><strong>LG508 vs Quest 506:</strong> $5,885.00 vs $8,829.95 = <strong>$2,944.95 savings (~33%)</strong></p>
+                    <p><strong>LG880 vs Quest 876:</strong> $10,331.00 vs $14,599.95 = <strong>$4,268.95 savings (~29%)</strong></p>
+                    <p style="margin-top:10px; font-size:12.5px; color:var(--text-light);">Source: Leizig guide sibling file, verified against Catalog 202601 and GTD listings (greenthumbdepot.com, 2026-04-21). Do not quote different numbers. When in doubt, refer the customer to the Leizig guide table directly.</p>
+                </div>
+
+                <h3>The Verbatim Pivot Script</h3>
+
+                <!-- Transcript: recurring Leizig intro, verbatim -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Leizig Intro (Verbatim)</div>
+                    <p><em>"The brand is called Leizig, l e I z I g. You may have heard of it. They've been around in China for, like, thirty years, and they've done a lot of very technical climate control for tech companies like Tesla and whatnot."</em></p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Watch Out &mdash; Tesla Reference Is Elliott's Sales Color, Not a Verified Fact</div>
+                    <p>Elliott has said "Tesla and whatnot" in multiple calls. <strong>Tesla is not on Leizig's published customer list.</strong> This is sales color, not a provable claim. If a customer asks you specifically "can you prove Leizig has Tesla as a customer?" &mdash; the honest answer is "that's something I've heard referenced, but I'd want to verify with Elliott before I put it in writing." <strong>Do not cite Tesla as fact to a customer.</strong> Instead, use the Leizig guide's verified claims: DIN 31001 industrial-safety heritage, Intertek ETL listing on North American SKUs, R32 refrigerant platform standard across the lineup.</p>
+                </div>
+
+                <h3>The "30 Years in China" Claim &mdash; Gently Corrected</h3>
+                <p>Elliott's phrasing is "around in China for, like, thirty years." The Leizig Catalog 202601 actually documents <strong>18 years at the current Guangzhou manufacturing facility</strong> and <strong>35 years of corporate history</strong> across various entities. Both numbers are real; they answer different questions.</p>
+
+                <p>When you say it, use the more precise version: "Leizig's corporate history goes back about 35 years, with their current Guangzhou manufacturing facility established about 18 years ago." If Elliott says "thirty years" on a call, that's his field phrasing and the customer is unlikely to parse the difference. But in writing &mdash; on a quote cover letter, in an email &mdash; use the documented numbers.</p>
+
+                <h3>The Service-Hunger Story</h3>
+                <p>The single strongest non-price argument for Leizig. Two verifiable facts:</p>
+
+                <ul class="bullets">
+                    <li><strong>Free year-1 maintenance</strong> on Leizig units purchased through GTD's commercial channel</li>
+                    <li><strong>On-site tech dispatch</strong> for larger orders (verify threshold with Elliott per deal)</li>
+                </ul>
+
+                <p>Frame this honestly: Leizig is a market-share-growth brand in North America. They're hungry for the US commercial cultivation vertical. Hungry brands service harder than established ones &mdash; that's just a market reality. Contrast this gently against the Madison Industries stable (Quest's parent Therma-Stor LLC was acquired by Madison Industries Nov 2017; Anden's parent RPC was acquired by Madison Air on May 6, 2025, making Quest and Anden sister brands at the Madison grandparent level) where the customer is one of thousands.</p>
+
+                <h3>The Full Pivot Flow</h3>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Full Leizig Pivot Script</div>
+                    <p><strong>Trigger:</strong> Customer has answered Question 10 (Brand Loyalty) with some version of "I'm open if it saves me money" or has cited Quest service concerns.</p>
+
+                    <p><strong>You:</strong> "Okay, let me show you a brand you may not have heard of. It's called Leizig &mdash; l-e-i-z-i-g. They've been around in China for a long time, built their name in industrial climate control for commercial and technical facilities. About 18 years at their current Guangzhou factory, 35 years of corporate history. DIN 31001 industrial-safety certified, Intertek ETL listed for the North American SKUs."</p>
+
+                    <p><strong>[pause; let customer absorb]</strong></p>
+
+                    <p><strong>You:</strong> "Why we like them for our commercial guys: pricing lands about 20 to 35% below Quest or Anden at the same capacity class &mdash; that's real money at multi-unit scale. They're on the R32 refrigerant platform that's standard in Europe and Asia, so you're ahead of the refrigerant transition happening in the US right now. And because they're growing US market share hard, their service is &mdash; honestly &mdash; more responsive than what I've been hearing lately from the Madison-stable brands. Free year-one maintenance through us. On-site tech for larger orders."</p>
+
+                    <p><strong>[pause]</strong></p>
+
+                    <p><strong>You:</strong> "I'll be honest: Quest still wins on published 75/50 derating curves if that's what you care about. Anden still wins on the VLGR VFD at the 700-pint class and the 5-year warranty. Leizig wins on price, service hunger, and engineering you can trust. For your [specific facility / capacity] situation, I think Leizig's the right call. Can I send you the spec sheet?"</p>
+                </div>
+
+                <h3>The Honest Caveats (Source-Honesty Required)</h3>
+                <p>When you pivot to Leizig, the Leizig sibling guide's source audit requires you to be honest about what Leizig <em>doesn't</em> have:</p>
+
+                <ul class="bullets">
+                    <li><strong>No published MCA / MOP / recommended breaker sizing per SKU.</strong> Quest and Anden publish these; Leizig does not. The electrician will compute from current draw + NEC factors.</li>
+                    <li><strong>No compressor brand/type named</strong> in the catalog (no "Copeland scroll" or "Daikin rotary" callout).</li>
+                    <li><strong>No 75&deg;F/50%RH derating table</strong> in the explicit Quest-style format. Leizig publishes a 9&times;8 Performance Curve Chart instead &mdash; same data, different format.</li>
+                    <li><strong>No compressor VFD claim verified in Catalog 202601.</strong> If VFD is the customer's deal-breaker, route to Anden A710.</li>
+                    <li><strong>Brand recognition gap.</strong> Most commercial cultivators know Quest instantly. Fewer know Leizig.</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; When To Loop Elliott Into the Pivot</div>
+                    <p><strong>Always loop Elliott in for:</strong> any LG508 or LG880 commercial quote; any price-match inquiry against another drop-shipper; any customer citing a "VFD Leizig unit" claim (catalog doesn't document VFD); any LG195 Intertek ETL scope question.</p>
+                    <p style="margin-top:8px;"><strong>Elliott's numbers:</strong> <strong>619-514-3793</strong> (phone/text), <strong>Elliott@GreenThumbDepot.com</strong>.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 11 ================= -->
+            <section class="chapter" id="ch11">
+                <div class="chapter-label">Chapter 11</div>
+                <h2>Closing Moves &mdash; The Soft Multi-Channel Close</h2>
+                <p class="chapter-intro">Elliott rarely hard-closes. He opens doors. This chapter unpacks his multi-channel close pattern and the deliberate reason it outperforms traditional "one-shot close" tactics on commercial capex cycles.</p>
+
+                <h3>The Pattern &mdash; Phone + Email + Text</h3>
+                <p>Elliott's close is not a binary yes/no moment. It's the creation of three parallel re-entry channels. By the end of a good call, the customer has:</p>
+                <ul class="bullets">
+                    <li>Elliott's direct <strong>phone number</strong> (also text-capable)</li>
+                    <li>Elliott's <strong>email</strong> in their inbox, with the spec sheets attached</li>
+                    <li>Elliott's <strong>text</strong> with a short summary ("Great talking &mdash; Leizig LG335 spec + pricing in your email. Call or text anytime.")</li>
+                </ul>
+
+                <p>Three channels means three chances to respond. Commercial capex cycles can run weeks to months. The customer who ignores an email may text back. The customer who ignores a text may call. The multi-channel close is a function of how commercial buyers actually decide.</p>
+
+                <!-- Transcript: recurring close -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Close Move</div>
+                    <p><em>"I'll get you an email right now, and I'll send you an email so you have my email. And you have my phone number. You can text me here as well."</em></p>
+                </div>
+
+                <h3>The "Shoot Over Your Address" Move</h3>
+                <p>Elliott's quote-initiation move is to ask for shipping address early. This does three things:</p>
+                <ul class="bullets">
+                    <li><strong>Micro-commitment</strong> &mdash; customer takes a small yes-step before the big one (Cialdini Commitment &amp; Consistency)</li>
+                    <li><strong>Freight estimation</strong> &mdash; Elliott can do a real all-in quote including shipping, not a guess</li>
+                    <li><strong>Qualification confirmation</strong> &mdash; commercial addresses vs. residential are a quick tell</li>
+                </ul>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; Address Request</div>
+                    <p><strong>You:</strong> "Let me get you a real number including freight. What's the shipping address on this one? I'll quote it all-in so there are no surprises."</p>
+                </div>
+
+                <h3>When to Push for Commitment vs. Let It Breathe</h3>
+                <p>Elliott reads commit-vs-breathe off three signals:</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Signal</th><th>What It Means</th><th>Move</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Customer asks about <strong>delivery timeline</strong></td>
+                            <td>Real urgency &mdash; they're decision-adjacent</td>
+                            <td>Push: "I can have this to you by [date]. Want me to reserve it?"</td>
+                        </tr>
+                        <tr>
+                            <td>Customer asks about <strong>warranty details</strong></td>
+                            <td>Due diligence &mdash; they're comparing</td>
+                            <td>Serve, don't push: send warranty PDF, mark calendar for follow-up</td>
+                        </tr>
+                        <tr>
+                            <td>Customer says <strong>"send it over and I'll look"</strong></td>
+                            <td>Genuine review mode</td>
+                            <td>Let it breathe: send materials, set 3-day follow-up reminder</td>
+                        </tr>
+                        <tr>
+                            <td>Customer asks about <strong>financing or payment terms</strong></td>
+                            <td>Budget is real, commitment is close</td>
+                            <td>Push: bring in capex options, Net-30, volume discount</td>
+                        </tr>
+                        <tr>
+                            <td>Customer asks about <strong>bulk pricing or FTL</strong></td>
+                            <td>Persona 4 MSO move &mdash; long cycle, big number</td>
+                            <td>Loop Elliott immediately if not already in the call</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The "I'll Check With China" Deferral Move</h3>
+                <p>On commercial calls where a price-match is requested, Elliott frequently says some variant of "Let me check with my folks and get back to you." This is not a stall &mdash; it's his actual workflow. He speaks with China daily (per Ch 1). The deferral earns the right to come back with a real number rather than an improvised discount, and it positions GTD as having real supplier depth.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; The China Check</div>
+                    <p><strong>You:</strong> "I'll see what I can do &mdash; I talk to my folks at the factory pretty much daily, and sometimes we can get a better number on volume or on current-batch inventory. Give me 24 hours. I'll come back with a real answer, not a made-up discount."</p>
+                </div>
+
+                <h3>The Elliott-Direct Close</h3>
+                <p>On commercial deals, Elliott's invitation to cut out the website and call him direct is itself a closing move. It signals that this customer is in his personal book, not a web-order lead. Commercial buyers love this &mdash; it confirms they're in a different relationship tier.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Direct-Line Close</div>
+                    <p><em>"Just call me or text me. Don't even worry about the website. When I work with commercial guys, I can get just about any product, and oftentimes they're not listed on the website."</em></p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Hardest Soft Close</div>
+                    <p>The multi-channel close looks soft. It isn't. It's calibrated. Master Sales Framework Ch 10 talks about the Hormozi Value Equation: the customer buys when <em>(dream outcome &times; likelihood of achievement) / (time delay &times; effort)</em> is maximized. Multi-channel closes reduce effort (the customer can respond however suits their schedule) and reduce time delay (you hear from them faster). Soft by feel, aggressive by math.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Klaff Frame Control (Two Moves Elliott Actually Uses)</div>
+                    <p><strong>Move 1 &mdash; Time Frame:</strong> <em>"Give me 24 hours to check with China."</em> Elliott controls when the decision happens, not the customer. The customer was ready to negotiate on their clock; Elliott moves the clock forward one day, creating space to come back with real leverage. This is Klaff's Time Frame in action: whoever controls the calendar controls the frame.</p>
+                    <p style="margin-top:10px;"><strong>Move 2 &mdash; Authority Frame:</strong> <em>"I'm the sales director here. I do everything commercial."</em> (transcript opener, recurring across calls). Elliott establishes himself as the expert and decision-maker, not the order-taker. The customer stops treating the call as a transaction and starts treating it as a consultation. This is Klaff's Expert/Authority Frame &mdash; claimed lightly, held consistently.</p>
+                    <p style="margin-top:10px; font-size:13px; color:var(--text-secondary);">Both moves appear organically in Elliott's calls. Rep practice: deploy Time Frame on price-match calls; deploy Authority Frame in the first 90 seconds of any commercial discovery call.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Klaff Frame Control Extended (Prize / Power / Intrigue)</div>
+                    <p><strong>Prize Frame:</strong> <em>"I'm not going to sell you anything you don't need &mdash; if Leizig's not right for your facility, we'll talk Anden or Quest."</em> The prize frame reverses the usual buyer-seller polarity: Elliott makes <em>himself</em> the selector, not the seller. The customer has to qualify for the right brand recommendation. Counterintuitively, this increases close rates because it removes the "sales guy pushing his margin" suspicion.</p>
+                    <p style="margin-top:10px;"><strong>Power Frame:</strong> <em>"I talk to directors of cultivation every day &mdash; if your operation isn't commercial, I'm probably not the right rep."</em> Power frame lightly sets the tier Elliott plays in. It's not arrogance &mdash; it's accuracy. Persona 1 home-growers are routed efficiently; Persona 3/4 commercial buyers feel they've found the right person.</p>
+                    <p style="margin-top:10px;"><strong>Intrigue Frame:</strong> <em>"There's a reason GrowGen and Elevated Equipment Supply carry this brand &mdash; let me show you what they're seeing."</em> Intrigue frame uses social proof as a mystery hook. The customer leans in because they want the insider view, not the pitch. Pair with Cialdini Social Proof for a compounded effect.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Cialdini Extended (Reciprocity / Scarcity / Unity)</div>
+                    <p><strong>Reciprocity:</strong> Free sizing math, free MCA/MOP calcs, free electrician handoff &mdash; each creates reciprocal obligation. Elliott doesn't transact these as "value-adds"; he just does them. The customer feels they owe him a follow-up, not the other way around. This is the strongest and most under-used Cialdini principle in commercial B2B sales.</p>
+                    <p style="margin-top:10px;"><strong>Scarcity:</strong> Q4 capex deadlines, batch inventory windows, Elliott's direct-China pricing that competitors can't match. Scarcity is <em>real</em> in cultivation sales (harvest calendars, fiscal-year capex cycles, seasonal batch pricing from the factory), so it doesn't have to be manufactured. Name the real deadline honestly; don't invent one.</p>
+                    <p style="margin-top:10px;"><strong>Unity:</strong> <em>"We're cultivators too &mdash; GTD reps speak the language of flower rooms, not HVAC sheet metal."</em> Unity is stronger than social proof because it invokes shared identity, not just similar behavior. Elliott's 27-year cultivation background is the Unity anchor; deploy it when the customer feels mis-sold to by non-grower vendors.</p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Framework &mdash; Voss Extended (Labels + "No" as Safety)</div>
+                    <p><strong>Labels:</strong> Voss's tactical empathy tool &mdash; name the emotion before the customer does. <em>"It sounds like service has burned you before&hellip;"</em> or <em>"It seems like the VFD question is what's keeping this deal stuck&hellip;"</em> Labels unlock disclosure because the customer no longer has to carry the unspoken objection alone. Elliott deploys this organically when a customer goes quiet mid-call.</p>
+                    <p style="margin-top:10px;"><strong>"No" as Safety:</strong> Voss's inversion of the "yes-ladder" &mdash; give the customer permission to say no, and they'll often say yes. <em>"Would it be ridiculous to consider Leizig as a backup spec, even if Quest is your first choice?"</em> The "ridiculous" framing lets the customer decline safely, which paradoxically lowers their defenses. Elliott uses this on brand-loyal customers who are politely entertaining the Leizig pivot.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 12 ================= -->
+            <section class="chapter" id="ch12">
+                <div class="chapter-label">Chapter 12</div>
+                <h2>Cross-Sell Patterns</h2>
+                <p class="chapter-intro">Elliott's common bundles. Cross-sell isn't upsell &mdash; it's solving the <em>whole</em> room, not just the symptom that triggered the inquiry. GTD Master Sales Framework Chapter 7 covers the strategic principle; this chapter shows the specific pairings.</p>
+
+                <h3>The Five Bundle Patterns</h3>
+
+                <div class="crosssell-grid">
+                    <div class="crosssell-card">
+                        <h5>Dehu + Humidifier (Dry-Region Flower)</h5>
+                        <ul>
+                            <li>Dry-region facilities (AZ, NM, dry Oregon) often need humidification in veg and dehumidification in late flower</li>
+                            <li>Pair: Anden A200 / A710 + Anden A320 humidifier series</li>
+                            <li>Pitch: "You're not fighting humidity &mdash; you're managing it in both directions."</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Flower Dehu + Veg Dehu (Staggered Capacity)</h5>
+                        <ul>
+                            <li>Veg needs lower capacity (smaller plants, lower transpiration); flower needs peak capacity</li>
+                            <li>Pair: smaller Leizig LG228 (veg) + larger LG508 (flower)</li>
+                            <li>Pitch: "Right-size each room, don't overbuy one and undersize the other."</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Dehu + Controller (Automation)</h5>
+                        <ul>
+                            <li>TrolMaster, Agrowtek, Growlink integration &mdash; setpoint automation</li>
+                            <li>RS485 MODBUS ports on Leizig lineup enable clean integration</li>
+                            <li>Pitch: "Your dehu is the actuator. Your controller is the brain. Buying one without the other is leaving capability on the table."</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Lighting + Dehu (LED Setups)</h5>
+                        <ul>
+                            <li>Modern LED setups run cooler than HPS; flower-room RH management becomes harder because the heat-stripping effect is smaller</li>
+                            <li>Pair: high-efficiency LED fixtures + right-sized dehu (probably larger than the HPS-era unit)</li>
+                            <li>Pitch: "LEDs saved you on electricity but they made your RH problem harder. Here's what the math actually looks like."</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Consumables (Media, Salts) for FTL Leverage</h5>
+                        <ul>
+                            <li>Persona 4 MSO play: bundle dehu order with media, nutrients, trim supplies on a full truckload</li>
+                            <li>Consolidates freight, unlocks volume pricing, deepens account relationship</li>
+                            <li>Pitch: "If we're sending a truck anyway, what else is on your quarterly order?"</li>
+                        </ul>
+                    </div>
+                    <div class="crosssell-card">
+                        <h5>Dehu + Drain Kit / Condensate Pump</h5>
+                        <ul>
+                            <li>Commercial dehus need condensate handling. Gravity drain isn't always available.</li>
+                            <li>Pair: LG-series + condensate pump kit; A-series + external pump/tank</li>
+                            <li>Pitch: "Don't plan the dehu without planning where the water goes."</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Cross-Sell as Expertise</h3>
+                <p>The meta-move in every one of these bundles: the cross-sell is the consultation. Reps who cross-sell reactively ("do you want fries with that?") fail. Reps who cross-sell from system thinking ("your room is a system; here's what the system needs") earn consultative authority. Elliott's cross-sells almost always come after a Ch 5 / Ch 6 teaching moment has landed &mdash; by then, the customer has been coached into seeing their room as a system, and the cross-sell feels natural.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The "What Else?" Close</div>
+                    <p>After the primary product is agreed, Elliott often asks a single disarmingly simple question: <em>"What else is on your list for this room?"</em> That one question surfaces 30&ndash;50% of his cross-sell revenue. It's permission-giving &mdash; the customer feels invited to share their whole plan, not sold at for one more item.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 13 ================= -->
+            <section class="chapter" id="ch13">
+                <div class="chapter-label">Chapter 13</div>
+                <h2>Follow-Up Cadence &mdash; Blount's 30-Day Rule, Applied</h2>
+                <p class="chapter-intro">The GTD Master Sales Framework Chapter 8 (Follow-Up) is built on Jeb Blount's Fanatical Prospecting discipline. This chapter is Elliott's specific touchpoint cadence &mdash; the rhythm that turns commercial capex leads into closed deals over a 30&ndash;90 day window.</p>
+
+                <h3>The Cadence Pattern</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>Day</th><th>Touchpoint</th><th>Channel</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day 0</strong></td>
+                            <td>Initial quote + spec sheet + intro email</td>
+                            <td>Email + text summary</td>
+                            <td>Multi-channel close from Ch 11</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 3</strong></td>
+                            <td>Quote-received check</td>
+                            <td>Text (preferred) or short email</td>
+                            <td>"Wanted to confirm you got the quote. Any questions I can answer quickly?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 7</strong></td>
+                            <td>Elliott commercial intro call</td>
+                            <td>Phone call</td>
+                            <td>If the lead is commercial-class, Elliott personally calls &mdash; relationship-build, technical deep-dive</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 14</strong></td>
+                            <td>Facility-specific sizing math</td>
+                            <td>Email with calculations attached</td>
+                            <td>Delivers a new piece of value &mdash; the sizing math with their room dimensions &mdash; not just a "checking in" ping</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 30</strong></td>
+                            <td>Hard check-in</td>
+                            <td>Phone call preferred; text backup</td>
+                            <td>Direct ask: "Where does this sit on your capex priority list? What would help me help you close this?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 30+</strong></td>
+                            <td>Long-cycle nurture</td>
+                            <td>Relevant industry sends, harvest-calendar check-ins</td>
+                            <td>Blount's rule &mdash; deals closing today came from prospecting 30 days ago. Silence is not death.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Value-Add Rule</h3>
+                <p>Every follow-up must deliver <em>something new</em>. "Just checking in" is the single most common Blount-violation among new reps. Elliott's Day 14 touchpoint is a good example: it's not "following up on the quote I sent you." It's "I ran the sizing math for your specific room dimensions and here's what it shows &mdash; you may actually need one less unit than the first quote, or one more." New data, new insight, new reason to engage.</p>
+
+                <div class="callout callout-script">
+                    <div class="callout-title">Script &mdash; The Value-Add Day 14</div>
+                    <p><strong>Email subject:</strong> "Sizing math for your 3-room flower layout"</p>
+                    <p><strong>Body:</strong> "Hey [name] &mdash; thinking about your setup this morning. I ran the 1L-per-sq-ft math for the three flower rooms you mentioned (400 sq ft each, target 50% RH late flower). At AHAM ratings you'd think 6 units covers it &mdash; but with real-world 75/50 derating, the math shows 8 is closer to right. Attached is the breakdown. Also two options: 8x Leizig LG335 (lower capex, ~$28k) or 6x Anden A710 VLGR (higher capex but VFD efficiency over 5 years, ~$44k). Happy to walk through the TCO math if useful. &mdash; Elliott"</p>
+                </div>
+
+                <h3>The 30-Day Psychology</h3>
+                <p>Blount's insight: in B2B sales, the customer you talk to today probably isn't the customer you close today. They're the customer you close in 30, 60, or 90 days. Which means <strong>the deals you close this month were prospected last month or the month before</strong>. Stopping follow-up because "they went quiet" is indistinguishable from stopping prospecting because "no one answers the first call."</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The Silence &ne; Dead Rule</div>
+                    <p>In Elliott's 136-call sample, a meaningful share of meaningful commercial deals involved at least one 14-day+ silence window before the customer re-engaged. Silence almost always means <em>something else took priority</em> &mdash; a harvest cycle, a facility issue, an internal capex conversation &mdash; not that the customer rejected the offer. The discipline is to keep touching until the customer explicitly says stop.</p>
+                </div>
+
+                <h3>When To Stop</h3>
+                <p>Stop touches when:</p>
+                <ul class="bullets">
+                    <li>Customer explicitly says "we went with another vendor" or "this project is dead" &mdash; thank them, ask for the win-loss reason, move them to quarterly re-check list</li>
+                    <li>Customer explicitly says "stop contacting me" &mdash; respect immediately, document, done</li>
+                    <li>90 days with no response despite 5+ varied touchpoints &mdash; move to quarterly newsletter only; stop high-touch</li>
+                </ul>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; The Harvest-Calendar Touch</div>
+                    <p>For cultivator accounts specifically, a high-performing Blount-style touch is to sync with the harvest calendar. "Heads up &mdash; we're coming up on late flower of your [cycle] &mdash; how's RH holding?" That's not "checking in"; that's operational awareness. Cultivators love reps who track their cycle.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 14 ================= -->
+            <section class="chapter" id="ch14">
+                <div class="chapter-label">Chapter 14</div>
+                <h2>Philosophy Mode &mdash; What Separates Elliott</h2>
+                <p class="chapter-intro">The intangibles. This chapter is less tactical, more character. If you want to understand why Elliott's calls work &mdash; beyond the frameworks, beyond the scripts &mdash; read this chapter. It's the "who" behind the "how."</p>
+
+                <h3>The Gratitude Frame</h3>
+                <p>Elliott makes recurring reference to a specific mental habit: reminding himself that he's lucky to be doing the work at all. This shows up across calls &mdash; often as an aside, sometimes as a closing riff. It's not performative; it's operational. The gratitude frame changes the energy of a call. A rep who's grateful to be talking to you is fundamentally different from a rep who's grinding through their queue.</p>
+
+                <!-- Transcript: recurring philosophical moment -->
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Gratitude Principle (Transcript L249)</div>
+                    <p><em>"I think the more that we can remind ourselves that we are so utterly, extremely lucky to be here at all, and we can keep that in our minds and keep the gratitude flowing, good things happen."</em></p>
+                </div>
+
+                <h3>"Don't Lose the Lesson"</h3>
+                <p>Elliott cites a Japanese proverb when reflecting on losses &mdash; losses in deals, losses in life, losses in cycles. (Attribution: Japanese proverb per Elliott's quote at transcript L249 &mdash; <em>"the Japanese have a saying, when you lose, don't lose the lesson"</em>. Elliott is the conduit, not the originator.) The principle: failure is only a cost if you don't extract its lesson. Applied to sales, this means every lost deal is a free audit of your process, your pitch, your follow-up. Reps who skip the post-mortem on lost deals pay twice: they lost the deal, <em>and</em> they lost the learning.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Learning Discipline (Japanese proverb, cited by Elliott at L249)</div>
+                    <p><em>"When you lose, don't lose the lesson."</em></p>
+                </div>
+
+                <h3>Solve Issues, The Rest Falls Into Place</h3>
+                <p>This is Elliott's operating thesis restated. It's not a pitch line &mdash; it's how he actually frames his job. The conversion: stop trying to close. Start trying to solve. The close is the byproduct of genuine problem-solving. This sounds like a cliche until you listen to 136 of his calls back-to-back and realize he is actually doing this, not just saying it.</p>
+
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; The Service Philosophy</div>
+                    <p><em>"It's really much more about solving issues and making sure that our customers are successful more than anything else, and the rest will fall into place."</em></p>
+                </div>
+
+                <h3>Anti-Overhead Pride</h3>
+                <p>Elliott is proud of GTD's drop-ship model &mdash; and that pride is a sales weapon. When a customer asks why they should buy from GTD instead of GrowGen or Elevated, Elliott doesn't apologize for not having a warehouse; he reframes the absence as a feature. "We don't have the overhead" becomes "which is how we beat their prices." Position what you lack as what you've optimized away.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Pro Tip &mdash; Pride Without Defensiveness</div>
+                    <p>Anti-overhead pride only works if it's delivered without defensiveness. If you sound like you're making excuses for not having a store, the customer hears excuses. If you sound like you've made a deliberate structural choice, the customer hears strategy. Tonality matters &mdash; see Master Sales Framework Chapter 9.</p>
+                </div>
+
+                <h3>The "Good Things Happen" Mindset</h3>
+                <p>Elliott is &mdash; in his own language &mdash; a believer in the long game. Gratitude, don't-lose-the-lesson, solve-issues-first: these are not three tactics; they are one integrated philosophy. The belief that if you show up with the right posture repeatedly, outcomes stack up in your favor over time. This is the Blount 30-day rule in emotional form: the process is the payoff.</p>
+
+                <h3>Why This Chapter Matters For New Reps</h3>
+                <p>You can learn Elliott's openers, his discovery questions, his 3A scripts. You can learn the 80/60 teach and the VFD analogy. But you cannot fake the philosophy layer. Customers &mdash; especially MSO directors of cultivation &mdash; can hear the difference between a rep running a playbook and a rep who actually believes the work. This chapter is the reminder: the playbook is necessary and insufficient. The character is what makes the playbook land.</p>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">The Three-Sentence Elliott</div>
+                    <p><strong>"Be grateful you're here."</strong> The energy of a grateful rep is physically different on a call than the energy of a transactional one. Customers feel it.</p>
+                    <p><strong>"Don't lose the lesson."</strong> Every deal &mdash; won or lost &mdash; is an audit. Extract the learning or pay the tuition twice.</p>
+                    <p><strong>"Solve issues, the rest falls into place."</strong> Stop trying to close. Start trying to help. The close is the byproduct.</p>
+                </div>
+            </section>
+
+            <!-- ================= CHAPTER 15 ================= -->
+            <section class="chapter" id="ch15">
+                <div class="chapter-label">Chapter 15</div>
+                <h2>Quick Reference Cheat Sheet</h2>
+                <p class="chapter-intro">The one-page compression of this entire playbook. Print it, tape it next to your monitor, consult it before every commercial call.</p>
+
+                <h3>Elliott's Contact Information</h3>
+
+                <div class="featured-section">
+                    <div class="role">When You Need To Loop Him In Directly</div>
+                    <h3>Elliott Gorfain &mdash; Sales Director, Green Thumb Depot</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-label">Phone / Text</div>
+                            <div class="contact-value" style="font-size:16px;">619-514-3793</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value" style="font-size:16px;">Elliott@GreenThumbDepot.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>The Cold-Inbound Opener (Verbatim)</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">Use This Verbatim On Any Inbound Form / Chatbot Lead</div>
+                    <p><em>"This is Elliott calling from Green Thumb Depot. I saw you've had an inquiry into our old chatbot regarding [product]. Are you still interested?"</em></p>
+                    <p style="margin-top:10px;">Follow with: <em>"Are you a commercial cultivator, or are you just, like, smaller? I'm just trying to make sure that I have the right person responding here."</em></p>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">Three Tens &mdash; Post-Call Self-Check</div>
+                    <p>After every commercial call, rate yourself 0&ndash;10 on each of the three tens. Anything under 8 is your follow-up plan:</p>
+                    <ol style="padding-left:24px; margin-top:8px;">
+                        <li><strong>Product Certainty (0&ndash;10):</strong> Did you explain VFD, VLGR, and warranty terms honestly? Did you own the limits of each brand (Leizig no-VFD-documented; Quest year 2&ndash;5 labor; Anden premium pricing)?</li>
+                        <li><strong>Personal Trust (0&ndash;10):</strong> Did the customer feel heard? Did you reflect their language (e.g., "married," "swoop up") back accurately, or did you talk over them?</li>
+                        <li><strong>Company Trust (0&ndash;10):</strong> Did you represent GTD's drop-ship cost advantage and claim-advocate story clearly? Did the customer leave understanding what GTD does that GrowGen/Elevated don't?</li>
+                    </ol>
+                    <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">Belfort's framework: if any one of the three tens is below 8 after a call, you have a specific follow-up task &mdash; not a vague "check back in a week."</p>
+                </div>
+
+                <h3>The Top 5 Discovery Questions (Verbatim)</h3>
+
+                <ol class="bullets" style="list-style:decimal; padding-left:24px;">
+                    <li><em>"What's the highest voltage that you're gonna be playing with? 277? 240? 208?"</em> (Transcript L15056)</li>
+                    <li><em>"What's your humidity situation right now?"</em></li>
+                    <li><em>"What stage are you in &mdash; veg or flower?"</em></li>
+                    <li><em>"Who makes the final call on equipment purchases?"</em></li>
+                    <li><em>"So, one, are you open to other brands?"</em> (Elliott verbatim, transcript L1576 &mdash; the "married to Anden" framing is the <em>customer's</em> word at L1582 that Elliott reflects back; do not lead with "married.")</li>
+                </ol>
+
+                <h3>The VFD Pitch In One Sentence</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">One-Sentence VFD</div>
+                    <p><em>"Anden A710 has a true variable-frequency-drive compressor &mdash; it slows down as you approach setpoint instead of slamming on and off, like cruise control versus stomping the accelerator. Cuts cycling by around 40%, saves on the electric bill and the compressor."</em></p>
+                </div>
+
+                <h3>The Leizig Pivot Trigger Phrase</h3>
+                <div class="callout callout-script">
+                    <div class="callout-title">When To Pivot</div>
+                    <p><strong>Trigger:</strong> customer answers Question 10 (Brand Loyalty) with "I'm open if it saves me money" OR cites Quest service delays.</p>
+                    <p><strong>Opener:</strong> <em>"Okay, let me show you a brand you may not have heard of. It's called Leizig &mdash; l-e-i-z-i-g&hellip;"</em></p>
+                    <p><strong>Full script in:</strong> <a href="#ch10">Chapter 10</a></p>
+                </div>
+
+                <h3>The "Loop In Elliott" Threshold Rules</h3>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Loop Elliott In Directly For:</div>
+                    <ul class="bullets">
+                        <li><strong>Any LG508 or LG880 commercial quote</strong> &mdash; larger Leizig deals</li>
+                        <li><strong>Any CapEx quote $8,000+ total</strong> &mdash; multi-unit commercial territory</li>
+                        <li><strong>Any multi-unit commercial customer</strong> &mdash; 3+ units in same room/facility</li>
+                        <li><strong>Any price-match inquiry</strong> against another drop-shipper &mdash; factory-direct flex lives with Elliott, not rep desks</li>
+                        <li><strong>Any VFD-claim question on Leizig</strong> &mdash; catalog doesn't document VFD; Elliott verifies</li>
+                        <li><strong>Any LG195 ETL scope question</strong> &mdash; specific Leizig listing edge case</li>
+                        <li><strong>Any Persona 4 MSO engagement</strong> &mdash; relationship-driven; should always route to Elliott</li>
+                    </ul>
+                </div>
+
+                <h3>Voltage Rule In One Line</h3>
+                <div class="callout callout-elliott">
+                    <div class="callout-title">Elliott Says &mdash; Voltage</div>
+                    <p><em>"I am a firm believer you should use the highest voltage possible with anything with a compressor."</em></p>
+                </div>
+
+                <h3>The Discovery Scorecard (Mental Check Before Ending A Call)</h3>
+
+                <ul class="checklist">
+                    <li>Voltage confirmed</li>
+                    <li>Existing equipment documented</li>
+                    <li>Electrical outlet reality captured</li>
+                    <li>Current RH number captured</li>
+                    <li>Mildew / crop damage status</li>
+                    <li>Cultivation stage (veg/flower) + cycle model</li>
+                    <li>Budget range captured</li>
+                    <li>Decision authority mapped</li>
+                    <li>Timeline / deadline captured</li>
+                    <li>Brand loyalty / openness surfaced</li>
+                    <li>Multi-channel close delivered (phone + email + text)</li>
+                </ul>
+
+                <h3>The Framework Quick Map</h3>
+
+                <table>
+                    <thead>
+                        <tr><th>When You Need</th><th>Go To</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Opener + triage</td><td>Ch 3</td></tr>
+                        <tr><td>Discovery questions (verbatim)</td><td>Ch 4</td></tr>
+                        <tr><td>Signal-listening cues</td><td>Ch 5</td></tr>
+                        <tr><td>Sizing / derating teach</td><td>Ch 6</td></tr>
+                        <tr><td>VFD pitch (and honest brand landscape)</td><td>Ch 7</td></tr>
+                        <tr><td>Voltage recommendation framing</td><td>Ch 8</td></tr>
+                        <tr><td>10 most common objections (3A scripts)</td><td>Ch 9</td></tr>
+                        <tr><td>Leizig pivot full script</td><td>Ch 10</td></tr>
+                        <tr><td>Multi-channel close</td><td>Ch 11</td></tr>
+                        <tr><td>Cross-sell bundles</td><td>Ch 12</td></tr>
+                        <tr><td>30-day follow-up cadence</td><td>Ch 13</td></tr>
+                        <tr><td>Why Elliott's approach works (philosophy)</td><td>Ch 14</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- ================= CHAPTER 16 ================= -->
+            <section class="chapter" id="ch16">
+                <div class="chapter-label">Chapter 16</div>
+                <h2>Gap Report &mdash; What We Don't Know</h2>
+                <p class="chapter-intro">Honest flags on what's verified, what's Elliott's field color, and what needs cross-reference before you repeat it to a customer. Source-honesty is a GTD Master Sales Framework principle &mdash; this chapter is that principle applied to this guide itself.</p>
+
+                <h3>What's Verified (Repeat Freely)</h3>
+
+                <ul class="bullets">
+                    <li><strong>Call volume:</strong> 136 calls, ~98 hours of audio, 60-day window, verified from <code>elliott_calls_transcripts.txt</code> header. Repeat freely.</li>
+                    <li><strong>Elliott's phone:</strong> 619-514-3793. Verified by header and consistent outgoing-line pattern. Repeat freely.</li>
+                    <li><strong>Elliott's role:</strong> Sales director, GTD. Verified by Elliott's own self-description across 40+ calls.</li>
+                    <li><strong>The 80/60 AHAM DH-1 rating standard:</strong> Industry-standard, verifiable, not Elliott-specific. Repeat freely.</li>
+                    <li><strong>Drop-ship positioning, competitor references (GrowGen, Elevated):</strong> Elliott's verbatim pattern, repeated across multiple calls.</li>
+                    <li><strong>Quest and Anden corporate history (precision):</strong> Quest's parent is Therma-Stor LLC, acquired by Madison Industries in Nov 2017. Anden's parent is RPC, acquired by Madison Air (Madison Industries' IAQ subsidiary) on May 6, 2025. Quest and Anden are now <em>sister brands at the Madison Industries grandparent level, NOT through Therma-Stor</em>. Elliott's spoken "Thermostor" (pronounced that way across multiple calls) refers to the Therma-Stor LLC entity. Service-degradation narrative is Elliott's field observation, supported by customer feedback across calls.</li>
+                </ul>
+
+                <h3>What's Elliott's Field Color (Caveat Before Repeating)</h3>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Tesla as Leizig Customer</div>
+                    <p>Elliott's verbatim reference: <em>"climate control for tech companies like Tesla and whatnot."</em> Tesla is <strong>not on Leizig's published customer list</strong>. This is sales color &mdash; plausible industry reference &mdash; not a provable claim. <strong>Tell reps: do not cite Tesla as fact.</strong> If customer asks, redirect to verifiable Leizig claims: DIN 31001 certification, Intertek ETL listing, R32 refrigerant platform, 35-year corporate history, 18-year Guangzhou facility.</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">"30 Years in China"</div>
+                    <p>Elliott's verbatim: <em>"been around in China for, like, thirty years."</em> Leizig Catalog 202601 documents <strong>18 years at the current Guangzhou facility and 35 years of corporate history</strong>. Both are different-but-real numbers. Elliott's "thirty" is a reasonable verbal approximation but in writing, use documented numbers: "Leizig's corporate history runs about 35 years, current manufacturing facility established about 18 years ago."</p>
+                </div>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">Quest/Anden Service Degradation</div>
+                    <p>Elliott's verbatim: <em>"Quest and Anden are both under Thermostor now&hellip; service has kinda dropped off."</em> <strong>Corporate-history precision (editorial voice):</strong> Quest's parent is Therma-Stor LLC (acquired by Madison Industries Nov 2017). Anden's parent is RPC, acquired by Madison Air (Madison Industries' IAQ subsidiary) on May 6, 2025. Quest and Anden are sister brands at the Madison Industries grandparent level, <em>not</em> sibling through Therma-Stor. Elliott's spoken "under Thermostor" is a reasonable field shorthand &mdash; the acquisition sequence is verifiable industry fact. The <strong>service-degradation narrative is Elliott's field observation</strong>, consistent with customer feedback in multiple calls, but <strong>not Madison's official positioning</strong>. When deploying with a customer, frame as "I'm hearing from guys lately" rather than "Anden has announced&hellip;" &mdash; honest and non-defamatory.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">"27+ Years In Industry" Claim &mdash; Verified</div>
+                    <p><strong>Verified: transcript L16035 and L16485</strong> &mdash; Elliott states ~27 years cultivation + commercial supply experience. At L16035: <em>"I've worked in this industry for twenty seven years growing and also commercial supply, so and commercial design."</em> At L16485: <em>"I've been in the industry either growing or selling and and for, you know, one way or another for, like, twenty seven years."</em> Repeat freely in customer-facing materials.</p>
+                </div>
+
+                <h3>What's Framework Advice (Not Elliott Verbatim)</h3>
+
+                <div class="callout callout-warning">
+                    <div class="callout-title">The Mechanic Analogy</div>
+                    <p>Prior transcript-audit work <strong>mistakenly attributed</strong> the mechanic/look-under-the-hood analogy to Elliott verbatim. It is <strong>not</strong>. It is useful framework advice that reps can deploy in their own voice &mdash; but do not say "Elliott says" when using it. Say "the way I think about it" or "most guys I work with get this." The analogy: "It would be like asking a mechanic what's wrong with your car before they look under the hood." Use freely as your own framing; do not attribute.</p>
+                </div>
+
+                <h3>What Needs Cross-Reference To Brand Guides</h3>
+
+                <ul class="bullets">
+                    <li><strong>Any Quest/Anden pricing claim</strong> &mdash; cross-reference to Quest and Anden sibling guides for verified pricing architecture</li>
+                    <li><strong>Any Quest/Anden MCA / MOP / breaker size</strong> &mdash; these are in the brand guides, not this guide</li>
+                    <li><strong>Any Leizig SKU-level spec</strong> &mdash; Leizig sibling guide has the full Catalog 202601 verified spec table</li>
+                    <li><strong>Any VFD claim on any brand</strong> &mdash; Ch 7 of this guide references the Leizig guide's source audit. Verify before repeating to a customer.</li>
+                    <li><strong>Any derating curve quoting</strong> &mdash; Quest sibling guide has the official 75&deg;F/50%RH tables; do not reconstruct from memory</li>
+                    <li><strong>Any dehu sizing math beyond the 1 L/sq ft/day rule of thumb</strong> &mdash; consult the All Things Dehumidification GTD Product Type Guide</li>
+                </ul>
+
+                <h3>What's Deliberately Not In This Guide</h3>
+
+                <ul class="bullets">
+                    <li><strong>Lighting product specs</strong> &mdash; out of scope; consult lighting-specific materials</li>
+                    <li><strong>Nutrients / media specs</strong> &mdash; out of scope; handled by consumables team</li>
+                    <li><strong>Controller/automation platforms</strong> (TrolMaster, Growlink, Agrowtek details) &mdash; referenced but not detailed; separate training</li>
+                    <li><strong>Individual dollar savings examples on VFD ROI</strong> &mdash; deliberately not provided because they depend on facility-specific utility rates and duty cycles. Compute per customer.</li>
+                    <li><strong>Per-call win-loss analytics</strong> &mdash; not in scope; see GTD sales analytics tooling</li>
+                </ul>
+
+                <h3>How To Report New Gaps</h3>
+                <p>This guide is living. If you encounter a customer question this playbook can't answer, or a claim you've seen that contradicts a statement here, flag it to Elliott directly. The 60-day transcript audit that generated this document can be re-run; new gaps are a feature, not a failure.</p>
+
+                <div class="callout callout-tip">
+                    <div class="callout-title">The Source-Honesty Principle</div>
+                    <p>Repeat this chapter every quarter. A sales playbook that doesn't flag its own gaps is a playbook that will get a rep in trouble the first time a customer checks a claim. The best reps <em>cite</em> &mdash; they don't just recite. When a customer asks "where did you get that number?" the honest answer has to be available. This Gap Report is how you build that honesty into the playbook itself.</p>
+                </div>
+
+                <div class="callout callout-data">
+                    <div class="callout-title">Document Control</div>
+                    <p><strong>Generated:</strong> 2026-04-21</p>
+                    <p><strong>Source:</strong> <code>elliott_calls_transcripts.txt</code> (last 60 days, 136 calls, 28,149 lines)</p>
+                    <p><strong>Aligned with:</strong> GTD Master Sales Framework v2 (<code>GTD_Master_Sales_Framework_v2.html</code>)</p>
+                    <p><strong>Sibling guides:</strong> anden-guide.html, quest-guide.html, leizig-guide.html</p>
+                    <p><strong>Author note:</strong> this playbook will go stale. Transcript volume, personas, and pivot patterns shift over time. Review and regenerate at ~90-day cadence.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop">&uarr;</button>
+
+    <script>
+        // Sidebar navigation
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.chapter');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Scroll to update active section
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update progress circle
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progress').textContent = Math.round(scrolled) + '%';
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // Back to top button
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
